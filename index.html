@@ -1535,28 +1535,50 @@
       }).join('');
       document.getElementById('checklistProgress').textContent = `${doneCount} / ${PRE_TRIP_TASKS.length}`;
 
-      document.getElementById('snapshotTableBody').innerHTML = DAYS_DATA.map(d => `
-        <tr class="hover:bg-slate-50 cursor-pointer snapshot-row" data-jump-day="${d.day}">
-          <td class="px-5 py-3.5 font-bold text-[#0f2942] whitespace-nowrap">Day ${d.day} &middot; ${d.date}</td>
-          <td class="px-5 py-3.5 whitespace-nowrap">
-            <div class="font-medium text-slate-800">${d.stay}</div>
-            <div class="text-xs text-slate-500">${d.leg}</div>
-          </td>
-          <td class="px-5 py-3.5 text-slate-600">${d.summary}</td>
-        </tr>
-      `).join('');
+      document.getElementById('snapshotTableBody').innerHTML = DAYS_DATA.map(d => {
+        const dayPlanned = Object.entries(state.plannedSpots || {})
+          .filter(([sid, p]) => Number(p.day) === d.day && EXPLORE_SPOTS.some(x => x.id === sid))
+          .map(([sid, p]) => {
+            const sp = EXPLORE_SPOTS.find(x => x.id === sid);
+            const who = (p.members && p.members.length === GROUP_MEMBERS.length) ? 'All 9' : (p.members && p.members.length ? p.members.join(', ') : 'Optional');
+            return `<span class="inline-block mt-1 mr-1 px-2 py-0.5 rounded-md bg-teal-50 border border-teal-200 text-[11px] font-semibold text-teal-900">+ ${sp.name} (${p.time || 'Flexible'} &middot; ${who})</span>`;
+          }).join('');
+        return `
+          <tr class="hover:bg-slate-50 cursor-pointer snapshot-row" data-jump-day="${d.day}">
+            <td class="px-5 py-3.5 font-bold text-[#0f2942] whitespace-nowrap">Day ${d.day} &middot; ${d.date}</td>
+            <td class="px-5 py-3.5 whitespace-nowrap">
+              <div class="font-medium text-slate-800">${d.stay}</div>
+              <div class="text-xs text-slate-500">${d.leg}</div>
+            </td>
+            <td class="px-5 py-3.5 text-slate-600">
+              <div>${d.summary}</div>
+              ${dayPlanned ? `<div class="flex flex-wrap">${dayPlanned}</div>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
 
+      const fx = Number(document.getElementById('fxRateInput')?.value) || 0.008063;
       const totalSgd = state.expenses.reduce((s, e) => s + Number(e.sgd || 0), 0);
+      const totalYen = state.expenses.reduce((s, e) => s + (e.yenExact ? Number(e.yenExact) : (Number(e.sgd || 0) / fx)), 0);
       document.getElementById('kpiTrackedTotal').textContent = fmtCurrency(totalSgd, 'SGD');
+      const kpiY = document.getElementById('kpiTrackedTotalYen');
+      if (kpiY) kpiY.textContent = `~${fmtCurrency(totalYen, 'YEN')}`;
     }
 
     function renderItinerary() {
-      document.getElementById('daySelectorStrip').innerHTML = DAYS_DATA.map(d => `
-        <button type="button" data-day="${d.day}" aria-pressed="${state.selectedDay === d.day}" class="day-pill shrink-0 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-left transition hover:border-teal-500">
-          <div class="text-[11px] font-bold uppercase opacity-75">Day ${d.day}</div>
-          <div class="text-sm font-bold whitespace-nowrap">${d.shortDate}</div>
-        </button>
-      `).join('');
+      document.getElementById('daySelectorStrip').innerHTML = DAYS_DATA.map(d => {
+        const pCount = Object.entries(state.plannedSpots || {}).filter(([sid, p]) => Number(p.day) === d.day && EXPLORE_SPOTS.some(x => x.id === sid)).length;
+        return `
+          <button type="button" data-day="${d.day}" aria-pressed="${state.selectedDay === d.day}" class="day-pill shrink-0 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-left transition hover:border-teal-500">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="text-[11px] font-bold uppercase opacity-75">Day ${d.day}</span>
+              ${pCount ? `<span class="px-1.5 py-0.2 rounded-full bg-teal-600 text-white text-[10px] font-extrabold">+${pCount}</span>` : ''}
+            </div>
+            <div class="text-sm font-bold whitespace-nowrap">${d.shortDate}</div>
+          </button>
+        `;
+      }).join('');
 
       const dayObj = DAYS_DATA.find(d => d.day === state.selectedDay) || DAYS_DATA[0];
       document.getElementById('dayDetailHeader').innerHTML = `
@@ -1627,6 +1649,7 @@
                 ${it.map ? `<a href="${it.map}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold">Maps</a>` : ''}
                 ${isPlanned ? `
                   <button type="button" data-plan-spot="${it.spotId}" class="open-plan-spot-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-700 text-white hover:bg-teal-800 transition">Edit</button>
+                  <button type="button" data-unplan-spot="${it.spotId}" class="unplan-spot-btn px-2.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 transition">Remove</button>
                 ` : !isFixed ? `
                   <button type="button" data-toggle-kiv="${it.id}" class="kiv-toggle-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${isOn ? 'bg-teal-700 text-white hover:bg-teal-800' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-50'}">
                     ${isOn ? 'In Plan' : '+ Add'}
@@ -1693,7 +1716,7 @@
                 <div class="text-xs text-slate-500">${sp.area}</div>
               </td>
               <td class="px-4 py-3 whitespace-nowrap">
-                <div class="font-semibold text-teal-800">${dayLabel}</div>
+                <button type="button" data-jump-day="${p.day}" class="jump-day-btn font-semibold text-teal-800 hover:underline text-left">${dayLabel} &rarr;</button>
                 <div class="text-xs text-slate-600">${p.time || 'Flexible'}</div>
               </td>
               <td class="px-4 py-3 text-slate-700 font-medium">${who}</td>
@@ -2134,6 +2157,10 @@
       document.querySelectorAll('.tab-panel').forEach(p => {
         p.classList.toggle('hidden', p.id !== `panel-${tabName}`);
       });
+      if (tabName === 'overview') renderOverview();
+      else if (tabName === 'itinerary') renderItinerary();
+      else if (tabName === 'explore') renderExplore();
+      else if (tabName === 'expenses') renderExpenses();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2240,18 +2267,29 @@
         e.preventDefault();
         const sid = document.getElementById('planSpotId').value;
         if (!sid) return;
+        const chosenDay = Number(planDaySelect.value) || 5;
         state.plannedSpots = state.plannedSpots || {};
         state.plannedSpots[sid] = {
-          day: Number(planDaySelect.value) || 5,
+          day: chosenDay,
           time: document.getElementById('planSpotTime').value.trim() || 'Flexible',
           members: [...selectedPlanMembers],
           remarks: document.getElementById('planSpotRemarks').value.trim()
         };
+        state.selectedDay = chosenDay;
+        if (state.itineraryFilter === 'fixed') {
+          state.itineraryFilter = 'all';
+          document.querySelectorAll('.itin-filter-btn').forEach(b => {
+            b.className = b.dataset.filter === 'all'
+              ? 'itin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0f2942] text-white'
+              : 'itin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+          });
+        }
         saveState('jp26_planned_spots_v1', state.plannedSpots);
         document.getElementById('planSpotModal').classList.add('hidden');
         renderExplore();
         renderItinerary();
-        showToast(`Added to Day ${state.plannedSpots[sid].day} plan!`);
+        renderOverview();
+        showToast(`Saved to Day ${chosenDay} — synced to 10-Day Plan!`);
       });
       document.getElementById('removePlanSpotBtn').addEventListener('click', () => {
         const sid = document.getElementById('planSpotId').value;
@@ -2261,6 +2299,7 @@
           document.getElementById('planSpotModal').classList.add('hidden');
           renderExplore();
           renderItinerary();
+          renderOverview();
           showToast('Removed from day plan');
         }
       });
@@ -2396,8 +2435,15 @@
             saveState('jp26_planned_spots_v1', state.plannedSpots);
             renderExplore();
             renderItinerary();
+            renderOverview();
             showToast('Removed from day plan');
           }
+          return;
+        }
+        const jumpDayBtn = e.target.closest('.jump-day-btn');
+        if (jumpDayBtn) {
+          state.selectedDay = Number(jumpDayBtn.dataset.jumpDay) || 1;
+          switchTab('itinerary');
           return;
         }
         const pmBtn = e.target.closest('.pmember-btn');
