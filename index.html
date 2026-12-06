@@ -700,7 +700,7 @@
             </div>
           </div>
           <div class="flex gap-2 pt-1">
-            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#0f2942] hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold">Add Expense</button>
+            <button type="button" id="addExpenseBtn" class="flex-1 py-2.5 rounded-xl bg-[#0f2942] hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">Add Expense</button>
             <button type="button" id="resetExpensesBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-xs font-semibold">Reset</button>
           </div>
         </form>
@@ -873,7 +873,7 @@
           <input id="planSpotRemarks" type="text" placeholder="e.g. Bring camera, split into 2 tables, check snow..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
         </div>
         <div class="flex gap-2 pt-2">
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow-sm transition">Save to Day Plan</button>
+          <button type="button" id="savePlanSpotBtn" class="flex-1 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow-sm transition cursor-pointer">Save to Day Plan</button>
           <button type="button" id="removePlanSpotBtn" class="hidden px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold">Remove</button>
         </div>
       </form>
@@ -1075,7 +1075,7 @@
           placeholder="Ask about flights, stays, food, cars, codes..."
           class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600"
         />
-        <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#0f2942] hover:bg-teal-800 text-white text-sm font-semibold transition">
+        <button type="button" id="sendChatBtn" class="px-4 py-2.5 rounded-xl bg-[#0f2942] hover:bg-teal-800 text-white text-sm font-semibold transition cursor-pointer">
           Send
         </button>
       </form>
@@ -2183,7 +2183,7 @@
       document.getElementById('mapLightbox').classList.add('hidden');
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    function initTripApp() {
       document.querySelectorAll('.tab-btn, .mob-nav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
@@ -2261,8 +2261,8 @@
       document.querySelectorAll('.qtime-btn').forEach(b => {
         b.addEventListener('click', () => { document.getElementById('planSpotTime').value = b.dataset.qtime; });
       });
-      document.getElementById('planSpotForm').addEventListener('submit', e => {
-        e.preventDefault();
+      function handleSavePlanSpot(e) {
+        if (e) e.preventDefault();
         const sid = document.getElementById('planSpotId').value;
         if (!sid) return;
         const chosenDay = Number(planDaySelect.value) || 5;
@@ -2287,8 +2287,10 @@
         renderExplore();
         renderItinerary();
         renderOverview();
-        showToast(`Saved to Day ${chosenDay} — synced to 10-Day Plan!`);
-      });
+        showToast(`Saved to Day ${chosenDay} — synced to Overview & 10-Day Plan!`);
+      }
+      document.getElementById('planSpotForm').addEventListener('submit', handleSavePlanSpot);
+      document.getElementById('savePlanSpotBtn').addEventListener('click', handleSavePlanSpot);
       document.getElementById('removePlanSpotBtn').addEventListener('click', () => {
         const sid = document.getElementById('planSpotId').value;
         if (sid && state.plannedSpots && state.plannedSpots[sid]) {
@@ -2518,15 +2520,15 @@
       document.getElementById('expCurrency').addEventListener('change', updateExpPreview);
       document.getElementById('expAmount').addEventListener('input', updateExpPreview);
 
-      document.getElementById('addExpenseForm').addEventListener('submit', e => {
-        e.preventDefault();
+      function handleAddExpense(e) {
+        if (e) e.preventDefault();
         const item = document.getElementById('expItem').value.trim();
         const curr = document.getElementById('expCurrency').value;
         const amt = Number(document.getElementById('expAmount').value);
         const payer = document.getElementById('expPayer').value;
         const remark = document.getElementById('expRemark').value.trim();
         const fx = Number(document.getElementById('fxRateInput').value) || 0.008063;
-        if (!item || !Number.isFinite(amt) || amt <= 0) return;
+        if (!item || !Number.isFinite(amt) || amt <= 0) { showToast('Enter item name and amount'); return; }
         const sgdVal = curr === 'YEN' ? amt * fx : amt;
         const yenExact = curr === 'YEN' ? amt : null;
         const note = remark ? `Added on-trip · ${remark}` : 'Added on-trip (update Jap26 when settled)';
@@ -2537,8 +2539,11 @@
         document.getElementById('expRemark').value = '';
         updateExpPreview();
         renderExpenses();
+        renderOverview();
         showToast('Added expense & updated SGD + YEN split');
-      });
+      }
+      document.getElementById('addExpenseForm').addEventListener('submit', handleAddExpense);
+      document.getElementById('addExpenseBtn').addEventListener('click', handleAddExpense);
 
       document.getElementById('resetExpensesBtn').addEventListener('click', () => {
         state.expenses = JSON.parse(JSON.stringify(DEFAULT_EXPENSES));
@@ -2705,14 +2710,16 @@
         const chip = e.target.closest('.chat-chip');
         if (chip) askTripAssistant(chip.dataset.q);
       });
-      document.getElementById('chatForm').addEventListener('submit', e => {
-        e.preventDefault();
+      function handleChatSend(e) {
+        if (e) e.preventDefault();
         const inp = document.getElementById('chatInput');
         const q = inp.value.trim();
         if (!q) return;
         inp.value = '';
         askTripAssistant(q);
-      });
+      }
+      document.getElementById('chatForm').addEventListener('submit', handleChatSend);
+      document.getElementById('sendChatBtn').addEventListener('click', handleChatSend);
       updateChatModeBadge();
 
       updateCountdown();
@@ -2736,7 +2743,9 @@
       renderExpenses();
       renderTaxCalc();
       if (window.lucide) lucide.createIcons();
-    });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTripApp);
+    else initTripApp();
   </script>
 </body>
 </html>
