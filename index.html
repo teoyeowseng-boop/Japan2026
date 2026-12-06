@@ -105,33 +105,36 @@
   <!-- Clean, Large-Tap Sticky Navigation -->
   <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
     <div class="max-w-5xl mx-auto px-3 sm:px-6">
-      <div class="flex items-center gap-1.5 py-2.5 overflow-x-auto no-scrollbar" role="tablist" aria-label="Trip pages">
-        <button type="button" role="tab" aria-selected="true" data-tab="overview" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+      <div class="flex items-center gap-1 py-2 overflow-x-auto no-scrollbar" role="tablist" aria-label="Trip pages">
+        <button type="button" role="tab" aria-selected="true" data-tab="overview" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
           <i data-lucide="home" class="w-4 h-4"></i>
           Overview
         </button>
-        <button type="button" role="tab" aria-selected="false" data-tab="itinerary" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+        <button type="button" role="tab" aria-selected="false" data-tab="itinerary" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
           <i data-lucide="calendar-days" class="w-4 h-4"></i>
           10-Day Plan
         </button>
-        <button type="button" role="tab" aria-selected="false" data-tab="explore" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+        <button type="button" role="tab" aria-selected="false" data-tab="explore" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
           <i data-lucide="compass" class="w-4 h-4"></i>
-          Explore &amp; Food
+          Explore
         </button>
-        <button type="button" role="tab" aria-selected="false" data-tab="vault" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+        <button type="button" role="tab" aria-selected="false" data-tab="vault" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
           <i data-lucide="ticket" class="w-4 h-4"></i>
-          Bookings &amp; Split
+          Bookings
         </button>
-        <span class="h-5 w-px bg-slate-200 mx-1 shrink-0" aria-hidden="true"></span>
-        <button type="button" role="tab" aria-selected="false" data-tab="guides" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-500 hover:bg-slate-100 transition">
+        <button type="button" role="tab" aria-selected="false" data-tab="expenses" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+          <i data-lucide="wallet" class="w-4 h-4"></i>
+          Expenses
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="guides" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
           <i data-lucide="file-text" class="w-4 h-4"></i>
           Tax &amp; Drone
         </button>
-        <button type="button" id="openPocketToolsBtn" class="shrink-0 ml-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition">
+        <button type="button" id="openPocketToolsBtn" class="shrink-0 ml-auto inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition">
           <i data-lucide="languages" class="w-4 h-4 text-amber-700"></i>
-          YEN &amp; Phrases
+          YEN / JP
         </button>
-        <button type="button" id="openChatNavBtn" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-50 text-teal-900 border border-teal-200 hover:bg-teal-100 transition">
+        <button type="button" id="openChatNavBtn" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-50 text-teal-900 border border-teal-200 hover:bg-teal-100 transition">
           <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
           Ask AI
         </button>
@@ -160,9 +163,10 @@
           <div class="text-xs text-slate-500 mt-1">Private 14-seater van pickup: 06:05am</div>
         </div>
         <div class="bg-white rounded-2xl p-5 border border-slate-200">
-          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Tracked Group Costs</div>
-          <div id="kpiTrackedTotal" class="text-xl font-extrabold text-teal-800 mt-1">SGD 6,314.14</div>
-          <div class="text-sm text-slate-600 mt-1">Recorded in <a href="https://docs.google.com/spreadsheets/d/1H1q7mXA66xDS_EgMTXyphnDj5iFDpW2Bl3WNVxSwwg4/edit?usp=drivesdk&ouid=112311525514924134511" target="_blank" rel="noopener" class="font-semibold text-teal-700 underline">Jap26 Sheet</a></div>
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Tracked Group Costs (Jap26)</div>
+          <div id="kpiTrackedTotal" class="text-xl font-extrabold text-teal-800 mt-1">SGD 6,324.35</div>
+          <div id="kpiTrackedTotalYen" class="text-xs font-mono font-semibold text-slate-600">~YEN 781,749.07</div>
+          <div class="text-sm text-slate-600 mt-1"><button type="button" id="jumpToExpensesBtn" class="font-semibold text-teal-700 underline">Open Expenses &amp; Receipts &rarr;</button></div>
           <div class="text-xs text-slate-500 mt-1">9 Passports &middot; 3 VJW QRs in Drive</div>
         </div>
       </div>
@@ -330,17 +334,17 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-bold text-[#0f2942]">Explore, Dining &amp; Drive Times</h2>
-            <p class="text-sm text-slate-500">All 22 Host Taka recommendations &amp; Can-Consider spots, sorted by drive time.</p>
+            <h2 class="text-lg font-bold text-[#0f2942]">Optional Ideas &mdash; Explore, Dining &amp; Drive Times</h2>
+            <p class="text-sm text-slate-500">All spots below are <strong>100% optional</strong>. Tap <strong>+ Add to Day</strong> to pick a date, time, who&rsquo;s joining &amp; remarks (syncs with 10-Day Plan).</p>
           </div>
           <div class="flex items-center gap-2">
             <button type="button" id="openMapFromExploreBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-semibold">
               <i data-lucide="map" class="w-4 h-4 text-teal-700"></i>
               Tohoku Map
             </button>
-            <span class="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-amber-900">
-              Saved: <span id="shortlistCount">0</span>
-            </span>
+            <button type="button" id="jumpPlannedOptionalBtn" class="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-900 transition">
+              Planned Optional: <span id="shortlistCount">0</span>
+            </button>
           </div>
         </div>
 
@@ -366,17 +370,42 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap gap-1.5" id="exploreCategoryBar">
-            <button type="button" data-cat="all" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0f2942] text-white">All (29)</button>
+            <button type="button" data-cat="all" id="expCatAllBtn" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0f2942] text-white">All (31)</button>
             <button type="button" data-cat="place" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Places</button>
             <button type="button" data-cat="activity" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Activities</button>
             <button type="button" data-cat="dining" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Food &amp; Caf&eacute;s</button>
             <button type="button" data-cat="tokyo" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Tokyo</button>
-            <button type="button" data-cat="shortlist" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-100 text-amber-900 hover:bg-amber-200">Saved KIV</button>
+            <button type="button" data-cat="planned" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-900 hover:bg-emerald-200">Planned Optional</button>
           </div>
           <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-600 cursor-pointer">
             <input id="hideClosedToggle" type="checkbox" class="rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
             Hide winter closures
           </label>
+        </div>
+      </div>
+
+      <!-- Planned Optional Schedule Table (Day, Time, Who's Joining & Remarks) -->
+      <div id="plannedOptionalSection" class="hidden bg-white rounded-2xl border border-emerald-200 overflow-hidden shadow-sm">
+        <div class="px-5 py-3.5 bg-emerald-50 border-b border-emerald-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-emerald-950">Group&rsquo;s Planned Optional Stops</h3>
+            <p class="text-xs text-emerald-800">Automatically synced to your 10-Day Plan &amp; WhatsApp Day Copy.</p>
+          </div>
+          <button type="button" id="copyPlannedOptionalBtn" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">Copy List for WhatsApp</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+              <tr>
+                <th class="px-4 py-2.5 font-bold">Optional Spot</th>
+                <th class="px-4 py-2.5 font-bold">Day &amp; Time</th>
+                <th class="px-4 py-2.5 font-bold">Who&rsquo;s Joining</th>
+                <th class="px-4 py-2.5 font-bold">Remarks</th>
+                <th class="px-4 py-2.5 font-bold text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="plannedOptionalTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
         </div>
       </div>
 
@@ -489,77 +518,11 @@
         </div>
       </div>
 
-      <!-- Group Expense Split (Jap26) -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-lg font-bold text-[#0f2942]">4. Group Expense Split (Jap26)</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Official expenses are recorded in the shared Jap26 Google Sheet (8 core shares: Soon 4, Teo 3, Ler 1).</p>
-          </div>
-          <a href="https://docs.google.com/spreadsheets/d/1H1q7mXA66xDS_EgMTXyphnDj5iFDpW2Bl3WNVxSwwg4/edit?usp=drivesdk&ouid=112311525514924134511" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
-            Open Jap26 Google Sheet &rarr;
-          </a>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="familySplitCards"></div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-2">
-          <form id="addExpenseForm" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs sm:text-sm">
-            <div class="font-bold text-[#0f2942]">Quick Expense Calculator</div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" for="expItem">Item</label>
-              <input id="expItem" type="text" required placeholder="e.g. Hasshoku Seafood BBQ" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white" />
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" for="expCurrency">Currency</label>
-                <select id="expCurrency" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white">
-                  <option value="SGD">SGD</option>
-                  <option value="YEN">YEN</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" for="expAmount">Amount</label>
-                <input id="expAmount" type="number" step="0.01" min="0.01" required placeholder="120.00" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white" />
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" for="expPayer">Paid By</label>
-                <select id="expPayer" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white">
-                  <option value="Teo">Teo (YS / CK)</option>
-                  <option value="Soon">Soon (SBT / KK)</option>
-                  <option value="Ler">Ler (JL)</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" for="fxRateInput">1 YEN to SGD</label>
-                <input id="fxRateInput" type="number" step="0.00001" value="0.00809" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white" />
-              </div>
-            </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#0f2942] hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold">Add &amp; Recalculate</button>
-            <button type="button" id="resetExpensesBtn" class="w-full py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 text-xs font-semibold">Reset to Jap26 Baseline</button>
-          </form>
-
-          <div class="lg:col-span-2 rounded-xl border border-slate-200 overflow-hidden">
-            <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-600 uppercase">Tracked Bookings</span>
-              <span id="ledgerTotalBadge" class="text-xs font-bold text-teal-800"></span>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-xs sm:text-sm text-left">
-                <tbody id="expenseLedgerBody" class="divide-y divide-slate-100"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <!-- Complete Vouchers & Receipts Vault (Google Drive + Gmail) -->
       <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-lg font-bold text-[#0f2942]">5. Official Vouchers &amp; Receipts (Drive &amp; Gmail)</h2>
+            <h2 class="text-lg font-bold text-[#0f2942]">4. Official Vouchers &amp; Guides (Drive &amp; Gmail)</h2>
             <p class="text-xs sm:text-sm text-slate-500">Tap any item to open the official PDF voucher in Google Drive or receipt email in Gmail for counter verification.</p>
           </div>
           <a href="https://drive.google.com/drive/folders/1gvJKCuyExOL5hgIpgp100Ktza-evyLuU" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">Open Aomori Drive Folder &rarr;</a>
@@ -575,6 +538,155 @@
         </div>
 
         <div id="vouchersListGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4B: DEDICATED EXPENSES & RECEIPTS (JAP26) ==================== -->
+    <section id="panel-expenses" class="tab-panel hidden space-y-5">
+      <!-- Simple Top Summary & Split -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-[#0f2942]">Trip Expenses</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              8 shares: <strong>SBT (4)</strong> &middot; <strong>YS (3)</strong> &middot; <strong>JL (1)</strong> &middot; JN free
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://docs.google.com/spreadsheets/d/1H1q7mXA66xDS_EgMTXyphnDj5iFDpW2Bl3WNVxSwwg4/edit?usp=drivesdk&ouid=112311525514924134511" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+              Jap26 Sheet (YS) &rarr;
+            </a>
+            <a href="https://docs.google.com/spreadsheets/d/1-AtjDDEm1Lng3kNFDA6r0vy3yuWAGFGaUxxgOnUvECE/edit?usp=drivesdk&ouid=112311525514924134511" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+              SBT Copy &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Compact FX Rate + Currency View Toggle -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2.5 border-t border-slate-100 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="fxRateInput" class="font-semibold text-slate-700">1 YEN =</label>
+            <input id="fxRateInput" type="number" step="0.000001" value="0.008063" class="w-24 px-2 py-1 rounded-lg border border-slate-300 font-mono font-bold text-slate-900 bg-white" />
+            <span class="font-semibold text-slate-700">SGD</span>
+            <a href="https://www.google.com/finance/quote/JPY-SGD" target="_blank" rel="noopener" class="underline text-teal-800 font-medium">Google Finance &rarr;</a>
+          </div>
+          <div class="inline-flex items-center rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+            <button type="button" id="expViewSgdBtn" class="px-2.5 py-1 rounded-md text-xs font-bold cursor-pointer transition" style="background:#0f2942;color:#ffffff;">SGD first</button>
+            <button type="button" id="expViewYenBtn" class="px-2.5 py-1 rounded-md text-xs font-bold cursor-pointer transition" style="background:transparent;color:#334155;">YEN first</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5" id="familySplitCards"></div>
+      </div>
+
+      <!-- Shared Bookings & Receipts -->
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+        <div class="px-4 sm:px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-[#0f2942]">Shared Bookings &amp; Receipts</h3>
+            <p class="text-xs text-slate-500">Tap any badge to view the receipt.</p>
+          </div>
+          <div class="text-right">
+            <div id="ledgerTotalBadge" class="text-sm font-extrabold text-teal-800"></div>
+            <div id="ledgerTotalYenBadge" class="text-xs font-mono font-semibold text-slate-500"></div>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-slate-50/70 border-b border-slate-200 text-slate-600">
+              <tr>
+                <th class="px-4 py-2.5 font-bold">Booking</th>
+                <th class="px-3 py-2.5 font-bold">Paid By</th>
+                <th class="px-3 py-2.5 font-bold text-right">Cost</th>
+                <th class="px-4 py-2.5 font-bold">Receipt</th>
+                <th class="px-2 py-2.5"></th>
+              </tr>
+            </thead>
+            <tbody id="expenseLedgerBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Separate Bookings + Quick Add -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3 text-xs sm:text-sm">
+          <div>
+            <h3 class="text-base font-bold text-[#0f2942]">Separate Bookings</h3>
+            <p class="text-xs text-slate-500">Not part of the 8-share group split.</p>
+          </div>
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-bold text-[#0f2942]">Rach Ski Lesson (14 Dec)</div>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[11px] font-bold shrink-0">Paid by YS</span>
+              </div>
+              <div class="font-mono font-bold text-slate-800">YEN 75,000.00 &middot; <span id="skiLessonSgd">~SGD 604.73</span></div>
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                <a href="https://drive.google.com/file/d/1Um5Dzh8hGSHFZMV1KP6Z_UWbZydghjDi/view?usp=drivesdk" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-teal-800 font-semibold text-xs hover:bg-slate-100">Receipt &rarr;</a>
+                <a href="https://drive.google.com/file/d/14yyxXMKv-zJqYTW8gOLXwaqKDg8KOHqG/view?usp=drivesdk" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-teal-800 font-semibold text-xs hover:bg-slate-100">Dossier PDF &rarr;</a>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-bold text-[#0f2942]">Tokyo DisneySea (17 Dec)</div>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[11px] font-bold shrink-0">Paid by SBT</span>
+              </div>
+              <div class="font-mono font-bold text-slate-800">YEN 30,800.00 &middot; <span id="disneyTotalSgd">~SGD 248.34</span> <span class="text-xs font-sans font-normal text-slate-500">(Split 3 ways)</span></div>
+              <div id="disneySplitBox" class="rounded-lg bg-white border border-slate-200 p-2.5 space-y-1 text-xs"></div>
+              <div class="flex flex-wrap gap-1.5">
+                <a href="https://drive.google.com/file/d/1winEJmJEvGnmwgwoqQAMJit6LJaLXJ_N/view?usp=drivesdk" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-teal-800 font-semibold text-xs hover:bg-slate-100">Tickets PDF &rarr;</a>
+              </div>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+            <strong>3 receipts with SBT:</strong> Shinjuku Airbnb, Subaru Forester, Keisei Skyliner.
+          </div>
+        </div>
+
+        <form id="addExpenseForm" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3 text-xs sm:text-sm">
+          <div>
+            <h3 class="text-base font-bold text-[#0f2942]">Add On-Trip Expense</h3>
+            <p class="text-xs text-slate-500">Add meals, petrol, or tolls to preview the 8-share split.</p>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" for="expItem">What for?</label>
+            <input id="expItem" type="text" required placeholder="e.g. Seafood BBQ or Petrol" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1" for="expCurrency">Currency</label>
+              <select id="expCurrency" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white">
+                <option value="YEN">YEN</option>
+                <option value="SGD">SGD</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1" for="expAmount">Amount</label>
+              <input id="expAmount" type="number" step="0.01" min="0.01" required placeholder="15000" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white" />
+            </div>
+          </div>
+          <div id="expLivePreview" class="px-3 py-2 rounded-xl bg-teal-50 border border-teal-200 text-xs font-mono font-bold text-teal-900">
+            Enter an amount to see SGD &amp; YEN
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1" for="expPayer">Who paid?</label>
+              <select id="expPayer" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white">
+                <option value="Teo">YS (Main · 3 shares)</option>
+                <option value="Soon">SBT (Main · 4 shares)</option>
+                <option value="Ler">JL (Solo · 1 share)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1" for="expRemark">Note (optional)</label>
+              <input id="expRemark" type="text" placeholder="e.g. Day 3 lunch" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white" />
+            </div>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#0f2942] hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold">Add Expense</button>
+            <button type="button" id="resetExpensesBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-xs font-semibold">Reset</button>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -704,6 +816,53 @@
   </main>
 
   <!-- Pocket Tools Modal: YEN <-> SGD Converter & Show-to-Staff Japanese Phrase Cards -->
+  <!-- Optional Spot Planner Modal (Day, Time, Who's Joining & Remarks) -->
+  <div id="planSpotModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Add Optional Spot to a Day">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-200">
+        <div>
+          <span class="inline-block px-2 py-0.5 rounded bg-sky-100 text-sky-900 text-[11px] font-bold">Optional Activity Planner</span>
+          <h3 id="planSpotTitle" class="text-lg font-extrabold text-[#0f2942] mt-1">Spot Name</h3>
+          <div id="planSpotArea" class="text-xs text-slate-500"></div>
+        </div>
+        <button type="button" id="closePlanSpotBtn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Close</button>
+      </div>
+
+      <form id="planSpotForm" class="space-y-3.5 text-sm">
+        <input type="hidden" id="planSpotId" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" for="planSpotDay">Choose Day &amp; Date</label>
+          <select id="planSpotDay" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-medium text-sm"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" for="planSpotTime">Preferred Time</label>
+          <input id="planSpotTime" type="text" required placeholder="e.g. 02:00pm–03:30pm" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+          <div class="flex flex-wrap gap-1.5 mt-1.5">
+            <button type="button" data-qtime="09:30am–11:30am" class="qtime-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">Morning</button>
+            <button type="button" data-qtime="12:30pm–02:00pm" class="qtime-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">Lunch</button>
+            <button type="button" data-qtime="02:30pm–04:00pm" class="qtime-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">Afternoon</button>
+            <button type="button" data-qtime="06:00pm–08:00pm" class="qtime-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">Dinner / Evening</button>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-bold text-slate-700">Who&rsquo;s Joining?</label>
+            <button type="button" id="toggleAllMembersBtn" class="text-xs font-bold text-teal-700 hover:underline">Select All 9</button>
+          </div>
+          <div id="planSpotMembersGrid" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" for="planSpotRemarks">Remarks (Optional)</label>
+          <input id="planSpotRemarks" type="text" placeholder="e.g. Bring camera, split into 2 tables, check snow..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow-sm transition">Save to Day Plan</button>
+          <button type="button" id="removePlanSpotBtn" class="hidden px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold">Remove</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="pocketToolsModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="YEN Converter and Japanese Phrase Cards">
     <div class="w-full max-w-lg bg-white rounded-2xl overflow-hidden shadow-2xl max-h-[88vh] flex flex-col">
       <div class="px-4 py-3.5 bg-[#0f2942] text-white flex items-center justify-between">
@@ -713,20 +872,30 @@
         </button>
       </div>
       <div class="p-4 sm:p-5 overflow-y-auto space-y-5 text-sm">
-        <!-- Quick Converter -->
+        <!-- Quick 2-Way YEN <-> SGD Converter -->
         <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 space-y-3">
-          <div class="font-bold text-teal-950">Quick YEN &rarr; SGD Converter (1 YEN = 0.00809 SGD)</div>
-          <div class="flex items-center gap-2">
-            <input id="quickYenInput" type="number" step="100" min="0" value="5000" placeholder="Enter YEN amount" class="flex-1 px-3.5 py-2.5 rounded-xl border border-teal-300 bg-white text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
-            <span class="text-xs font-bold text-teal-900">YEN</span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="quickConvTitle" class="font-bold text-teal-950">Quick YEN &rarr; SGD Converter</div>
+            <div class="inline-flex rounded-lg bg-white border border-teal-300 p-0.5 text-xs font-bold shadow-sm">
+              <button type="button" id="convModeYenBtn" class="px-3 py-1.5 rounded-md cursor-pointer transition" style="background:#0f2942;color:#ffffff;">YEN &rarr; SGD</button>
+              <button type="button" id="convModeSgdBtn" class="px-3 py-1.5 rounded-md cursor-pointer transition" style="background:transparent;color:#134e4a;">SGD &rarr; YEN</button>
+            </div>
           </div>
-          <div class="flex flex-wrap gap-1.5">
+          <div class="flex items-center gap-2 w-full">
+            <input id="quickYenInput" type="number" step="100" min="0" value="5000" placeholder="Enter amount" class="min-w-0 w-full flex-1 px-3.5 py-2.5 rounded-xl border border-teal-300 bg-white text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+            <button type="button" id="quickConvUnitBadge" title="Tap to swap YEN and SGD" class="shrink-0 px-3 py-2.5 rounded-xl bg-teal-100 hover:bg-teal-200 border border-teal-300 text-xs font-extrabold text-teal-950 cursor-pointer transition">&#8644; YEN</button>
+          </div>
+          <div id="quickConvPresets" class="flex flex-wrap gap-1.5">
             <button type="button" data-qyen="1000" class="qyen-btn px-2.5 py-1 rounded-lg bg-white border border-teal-200 text-xs font-semibold text-teal-900">1,000</button>
             <button type="button" data-qyen="5500" class="qyen-btn px-2.5 py-1 rounded-lg bg-white border border-teal-200 text-xs font-semibold text-teal-900">5,500</button>
             <button type="button" data-qyen="10000" class="qyen-btn px-2.5 py-1 rounded-lg bg-white border border-teal-200 text-xs font-semibold text-teal-900">10,000</button>
             <button type="button" data-qyen="50000" class="qyen-btn px-2.5 py-1 rounded-lg bg-white border border-teal-200 text-xs font-semibold text-teal-900">50,000</button>
           </div>
-          <div id="quickYenResult" class="text-lg font-extrabold text-[#0f2942] pt-1">YEN 5,000.00 = SGD 40.45</div>
+          <div id="quickYenResult" class="text-lg font-extrabold text-[#0f2942] pt-1">YEN 5,000.00 = SGD 40.32</div>
+          <div class="text-[11px] text-teal-900/80 pt-1 border-t border-teal-200/70">
+            Mid-market rate: <strong id="quickConvRateLabel">1 YEN = 0.008063 SGD (1 SGD = 124.02 YEN)</strong> &middot; Source:
+            <a href="https://www.google.com/finance/quote/JPY-SGD" target="_blank" rel="noopener" class="underline font-bold text-teal-950">Google Finance JPY/SGD &rarr;</a>
+          </div>
         </div>
 
         <!-- Show-to-Staff Japanese Phrase Cards -->
@@ -802,9 +971,9 @@
         <i data-lucide="ticket" class="w-5 h-5 mb-0.5"></i>
         <span>Bookings</span>
       </button>
-      <button type="button" id="mobPocketToolsBtn" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold text-amber-900 bg-amber-50 transition">
-        <i data-lucide="languages" class="w-5 h-5 mb-0.5 text-amber-700"></i>
-        <span>YEN/JP</span>
+      <button type="button" data-tab="expenses" aria-selected="false" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold text-slate-600 transition">
+        <i data-lucide="wallet" class="w-5 h-5 mb-0.5"></i>
+        <span>Expenses</span>
       </button>
     </div>
   </nav>
@@ -1221,15 +1390,79 @@
     ];
 
     const DEFAULT_EXPENSES = [
-      { id: 'e1', item: 'Private Zen Villa, Hirono (Airbnb)', payer: 'Teo', sgd: 2043.90, note: 'Jap26 verified' },
-      { id: 'e2', item: 'Subaru Forester Rental (Nippon)', payer: 'Soon', sgd: 546.75, note: 'Jap26 verified' },
-      { id: 'e3', item: 'Nissan Serena Rental (ORIX - YEN 84,700.00)', payer: 'Teo', sgd: 695.05, note: 'Pay at pickup' },
-      { id: 'e4', item: 'Shinkansen Hayabusa 16 (Hachinohe -> Ueno)', payer: 'Teo', sgd: 1073.24, note: 'Jap26 verified' },
-      { id: 'e5', item: 'Shinkansen Hayabusa 41 (Ueno -> Hachinohe)', payer: 'Teo', sgd: 1112.00, note: 'Jap26 verified' },
-      { id: 'e6', item: 'Comfort Hotel Hachinohe (4 Twin Rooms)', payer: 'Teo', sgd: 397.00, note: 'Pay on-site by CK' },
-      { id: 'e7', item: 'Keisei Skyliner (Narita -> Ueno)', payer: 'Soon', sgd: 134.80, note: 'Jap26 verified' },
-      { id: 'e8', item: 'Klook 14-Seater Airport Van (20 Dec)', payer: 'Teo', sgd: 321.61, note: 'Jap26 verified (Ref ZST091830)' }
+      {
+        id: 'e1', item: 'Private Zen Villa, Hirono (Airbnb · 4 Nights)', payer: 'Teo', sgd: 2043.90, yenExact: null,
+        note: 'Jap26 verified · Paid by YS (Ref #HM9BKWEFKC)',
+        receipts: [
+          { label: 'Payment Schedule (Drive)', url: 'https://drive.google.com/file/d/1yGI3PjlL-wmj9iz-vbnXCWe6VkmDLPpU/view?usp=drivesdk', kind: 'drive' },
+          { label: 'Booking Screenshot', url: 'https://drive.google.com/file/d/13Svilqxg-vJXvXmqHfbl2UtgmHwdk5rI/view?usp=drivesdk', kind: 'drive' },
+          { label: 'Receipt RCB3RJMD8A (Gmail)', url: 'https://mail.google.com/mail/?authuser=teoyeowseng@gmail.com#all/thread-f:1882361730306142385', kind: 'gmail' }
+        ]
+      },
+      {
+        id: 'e9', item: 'Takadanobaba / Shinjuku Airbnb (4 Nights)', payer: 'Soon', sgd: 0.00, yenExact: null,
+        note: 'Blank in YS Jap26 (SGD 2,482.02 in SBT copy · Ref #HMJFNDSCMA)',
+        missingReceipt: 'Receipts With SBT',
+        receipts: [
+          { label: 'Booking Screenshot (Drive)', url: 'https://drive.google.com/file/d/1-2dRdUZ-0hKBxpEM7iLx4a1546Ik-YnR/view?usp=drivesdk', kind: 'drive' }
+        ]
+      },
+      {
+        id: 'e2', item: 'Subaru Forester 4WD Rental (Nippon)', payer: 'Soon', sgd: 546.75, yenExact: null,
+        note: 'Jap26 verified · Pre-paid via Klook by SBT',
+        missingReceipt: 'Receipts With SBT',
+        receipts: [
+          { label: 'Car Rentals Summary PDF', url: 'https://drive.google.com/file/d/1f465OhRgxU7dhAkkQzeN8Hfhx0vdEx-I/view?usp=drivesdk', kind: 'drive' }
+        ]
+      },
+      {
+        id: 'e3', item: 'Nissan Serena 8-Seater 4WD Rental (ORIX)', payer: 'Teo', sgd: 695.05, yenExact: 84700.00,
+        note: 'Pay at pickup (Ref #K0434081 / Klook #ZRH976580)',
+        receipts: [
+          { label: 'ORIX Voucher PDF (Drive)', url: 'https://drive.google.com/file/d/1PM6oEdXpzc8pXoyJCTDL8OXFme8kX7aR/view?usp=drivesdk', kind: 'drive' },
+          { label: 'Klook Email (Gmail)', url: 'https://mail.google.com/mail/?authuser=teoyeowseng@gmail.com#all/thread-f:1875781132421917987', kind: 'gmail' }
+        ]
+      },
+      {
+        id: 'e4', item: 'Shinkansen Hayabusa 16 (Hachinohe → Ueno, 16 Dec)', payer: 'Teo', sgd: 1073.24, yenExact: 132960.00,
+        note: 'Jap26 verified · 2× YEN 66,480.00 (YS #E31638 & CK #E78773)',
+        receipts: [
+          { label: 'YS Ticket PDF (Drive)', url: 'https://drive.google.com/file/d/197qunpSMyP5Ngs-Kwt5exQL4bguhTgGp/view?usp=drivesdk', kind: 'drive' },
+          { label: 'CK Ticket PDF (Drive)', url: 'https://drive.google.com/file/d/1tdSTb4iezwTcUu7zb1U4qXN3H-ViBrv7/view?usp=drivesdk', kind: 'drive' }
+        ]
+      },
+      {
+        id: 'e5', item: 'Shinkansen Hayabusa 41 (Ueno → Hachinohe, 11 Dec)', payer: 'Teo', sgd: 1112.00, yenExact: 134560.00,
+        note: 'Jap26 verified · 2× YEN 67,280.00 (YS #E17213 & CK #E11468)',
+        receipts: [
+          { label: 'YS Ticket PDF (Drive)', url: 'https://drive.google.com/file/d/12Agf31kuxkCoMoj-0Xmt5xM29Hmwb5mJ/view?usp=drivesdk', kind: 'drive' },
+          { label: 'CK Ticket PDF (Drive)', url: 'https://drive.google.com/file/d/1mw9Jq9Vf1wTJbIj0QqvMq_oJAz3jRn1K/view?usp=drivesdk', kind: 'drive' }
+        ]
+      },
+      {
+        id: 'e6', item: 'Comfort Hotel Hachinohe (4 Twin Rooms, 11 Dec)', payer: 'Teo', sgd: 397.00, yenExact: 49200.00,
+        note: 'Pay on-site by CK (Conf #5864.248.569 · PIN 4261)',
+        receipts: [
+          { label: 'Booking PDF (Drive)', url: 'https://drive.google.com/file/d/19i5NB56lOBgGyBQ2uc2Wa5JpL1ycS4Em/view?usp=drivesdk', kind: 'drive' }
+        ]
+      },
+      {
+        id: 'e8', item: '14-Seater Private Van to Narita (20 Dec)', payer: 'Teo', sgd: 321.61, yenExact: null,
+        note: 'Jap26: SGD 321.61 (Klook receipt SGD 311.40 after SGD 10.00 promo · Ref #ZST091830)',
+        receipts: [
+          { label: 'Klook Receipt PDF (Drive)', url: 'https://drive.google.com/file/d/1AOY98TsjKHl5s-f0mgnjOpJwVp86oCgV/view?usp=drivesdk', kind: 'drive' },
+          { label: 'Van Voucher PDF (Drive)', url: 'https://drive.google.com/file/d/1IWJCNpggnLJiIGe6I_1sPHBAYOx9L2iG/view?usp=drivesdk', kind: 'drive' }
+        ]
+      },
+      {
+        id: 'e7', item: 'Keisei Skyliner (Narita T1 → Ueno, 11 Dec)', payer: 'Soon', sgd: 134.80, yenExact: null,
+        note: 'Jap26 verified · Pre-paid vouchers by SBT',
+        missingReceipt: 'Receipts With SBT',
+        receipts: []
+      }
     ];
+
+    const GROUP_MEMBERS = ['SBT', 'YS', 'CK', 'Nat', 'JL', 'Ash', 'Rach', 'KK', 'JN'];
 
     let state = {
       activeTab: 'overview',
@@ -1237,8 +1470,11 @@
       itineraryFilter: 'all',
       activeKivMap: loadState('jp26_kiv_map', null),
       checklistDone: loadState('jp26_checklist_v2', { pt1: true, pt2: true }),
-      shortlist: loadState('jp26_shortlist', ['s6', 's10', 's18', 's20', 's28', 's29']),
-      expenses: loadState('jp26_expenses', DEFAULT_EXPENSES),
+      plannedSpots: loadState('jp26_planned_spots_v1', {
+        s18: { day: 5, time: '12:45pm–02:45pm', members: ['SBT', 'YS', 'CK', 'Nat', 'JL', 'Ash', 'Rach', 'KK', 'JN'], remarks: 'Host Taka BBQ pick (grill seafood & Wagyu)' },
+        s29: { day: 7, time: '11:30am–04:30pm', members: ['SBT', 'YS', 'CK', 'JL', 'KK'], remarks: 'Non-DisneySea group · Diamond Fuji sunset ~04:12pm' }
+      }),
+      expenses: loadState('jp26_expenses_v3', DEFAULT_EXPENSES),
       exploreCat: 'all',
       exploreSearch: '',
       exploreAnchor: 'villa',
@@ -1310,14 +1546,33 @@
         <h3 class="text-xl font-extrabold mt-1">Day ${dayObj.day} &mdash; ${dayObj.date}: ${dayObj.title}</h3>
       `;
 
-      const filtered = dayObj.items.filter(it => {
+      const customPlannedItems = Object.entries(state.plannedSpots || {})
+        .filter(([sid, p]) => Number(p.day) === dayObj.day)
+        .map(([sid, p]) => {
+          const sp = EXPLORE_SPOTS.find(x => x.id === sid);
+          if (!sp) return null;
+          const whoText = (p.members && p.members.length === GROUP_MEMBERS.length) ? 'All 9 Pax' : (p.members && p.members.length ? p.members.join(', ') : 'Anyone keen');
+          return {
+            id: `plan-${sid}`,
+            spotId: sid,
+            time: p.time || 'Flexible',
+            title: sp.name,
+            type: 'planned',
+            note: `Joining: ${whoText}${p.remarks ? ` · Remarks: ${p.remarks}` : ''} (${sp.area})`,
+            map: sp.map
+          };
+        }).filter(Boolean);
+
+      const allDayItems = [...dayObj.items, ...customPlannedItems];
+
+      const filtered = allDayItems.filter(it => {
         if (state.itineraryFilter === 'fixed') return it.type === 'fixed';
         if (state.itineraryFilter === 'kiv') return it.type !== 'fixed';
-        if (state.itineraryFilter === 'active') return it.type === 'fixed' || !!state.activeKivMap[it.id];
+        if (state.itineraryFilter === 'active') return it.type === 'fixed' || it.type === 'planned' || !!state.activeKivMap[it.id];
         return true;
       });
 
-      const activeCount = dayObj.items.filter(it => it.type === 'fixed' || !!state.activeKivMap[it.id]).length;
+      const activeCount = allDayItems.filter(it => it.type === 'fixed' || it.type === 'planned' || !!state.activeKivMap[it.id]).length;
       document.getElementById('dayCountSummary').textContent = `${filtered.length} shown · ${activeCount} in active plan`;
 
       const container = document.getElementById('dayTimelineContainer');
@@ -1328,16 +1583,19 @@
 
       container.innerHTML = filtered.map(it => {
         const isFixed = it.type === 'fixed';
+        const isPlanned = it.type === 'planned';
         const isTaka = it.type === 'taka';
-        const isOn = isFixed || !!state.activeKivMap[it.id];
+        const isOn = isFixed || isPlanned || !!state.activeKivMap[it.id];
         const badgeHtml = isFixed
           ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800">FIXED</span>`
-          : isTaka
-            ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-900">KIV &middot; HOST TAKA</span>`
-            : `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-sky-100 text-sky-900">KIV / OPTIONAL</span>`;
+          : isPlanned
+            ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-teal-100 text-teal-900">OPTIONAL &middot; GROUP PICK</span>`
+            : isTaka
+              ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-900">KIV &middot; HOST TAKA</span>`
+              : `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-sky-100 text-sky-900">KIV / OPTIONAL</span>`;
 
         return `
-          <div class="bg-white rounded-2xl border ${isOn ? 'border-slate-200' : 'border-dashed border-slate-300 opacity-75'} p-4 sm:p-5 transition">
+          <div class="bg-white rounded-2xl border ${isPlanned ? 'border-teal-300 bg-teal-50/20' : isOn ? 'border-slate-200' : 'border-dashed border-slate-300 opacity-75'} p-4 sm:p-5 transition">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div class="space-y-1.5 flex-1 min-w-[220px]">
                 <div class="flex flex-wrap items-center gap-2">
@@ -1349,7 +1607,9 @@
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 ${it.map ? `<a href="${it.map}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold">Maps</a>` : ''}
-                ${!isFixed ? `
+                ${isPlanned ? `
+                  <button type="button" data-plan-spot="${it.spotId}" class="open-plan-spot-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-700 text-white hover:bg-teal-800 transition">Edit</button>
+                ` : !isFixed ? `
                   <button type="button" data-toggle-kiv="${it.id}" class="kiv-toggle-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${isOn ? 'bg-teal-700 text-white hover:bg-teal-800' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-50'}">
                     ${isOn ? 'In Plan' : '+ Add'}
                   </button>
@@ -1364,12 +1624,20 @@
     function copyWhatsAppDay() {
       const dayObj = DAYS_DATA.find(d => d.day === state.selectedDay) || DAYS_DATA[0];
       const activeItems = dayObj.items.filter(it => it.type === 'fixed' || !!state.activeKivMap[it.id]);
+      const plannedForDay = Object.entries(state.plannedSpots || {})
+        .filter(([sid, p]) => Number(p.day) === dayObj.day)
+        .map(([sid, p]) => {
+          const sp = EXPLORE_SPOTS.find(x => x.id === sid);
+          if (!sp) return null;
+          const who = (p.members && p.members.length === GROUP_MEMBERS.length) ? 'All 9' : (p.members && p.members.length ? p.members.join(', ') : 'Optional');
+          return { time: p.time || 'Flexible', type: 'planned', title: sp.name, note: `Joining: ${who}${p.remarks ? ` · ${p.remarks}` : ''}` };
+        }).filter(Boolean);
       const lines = [
         `*Day ${dayObj.day} — ${dayObj.date}: ${dayObj.title}*`,
         `_${dayObj.leg} · Stay: ${dayObj.stay}_`
       ];
-      activeItems.forEach(it => {
-        const tag = it.type === 'fixed' ? '[FIXED]' : '[KIV]';
+      [...activeItems, ...plannedForDay].forEach(it => {
+        const tag = it.type === 'fixed' ? '[FIXED]' : it.type === 'planned' ? '[OPTIONAL PICK]' : '[KIV]';
         lines.push(`- *${it.time}* ${tag} *${it.title}*: ${it.note}`);
       });
       copyText(lines.join('\n\n'), `Copied Day ${dayObj.day} for WhatsApp!`);
@@ -1385,12 +1653,49 @@
     }
 
     function renderExplore() {
-      document.getElementById('shortlistCount').textContent = state.shortlist.length;
+      const plannedEntries = Object.entries(state.plannedSpots || {}).filter(([sid]) => EXPLORE_SPOTS.some(x => x.id === sid));
+      document.getElementById('shortlistCount').textContent = plannedEntries.length;
+      const allBtn = document.getElementById('expCatAllBtn');
+      if (allBtn) allBtn.textContent = `All (${EXPLORE_SPOTS.length})`;
+
+      const tableSec = document.getElementById('plannedOptionalSection');
+      const tableBody = document.getElementById('plannedOptionalTableBody');
+      if (plannedEntries.length) {
+        tableSec.classList.remove('hidden');
+        plannedEntries.sort((a, b) => Number(a[1].day) - Number(b[1].day));
+        tableBody.innerHTML = plannedEntries.map(([sid, p]) => {
+          const sp = EXPLORE_SPOTS.find(x => x.id === sid);
+          const dayObj = DAYS_DATA.find(d => d.day === Number(p.day));
+          const dayLabel = dayObj ? `Day ${dayObj.day} (${dayObj.date})` : `Day ${p.day}`;
+          const who = (p.members && p.members.length === GROUP_MEMBERS.length) ? 'All 9 Pax' : (p.members && p.members.length ? p.members.join(', ') : 'Anyone keen');
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-3">
+                <div class="font-bold text-[#0f2942]">${sp.name}</div>
+                <div class="text-xs text-slate-500">${sp.area}</div>
+              </td>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <div class="font-semibold text-teal-800">${dayLabel}</div>
+                <div class="text-xs text-slate-600">${p.time || 'Flexible'}</div>
+              </td>
+              <td class="px-4 py-3 text-slate-700 font-medium">${who}</td>
+              <td class="px-4 py-3 text-slate-600">${p.remarks || '<span class="text-slate-400">&mdash;</span>'}</td>
+              <td class="px-4 py-3 text-right whitespace-nowrap space-x-2">
+                <button type="button" data-plan-spot="${sid}" class="open-plan-spot-btn text-xs font-bold text-teal-700 hover:underline">Edit</button>
+                <button type="button" data-unplan-spot="${sid}" class="unplan-spot-btn text-xs font-bold text-rose-600 hover:underline">Remove</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } else {
+        tableSec.classList.add('hidden');
+      }
+
       const q = state.exploreSearch.trim().toLowerCase();
       const filtered = EXPLORE_SPOTS.filter(s => {
         if (state.hideClosed && s.closedWinter) return false;
-        if (state.exploreCat === 'shortlist' && !state.shortlist.includes(s.id)) return false;
-        if (state.exploreCat !== 'all' && state.exploreCat !== 'shortlist' && s.cat !== state.exploreCat) return false;
+        if (state.exploreCat === 'planned' && !(state.plannedSpots && state.plannedSpots[s.id])) return false;
+        if (state.exploreCat !== 'all' && state.exploreCat !== 'planned' && s.cat !== state.exploreCat) return false;
         if (q) {
           const hay = `${s.name} ${s.area} ${s.desc} ${s.hours} ${s.source}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -1406,27 +1711,32 @@
 
       const grid = document.getElementById('exploreCardsGrid');
       if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No matching spots found.</div>`;
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No matching optional spots found.</div>`;
         return;
       }
 
       grid.innerHTML = filtered.map(s => {
-        const isSaved = state.shortlist.includes(s.id);
+        const plan = state.plannedSpots ? state.plannedSpots[s.id] : null;
+        const dayObj = plan ? DAYS_DATA.find(d => d.day === Number(plan.day)) : null;
+        const whoText = plan ? ((plan.members && plan.members.length === GROUP_MEMBERS.length) ? 'All 9 Pax' : (plan.members && plan.members.length ? plan.members.join(', ') : 'Anyone keen')) : '';
         const driveBadge = s.dist
           ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold ${state.roadFactor > 1 ? 'bg-amber-100 text-amber-900' : 'bg-teal-50 text-teal-800'}">~${s.dist[state.exploreAnchor].km} km &middot; ${formatDriveMins(s.dist[state.exploreAnchor].min)}</span>`
           : `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-800">${s.transitText}</span>`;
 
         return `
-          <div class="bg-white rounded-2xl border ${s.closedWinter ? 'border-rose-200 bg-rose-50/30' : 'border-slate-200'} p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div class="bg-white rounded-2xl border ${s.closedWinter ? 'border-rose-200 bg-rose-50/30' : plan ? 'border-emerald-300 ring-1 ring-emerald-200' : 'border-slate-200'} p-4 sm:p-5 flex flex-col justify-between gap-3">
             <div class="space-y-2">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded text-[11px] font-bold ${s.source === 'Host Taka' ? 'bg-amber-100 text-amber-900' : 'bg-sky-100 text-sky-900'}">${s.source}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-bold ${s.source === 'Host Taka' ? 'bg-amber-100 text-amber-900' : s.closedWinter ? 'bg-rose-100 text-rose-900' : 'bg-sky-100 text-sky-900'}">${s.source}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-600">Optional</span>
                   ${s.closedWinter ? `<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-600 text-white">Closed Winter</span>` : ''}
                 </div>
-                <button type="button" data-shortlist-id="${s.id}" class="shortlist-btn text-xs font-semibold px-3 py-1 rounded-lg border transition ${isSaved ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
-                  ${isSaved ? 'Saved' : '+ Save'}
-                </button>
+                ${!s.closedWinter ? `
+                  <button type="button" data-plan-spot="${s.id}" class="open-plan-spot-btn text-xs font-bold px-3 py-1.5 rounded-lg border transition shrink-0 ${plan ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700' : 'bg-teal-50 text-teal-900 border-teal-200 hover:bg-teal-100'}">
+                    ${plan ? `✓ Day ${plan.day}` : '+ Add to Day'}
+                  </button>
+                ` : ''}
               </div>
               <div>
                 <h3 class="text-base font-bold text-[#0f2942]">${s.name}</h3>
@@ -1434,6 +1744,13 @@
               </div>
               <p class="text-sm text-slate-600 leading-relaxed">${s.desc}</p>
               <div class="text-xs text-slate-500"><strong>Hours:</strong> ${s.hours}</div>
+              ${plan ? `
+                <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 space-y-0.5">
+                  <div class="font-bold">Planned: ${dayObj ? `Day ${dayObj.day} (${dayObj.date})` : `Day ${plan.day}`} &middot; ${plan.time || 'Flexible'}</div>
+                  <div><strong>Joining:</strong> ${whoText}</div>
+                  ${plan.remarks ? `<div><strong>Remarks:</strong> ${plan.remarks}</div>` : ''}
+                </div>
+              ` : ''}
             </div>
             <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
               ${driveBadge}
@@ -1504,13 +1821,43 @@
       `).join('');
     }
 
+    let expPrimaryCurrency = 'SGD';
+
+    function setExpPrimaryCurrency(curr) {
+      expPrimaryCurrency = curr === 'YEN' ? 'YEN' : 'SGD';
+      const isSgd = expPrimaryCurrency === 'SGD';
+      const sgdBtn = document.getElementById('expViewSgdBtn');
+      const yenBtn = document.getElementById('expViewYenBtn');
+      if (sgdBtn) {
+        sgdBtn.style.background = isSgd ? '#0f2942' : 'transparent';
+        sgdBtn.style.color = isSgd ? '#ffffff' : '#334155';
+      }
+      if (yenBtn) {
+        yenBtn.style.background = !isSgd ? '#0f2942' : 'transparent';
+        yenBtn.style.color = !isSgd ? '#ffffff' : '#334155';
+      }
+      renderExpenses();
+    }
+
     function renderExpenses() {
+      const fx = Number(document.getElementById('fxRateInput')?.value) || 0.008063;
+      const toYen = sgdVal => sgdVal / fx;
+      const yenFirst = expPrimaryCurrency === 'YEN';
+      const pairFmt = (sgdVal, yenVal, exactYen = false) => {
+        const sTxt = fmtCurrency(sgdVal, 'SGD');
+        const yTxt = `${exactYen ? '' : '~'}${fmtCurrency(yenVal, 'YEN')}`;
+        return yenFirst ? { big: yTxt, sub: sTxt } : { big: sTxt, sub: yTxt };
+      };
+
       const total = state.expenses.reduce((s, e) => s + Number(e.sgd || 0), 0);
+      const totalYen = state.expenses.reduce((s, e) => s + (e.yenExact ? Number(e.yenExact) : toYen(Number(e.sgd || 0))), 0);
+
       const shares = [
-        { key: 'Soon', label: 'Soon Family (4 Shares)', count: 4 },
-        { key: 'Teo', label: 'Teo Family (3 Shares)', count: 3 },
-        { key: 'Ler', label: 'JL (1 Share)', count: 1 }
+        { key: 'Soon', main: 'SBT', tag: 'SBT (Main)', sharesTxt: '4 shares', members: 'SBT, KK, Ash, Nat', count: 4 },
+        { key: 'Teo', main: 'YS', tag: 'YS (Main)', sharesTxt: '3 shares', members: 'YS, CK, Rach', count: 3 },
+        { key: 'Ler', main: 'JL', tag: 'JL', sharesTxt: '1 share', members: 'Solo · JN free', count: 1 }
       ];
+      const payerShort = { Soon: 'SBT', Teo: 'YS', Ler: 'JL' };
       const paidBy = { Soon: 0, Teo: 0, Ler: 0 };
       state.expenses.forEach(e => { paidBy[e.payer] = (paidBy[e.payer] || 0) + Number(e.sgd || 0); });
 
@@ -1518,34 +1865,97 @@
         const fairShare = (total * f.count) / 8;
         const paid = paidBy[f.key] || 0;
         const net = paid - fairShare;
+        const sharePair = pairFmt(fairShare, toYen(fairShare));
+        const paidPair = pairFmt(paid, toYen(paid));
+        const netPair = pairFmt(Math.abs(net), toYen(Math.abs(net)));
         const netColor = net >= 0 ? 'text-emerald-800 bg-emerald-50 border-emerald-200' : 'text-rose-800 bg-rose-50 border-rose-200';
-        const netLabel = net >= 0 ? `Receives ${fmtCurrency(net, 'SGD')}` : `Owes ${fmtCurrency(Math.abs(net), 'SGD')}`;
+        const netLabel = net >= 0
+          ? `${f.main} gets back ${netPair.big} (${netPair.sub})`
+          : `${f.main} pays ${netPair.big} (${netPair.sub})`;
         return `
-          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
-            <div class="text-xs font-bold text-slate-500 uppercase">${f.label}</div>
-            <div class="text-lg font-extrabold text-[#0f2942]">Share: ${fmtCurrency(fairShare, 'SGD')}</div>
-            <div class="text-xs text-slate-600">Paid: <strong>${fmtCurrency(paid, 'SGD')}</strong></div>
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-[#0f2942]">${f.tag}</span>
+              <span class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-bold text-slate-600">${f.sharesTxt}</span>
+            </div>
+            <div class="text-xs text-slate-500">${f.members}</div>
+            <div class="pt-1">
+              <div class="text-base sm:text-lg font-extrabold text-[#0f2942]">${sharePair.big}</div>
+              <div class="text-xs font-mono text-slate-500">${sharePair.sub}</div>
+            </div>
+            <div class="text-xs text-slate-600">Paid so far: <strong>${paidPair.big}</strong></div>
             <div class="text-xs font-bold px-2.5 py-1.5 rounded-lg border ${netColor}">${netLabel}</div>
           </div>
         `;
       }).join('');
 
-      document.getElementById('ledgerTotalBadge').textContent = `Total: ${fmtCurrency(total, 'SGD')}`;
-      document.getElementById('kpiTrackedTotal').textContent = fmtCurrency(total, 'SGD');
+      // Sync Separate Bookings with live FX
+      const skiEl = document.getElementById('skiLessonSgd');
+      if (skiEl) skiEl.textContent = `~${fmtCurrency(75000 * fx, 'SGD')}`;
+      const disneyTotal = 30800;
+      const disneyOneShare = disneyTotal / 3;
+      const disneyTwoShares = disneyOneShare * 2;
+      const dTotEl = document.getElementById('disneyTotalSgd');
+      if (dTotEl) dTotEl.textContent = `~${fmtCurrency(disneyTotal * fx, 'SGD')}`;
+      const dBox = document.getElementById('disneySplitBox');
+      if (dBox) {
+        dBox.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-700"><strong>SBT</strong> (Ash &amp; Nat &middot; 2 shares)</span>
+            <span class="font-mono font-bold text-slate-900 text-right">${fmtCurrency(disneyTwoShares, 'YEN')} (~${fmtCurrency(disneyTwoShares * fx, 'SGD')})</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-700"><strong>YS</strong> (Rach &middot; 1 share)</span>
+            <span class="font-mono font-bold text-slate-900 text-right">${fmtCurrency(disneyOneShare, 'YEN')} (~${fmtCurrency(disneyOneShare * fx, 'SGD')})</span>
+          </div>
+          <div class="pt-1 border-t border-slate-100 flex items-center justify-between gap-2 text-emerald-900 font-bold">
+            <span>YS pays SBT</span>
+            <span class="font-mono text-right">${fmtCurrency(disneyOneShare, 'YEN')} (~${fmtCurrency(disneyOneShare * fx, 'SGD')})</span>
+          </div>
+        `;
+      }
 
-      document.getElementById('expenseLedgerBody').innerHTML = state.expenses.map(e => `
-        <tr class="hover:bg-slate-50">
-          <td class="px-4 py-3">
-            <div class="font-semibold text-slate-900">${e.item}</div>
-            ${e.note ? `<div class="text-xs text-slate-500">${e.note}</div>` : ''}
-          </td>
-          <td class="px-4 py-3 text-slate-700 font-medium">${e.payer}</td>
-          <td class="px-4 py-3 text-right font-mono font-bold text-slate-900 whitespace-nowrap">${fmtCurrency(e.sgd, 'SGD')}</td>
-          <td class="px-4 py-3 text-right">
-            <button type="button" data-del-exp="${e.id}" class="del-exp-btn text-rose-600 hover:text-rose-800 text-xs font-semibold">Remove</button>
-          </td>
-        </tr>
-      `).join('');
+      const totPair = pairFmt(total, totalYen);
+      document.getElementById('ledgerTotalBadge').textContent = `Total: ${totPair.big}`;
+      const yenBadge = document.getElementById('ledgerTotalYenBadge');
+      if (yenBadge) yenBadge.textContent = totPair.sub;
+      document.getElementById('kpiTrackedTotal').textContent = fmtCurrency(total, 'SGD');
+      const kpiYen = document.getElementById('kpiTrackedTotalYen');
+      if (kpiYen) kpiYen.textContent = `~${fmtCurrency(totalYen, 'YEN')}`;
+
+      document.getElementById('expenseLedgerBody').innerHTML = state.expenses.map(e => {
+        const sgdAmt = Number(e.sgd || 0);
+        const yenAmt = e.yenExact ? Number(e.yenExact) : toYen(sgdAmt);
+        const rowPair = pairFmt(sgdAmt, yenAmt, Boolean(e.yenExact));
+        const receiptBtns = (e.receipts || []).map(r => `
+          <a href="${r.url}" target="_blank" rel="noopener" class="inline-flex items-center px-2 py-1 rounded-md text-[11px] font-semibold transition ${r.kind === 'gmail' ? 'bg-rose-50 border border-rose-200 text-rose-800 hover:bg-rose-100' : 'bg-teal-50 border border-teal-200 text-teal-900 hover:bg-teal-100'}">${r.label} &rarr;</a>
+        `).join('');
+        const missingHtml = e.missingReceipt
+          ? `<div class="text-[11px] font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-md px-2 py-0.5 inline-block mt-1">${e.missingReceipt}</div>`
+          : '';
+        return `
+          <tr class="hover:bg-slate-50 align-top">
+            <td class="px-4 py-2.5">
+              <div class="font-semibold text-slate-900">${e.item}</div>
+              ${e.note ? `<div class="text-[11px] text-slate-500 mt-0.5">${e.note}</div>` : ''}
+            </td>
+            <td class="px-3 py-2.5 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 font-bold text-xs">${payerShort[e.payer] || e.payer}</span>
+            </td>
+            <td class="px-3 py-2.5 text-right font-mono whitespace-nowrap">
+              <div class="font-bold text-slate-900">${rowPair.big}</div>
+              <div class="text-[11px] text-slate-500">${rowPair.sub}</div>
+            </td>
+            <td class="px-4 py-2.5">
+              <div class="flex flex-wrap gap-1">${receiptBtns || ''}</div>
+              ${missingHtml}
+            </td>
+            <td class="px-2 py-2.5 text-right whitespace-nowrap">
+              <button type="button" data-del-exp="${e.id}" title="Remove" class="del-exp-btn text-slate-400 hover:text-rose-600 text-xs font-bold px-1.5 py-0.5">&times;</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function renderTaxCalc() {
@@ -1553,7 +1963,7 @@
       const rate = Number(document.getElementById('taxRateSelect').value) || 10;
       const storeFeePct = Number(document.getElementById('storeFeeSelect').value) || 0;
       const payout = document.getElementById('payoutMethodSelect').value;
-      const fx = Number(document.getElementById('fxRateInput').value) || 0.00809;
+      const fx = Number(document.getElementById('fxRateInput').value) || 0.008063;
 
       const preTax = spend / (1 + rate / 100);
       const taxPaid = spend - preTax;
@@ -1639,9 +2049,103 @@
         showToast(isLargeText ? 'Larger easy-read text ON' : 'Standard text size ON');
       });
 
-      document.getElementById('mobPocketToolsBtn').addEventListener('click', () => {
-        document.getElementById('pocketToolsModal').classList.remove('hidden');
-        updateQuickYen();
+      const jumpExpBtn = document.getElementById('jumpToExpensesBtn');
+      if (jumpExpBtn) jumpExpBtn.addEventListener('click', () => switchTab('expenses'));
+
+      const jumpPlanBtn = document.getElementById('jumpPlannedOptionalBtn');
+      if (jumpPlanBtn) {
+        jumpPlanBtn.addEventListener('click', () => {
+          const sec = document.getElementById('plannedOptionalSection');
+          if (sec && !sec.classList.contains('hidden')) {
+            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            showToast('Tap "+ Add to Day" on any optional spot to schedule it');
+          }
+        });
+      }
+
+      // Optional Spot Planner Modal logic
+      const planDaySelect = document.getElementById('planSpotDay');
+      planDaySelect.innerHTML = DAYS_DATA.map(d => `<option value="${d.day}">Day ${d.day} · ${d.date} (${d.stay})</option>`).join('');
+      let selectedPlanMembers = [...GROUP_MEMBERS];
+
+      function renderPlanMemberChips() {
+        const grid = document.getElementById('planSpotMembersGrid');
+        grid.innerHTML = GROUP_MEMBERS.map(m => {
+          const active = selectedPlanMembers.includes(m);
+          return `<button type="button" data-pmember="${m}" class="pmember-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition ${active ? 'bg-[#0f2942] text-white border-[#0f2942]' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}">${m}</button>`;
+        }).join('');
+        document.getElementById('toggleAllMembersBtn').textContent = selectedPlanMembers.length === GROUP_MEMBERS.length ? 'Clear All' : 'Select All 9';
+      }
+
+      function openPlanSpotModal(spotId) {
+        const sp = EXPLORE_SPOTS.find(x => x.id === spotId);
+        if (!sp) return;
+        const existing = state.plannedSpots ? state.plannedSpots[spotId] : null;
+        document.getElementById('planSpotId').value = spotId;
+        document.getElementById('planSpotTitle').textContent = sp.name;
+        document.getElementById('planSpotArea').textContent = `${sp.area} · ${sp.hours}`;
+        planDaySelect.value = existing ? String(existing.day) : (sp.cat === 'tokyo' ? '8' : '5');
+        document.getElementById('planSpotTime').value = existing ? (existing.time || '') : '02:00pm–03:30pm';
+        document.getElementById('planSpotRemarks').value = existing ? (existing.remarks || '') : '';
+        selectedPlanMembers = existing && Array.isArray(existing.members) ? [...existing.members] : [...GROUP_MEMBERS];
+        renderPlanMemberChips();
+        document.getElementById('removePlanSpotBtn').classList.toggle('hidden', !existing);
+        document.getElementById('planSpotModal').classList.remove('hidden');
+      }
+
+      document.getElementById('closePlanSpotBtn').addEventListener('click', () => {
+        document.getElementById('planSpotModal').classList.add('hidden');
+      });
+      document.getElementById('planSpotModal').addEventListener('click', e => {
+        if (e.target.id === 'planSpotModal') document.getElementById('planSpotModal').classList.add('hidden');
+      });
+      document.getElementById('toggleAllMembersBtn').addEventListener('click', () => {
+        selectedPlanMembers = selectedPlanMembers.length === GROUP_MEMBERS.length ? [] : [...GROUP_MEMBERS];
+        renderPlanMemberChips();
+      });
+      document.querySelectorAll('.qtime-btn').forEach(b => {
+        b.addEventListener('click', () => { document.getElementById('planSpotTime').value = b.dataset.qtime; });
+      });
+      document.getElementById('planSpotForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const sid = document.getElementById('planSpotId').value;
+        if (!sid) return;
+        state.plannedSpots = state.plannedSpots || {};
+        state.plannedSpots[sid] = {
+          day: Number(planDaySelect.value) || 5,
+          time: document.getElementById('planSpotTime').value.trim() || 'Flexible',
+          members: [...selectedPlanMembers],
+          remarks: document.getElementById('planSpotRemarks').value.trim()
+        };
+        saveState('jp26_planned_spots_v1', state.plannedSpots);
+        document.getElementById('planSpotModal').classList.add('hidden');
+        renderExplore();
+        renderItinerary();
+        showToast(`Added to Day ${state.plannedSpots[sid].day} plan!`);
+      });
+      document.getElementById('removePlanSpotBtn').addEventListener('click', () => {
+        const sid = document.getElementById('planSpotId').value;
+        if (sid && state.plannedSpots && state.plannedSpots[sid]) {
+          delete state.plannedSpots[sid];
+          saveState('jp26_planned_spots_v1', state.plannedSpots);
+          document.getElementById('planSpotModal').classList.add('hidden');
+          renderExplore();
+          renderItinerary();
+          showToast('Removed from day plan');
+        }
+      });
+      document.getElementById('copyPlannedOptionalBtn').addEventListener('click', () => {
+        const entries = Object.entries(state.plannedSpots || {}).filter(([sid]) => EXPLORE_SPOTS.some(x => x.id === sid));
+        entries.sort((a, b) => Number(a[1].day) - Number(b[1].day));
+        const lines = ['*Optional Group Picks (Tohoku & Tokyo 2026)*'];
+        entries.forEach(([sid, p]) => {
+          const sp = EXPLORE_SPOTS.find(x => x.id === sid);
+          const dayObj = DAYS_DATA.find(d => d.day === Number(p.day));
+          const who = p.members && p.members.length === GROUP_MEMBERS.length ? 'All 9' : (p.members && p.members.length ? p.members.join(', ') : 'Anyone keen');
+          lines.push(`- *${dayObj ? dayObj.date : `Day ${p.day}`} (${p.time})* · *${sp.name}* | Joining: ${who}${p.remarks ? ` | Note: ${p.remarks}` : ''}`);
+        });
+        copyText(lines.join('\n\n'), 'Copied planned optional spots for WhatsApp!');
       });
       document.getElementById('jumpToItineraryBtn').addEventListener('click', () => switchTab('itinerary'));
       document.querySelectorAll('.subtool-btn').forEach(btn => {
@@ -1655,11 +2159,50 @@
       document.getElementById('mapLightbox').addEventListener('click', e => {
         if (e.target.id === 'mapLightbox') closeMapLightbox();
       });
-      function updateQuickYen() {
-        const y = Math.max(0, Number(document.getElementById('quickYenInput').value) || 0);
-        const fx = Number(document.getElementById('fxRateInput').value) || 0.00809;
-        document.getElementById('quickYenResult').textContent = `${fmtCurrency(y, 'YEN')} = ${fmtCurrency(y * fx, 'SGD')}`;
+      let quickConvMode = 'YEN_TO_SGD';
+      function renderQuickConvPresets() {
+        const presets = quickConvMode === 'YEN_TO_SGD' ? [1000, 5500, 10000, 50000] : [10, 50, 100, 500];
+        const container = document.getElementById('quickConvPresets');
+        container.innerHTML = presets.map(v =>
+          `<button type="button" data-qyen="${v}" class="qyen-btn px-2.5 py-1 rounded-lg bg-white border border-teal-200 text-xs font-semibold text-teal-900 hover:bg-teal-100 transition">${v.toLocaleString('en-US')}</button>`
+        ).join('');
       }
+      function setQuickConvMode(mode) {
+        quickConvMode = mode;
+        const isYen = mode === 'YEN_TO_SGD';
+        document.getElementById('quickConvTitle').innerHTML = isYen ? 'Quick YEN &rarr; SGD Converter' : 'Quick SGD &rarr; YEN Converter';
+        document.getElementById('quickConvUnitBadge').innerHTML = isYen ? '&#8644; YEN' : '&#8644; SGD';
+        const inp = document.getElementById('quickYenInput');
+        inp.step = isYen ? '100' : '5';
+        inp.value = isYen ? '5000' : '50';
+        const yBtn = document.getElementById('convModeYenBtn');
+        const sBtn = document.getElementById('convModeSgdBtn');
+        yBtn.style.background = isYen ? '#0f2942' : 'transparent';
+        yBtn.style.color = isYen ? '#ffffff' : '#134e4a';
+        sBtn.style.background = !isYen ? '#0f2942' : 'transparent';
+        sBtn.style.color = !isYen ? '#ffffff' : '#134e4a';
+        renderQuickConvPresets();
+        updateQuickYen();
+      }
+      function updateQuickYen() {
+        const val = Math.max(0, Number(document.getElementById('quickYenInput').value) || 0);
+        const fx = Number(document.getElementById('fxRateInput').value) || 0.008063;
+        const inv = fx > 0 ? (1 / fx) : 124.02;
+        const lbl = document.getElementById('quickConvRateLabel');
+        if (lbl) lbl.textContent = `1 YEN = ${fx.toFixed(6)} SGD (1 SGD = ${inv.toFixed(2)} YEN)`;
+        if (quickConvMode === 'YEN_TO_SGD') {
+          document.getElementById('quickYenResult').textContent = `${fmtCurrency(val, 'YEN')} = ${fmtCurrency(val * fx, 'SGD')}`;
+        } else {
+          document.getElementById('quickYenResult').textContent = `${fmtCurrency(val, 'SGD')} = ${fmtCurrency(val / fx, 'YEN')}`;
+        }
+      }
+      document.getElementById('convModeYenBtn').addEventListener('click', () => setQuickConvMode('YEN_TO_SGD'));
+      document.getElementById('convModeSgdBtn').addEventListener('click', () => setQuickConvMode('SGD_TO_YEN'));
+      document.getElementById('quickConvUnitBadge').addEventListener('click', () => {
+        setQuickConvMode(quickConvMode === 'YEN_TO_SGD' ? 'SGD_TO_YEN' : 'YEN_TO_SGD');
+      });
+      document.getElementById('expViewSgdBtn').addEventListener('click', () => setExpPrimaryCurrency('SGD'));
+      document.getElementById('expViewYenBtn').addEventListener('click', () => setExpPrimaryCurrency('YEN'));
       document.getElementById('openPocketToolsBtn').addEventListener('click', () => {
         document.getElementById('pocketToolsModal').classList.remove('hidden');
         updateQuickYen();
@@ -1671,16 +2214,18 @@
         if (e.target.id === 'pocketToolsModal') document.getElementById('pocketToolsModal').classList.add('hidden');
       });
       document.getElementById('quickYenInput').addEventListener('input', updateQuickYen);
-      document.querySelectorAll('.qyen-btn').forEach(b => {
-        b.addEventListener('click', () => {
+      document.getElementById('quickConvPresets').addEventListener('click', e => {
+        const b = e.target.closest('.qyen-btn');
+        if (b) {
           document.getElementById('quickYenInput').value = b.dataset.qyen;
           updateQuickYen();
-        });
+        }
       });
 
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
           document.getElementById('pocketToolsModal').classList.add('hidden');
+          document.getElementById('planSpotModal').classList.add('hidden');
           document.getElementById('chatDrawer').classList.add('hidden');
         }
         if (e.key === 'Escape') closeMapLightbox();
@@ -1702,23 +2247,35 @@
           showToast(state.activeKivMap[id] ? 'Added to active plan' : 'Moved to KIV standby');
           return;
         }
-        const shortBtn = e.target.closest('.shortlist-btn');
-        if (shortBtn) {
-          const id = shortBtn.dataset.shortlistId;
-          state.shortlist = state.shortlist.includes(id)
-            ? state.shortlist.filter(x => x !== id)
-            : [...state.shortlist, id];
-          saveState('jp26_shortlist', state.shortlist);
-          renderExplore();
-          showToast(state.shortlist.includes(id) ? 'Saved to KIV list' : 'Removed from KIV list');
+        const openPlanBtn = e.target.closest('.open-plan-spot-btn');
+        if (openPlanBtn) { openPlanSpotModal(openPlanBtn.dataset.planSpot); return; }
+        const unplanBtn = e.target.closest('.unplan-spot-btn');
+        if (unplanBtn) {
+          const sid = unplanBtn.dataset.unplanSpot;
+          if (state.plannedSpots && state.plannedSpots[sid]) {
+            delete state.plannedSpots[sid];
+            saveState('jp26_planned_spots_v1', state.plannedSpots);
+            renderExplore();
+            renderItinerary();
+            showToast('Removed from day plan');
+          }
+          return;
+        }
+        const pmBtn = e.target.closest('.pmember-btn');
+        if (pmBtn) {
+          const m = pmBtn.dataset.pmember;
+          selectedPlanMembers = selectedPlanMembers.includes(m)
+            ? selectedPlanMembers.filter(x => x !== m)
+            : [...selectedPlanMembers, m];
+          renderPlanMemberChips();
           return;
         }
         const delExp = e.target.closest('.del-exp-btn');
         if (delExp) {
           state.expenses = state.expenses.filter(x => x.id !== delExp.dataset.delExp);
-          saveState('jp26_expenses', state.expenses);
+          saveState('jp26_expenses_v3', state.expenses);
           renderExpenses();
-          showToast('Removed expense');
+          showToast('Removed expense from calculator');
         }
       });
 
@@ -1760,34 +2317,56 @@
         });
       });
 
+      function updateExpPreview() {
+        const curr = document.getElementById('expCurrency').value;
+        const amt = Number(document.getElementById('expAmount').value);
+        const fx = Number(document.getElementById('fxRateInput').value) || 0.008063;
+        const box = document.getElementById('expLivePreview');
+        if (!Number.isFinite(amt) || amt <= 0) {
+          box.textContent = 'Enter an amount to see both SGD & YEN';
+          return;
+        }
+        if (curr === 'YEN') {
+          box.textContent = `${fmtCurrency(amt, 'YEN')} = ${fmtCurrency(amt * fx, 'SGD')}`;
+        } else {
+          box.textContent = `${fmtCurrency(amt, 'SGD')} = ~${fmtCurrency(amt / fx, 'YEN')}`;
+        }
+      }
+      document.getElementById('expCurrency').addEventListener('change', updateExpPreview);
+      document.getElementById('expAmount').addEventListener('input', updateExpPreview);
+
       document.getElementById('addExpenseForm').addEventListener('submit', e => {
         e.preventDefault();
         const item = document.getElementById('expItem').value.trim();
         const curr = document.getElementById('expCurrency').value;
         const amt = Number(document.getElementById('expAmount').value);
         const payer = document.getElementById('expPayer').value;
-        const fx = Number(document.getElementById('fxRateInput').value) || 0.00809;
+        const remark = document.getElementById('expRemark').value.trim();
+        const fx = Number(document.getElementById('fxRateInput').value) || 0.008063;
         if (!item || !Number.isFinite(amt) || amt <= 0) return;
         const sgdVal = curr === 'YEN' ? amt * fx : amt;
-        const note = curr === 'YEN' ? `Entered as ${fmtCurrency(amt, 'YEN')}` : 'Added manually';
-        state.expenses.push({ id: `exp-${Date.now()}`, item, payer, sgd: Number(sgdVal.toFixed(2)), note });
-        saveState('jp26_expenses', state.expenses);
+        const yenExact = curr === 'YEN' ? amt : null;
+        const note = remark ? `Added on-trip · ${remark}` : 'Added on-trip (update Jap26 when settled)';
+        state.expenses.push({ id: `exp-${Date.now()}`, item, payer, sgd: Number(sgdVal.toFixed(2)), yenExact, note, receipts: [] });
+        saveState('jp26_expenses_v3', state.expenses);
         document.getElementById('expItem').value = '';
         document.getElementById('expAmount').value = '';
+        document.getElementById('expRemark').value = '';
+        updateExpPreview();
         renderExpenses();
-        showToast('Added expense & updated split');
+        showToast('Added expense & updated SGD + YEN split');
       });
 
       document.getElementById('resetExpensesBtn').addEventListener('click', () => {
         state.expenses = JSON.parse(JSON.stringify(DEFAULT_EXPENSES));
-        saveState('jp26_expenses', state.expenses);
+        saveState('jp26_expenses_v3', state.expenses);
         renderExpenses();
         showToast('Reset to Jap26 baseline');
       });
 
       ['taxSpendInput', 'taxRateSelect', 'storeFeeSelect', 'payoutMethodSelect', 'fxRateInput'].forEach(id => {
-        document.getElementById(id).addEventListener('input', renderTaxCalc);
-        document.getElementById(id).addEventListener('change', renderTaxCalc);
+        document.getElementById(id).addEventListener('input', () => { renderTaxCalc(); renderExpenses(); updateExpPreview(); updateQuickYen(); });
+        document.getElementById(id).addEventListener('change', () => { renderTaxCalc(); renderExpenses(); updateExpPreview(); updateQuickYen(); });
       });
 
       // ==================== TRIP ASSISTANT & GEMINI CHAT ====================
@@ -1853,7 +2432,7 @@
         }
         if (q.includes('cost') || q.includes('split') || q.includes('money') || q.includes('budget') || q.includes('jap26')) {
           const tot = state.expenses.reduce((acc, e) => acc + Number(e.sgd || 0), 0);
-          return `Group Expenses (Jap26 Sheet):\n• Current tracked total: ${fmtCurrency(tot, 'SGD')} across 8 core shares (Soon 4, Teo 3, Ler 1).\n• Official expenses are recorded in your shared Jap26 Google Sheet (linked in Bookings & Split).`;
+          return `Group Expenses (Jap26 Sheet):\n• Current tracked total: ${fmtCurrency(tot, 'SGD')} across 8 core shares — SBT (Main · Soon, 4 shares: SBT, KK, Ash, Nat), YS (Main · Teo, 3 shares: YS, CK, Rach), JL (Solo, 1 share), JN not counted.\n• DisneySea (YEN 30,800.00 ÷ 3): SBT/Soon 2 shares (Ash & Nat = YEN 20,533.33), YS/Teo 1 share (Rach = YEN 10,266.67) → YS pays SBT YEN 10,266.67.`;
         }
         // Fallback: search Explore spots & Itinerary items
         const spotMatches = EXPLORE_SPOTS.filter(sp => `${sp.name} ${sp.area} ${sp.desc}`.toLowerCase().includes(q)).slice(0, 3);
