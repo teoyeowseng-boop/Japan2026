@@ -164,8 +164,8 @@
         </div>
         <div class="bg-white rounded-2xl p-5 border border-slate-200">
           <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Tracked Group Costs (Jap26)</div>
-          <div id="kpiTrackedTotal" class="text-xl font-extrabold text-teal-800 mt-1">SGD 6,324.35</div>
-          <div id="kpiTrackedTotalYen" class="text-xs font-mono font-semibold text-slate-600">~YEN 781,749.07</div>
+          <div id="kpiTrackedTotal" class="text-xl font-extrabold text-teal-800 mt-1">SGD 8,806.37</div>
+          <div id="kpiTrackedTotalYen" class="text-xs font-mono font-semibold text-slate-600">~YEN 1,092,195.21</div>
           <div class="text-sm text-slate-600 mt-1"><button type="button" id="jumpToExpensesBtn" class="font-semibold text-teal-700 underline">Open Expenses &amp; Receipts &rarr;</button></div>
           <div class="text-xs text-slate-500 mt-1">9 Passports &middot; 3 VJW QRs in Drive</div>
         </div>
@@ -250,7 +250,7 @@
               <div class="text-slate-600 mt-0.5">SBT, YS, CK, Nat, JL, Ash, Rach, KK</div>
             </div>
             <div class="text-xs text-slate-600 px-1">
-              <strong>Coordinators:</strong> Hachinohe: <strong>CK</strong> &middot; Hirono Villa: <strong>YS</strong> &middot; Tokyo: <strong>SBT</strong> &middot; Expenses: <a href="https://docs.google.com/spreadsheets/d/1H1q7mXA66xDS_EgMTXyphnDj5iFDpW2Bl3WNVxSwwg4/edit?usp=drivesdk&ouid=112311525514924134511" target="_blank" rel="noopener" class="font-semibold text-teal-700 underline">Jap26 Sheet</a>
+              <strong>Coordinators:</strong> Hachinohe: <strong>CK</strong> &middot; Hirono Villa: <strong>YS</strong> &middot; Tokyo: <strong>SBT</strong> &middot; Expenses: <a href="https://docs.google.com/spreadsheets/d/1-AtjDDEm1Lng3kNFDA6r0vy3yuWAGFGaUxxgOnUvECE/edit?usp=drivesdk&ouid=112311525514924134511" target="_blank" rel="noopener" class="font-semibold text-teal-700 underline">Jap26 Sheet</a>
             </div>
           </div>
 
@@ -553,11 +553,8 @@
             </p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <a href="https://docs.google.com/spreadsheets/d/1H1q7mXA66xDS_EgMTXyphnDj5iFDpW2Bl3WNVxSwwg4/edit?usp=drivesdk&ouid=112311525514924134511" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
-              Jap26 Sheet (YS) &rarr;
-            </a>
-            <a href="https://docs.google.com/spreadsheets/d/1-AtjDDEm1Lng3kNFDA6r0vy3yuWAGFGaUxxgOnUvECE/edit?usp=drivesdk&ouid=112311525514924134511" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
-              SBT Copy &rarr;
+            <a href="https://docs.google.com/spreadsheets/d/1-AtjDDEm1Lng3kNFDA6r0vy3yuWAGFGaUxxgOnUvECE/edit?usp=drivesdk&ouid=112311525514924134511" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              Open Jap26 Sheet &rarr;
             </a>
           </div>
         </div>
@@ -577,6 +574,15 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5" id="familySplitCards"></div>
+
+        <!-- Interactive Pending Settlements (Tick when paid) -->
+        <div id="quickSettleStrip" class="p-3.5 rounded-xl bg-teal-50/80 border border-teal-200 space-y-2 text-xs sm:text-sm text-teal-950"></div>
+
+        <!-- Compact Per-Person All-In Cost -->
+        <div class="pt-1">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Total Cost Per Person (Flights + Shared + Extras)</div>
+          <div id="perPersonStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        </div>
       </div>
 
       <!-- Shared Bookings & Receipts -->
@@ -615,6 +621,17 @@
             <p class="text-xs text-slate-500">Not part of the 8-share group split.</p>
           </div>
           <div class="space-y-2.5">
+            <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-bold text-[#0f2942]">SQ Air Tickets (SQ 12 / SQ 637)</div>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[11px] font-bold shrink-0">All Settled &#10003;</span>
+              </div>
+              <div class="font-mono font-bold text-slate-800" id="sqTotalLine">SGD 13,580.80 &middot; ~YEN 1,684,335.86 <span class="text-xs font-sans font-normal text-slate-500">(SGD 1,697.60 / pax &times; 8)</span></div>
+              <div class="text-xs text-slate-600">SBT (4): <strong>SGD 6,790.40</strong> &middot; YS (3): <strong>SGD 5,092.80</strong> &middot; JL (1): <strong>SGD 1,697.60</strong></div>
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                <a href="https://drive.google.com/file/d/1CwYKI2gDbuVF09lpxNhHixXTqO3Tz9U-/view?usp=drivesdk" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-teal-800 font-semibold text-xs hover:bg-slate-100">SQ Cost Per Pax Ref &rarr;</a>
+              </div>
+            </div>
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
               <div class="flex items-start justify-between gap-2">
                 <div class="font-bold text-[#0f2942]">Rach Ski Lesson (14 Dec)</div>
@@ -1391,74 +1408,74 @@
 
     const DEFAULT_EXPENSES = [
       {
-        id: 'e1', item: 'Private Zen Villa, Hirono (Airbnb · 4 Nights)', payer: 'Teo', sgd: 2043.90, yenExact: null,
-        note: 'Jap26 verified · Paid by YS (Ref #HM9BKWEFKC)',
+        id: 'e1', item: 'Private Zen Villa, Hirono', payer: 'Teo', sgd: 2043.90, yenExact: null,
+        note: '4 nights · #HM9BKWEFKC',
         receipts: [
-          { label: 'Payment Schedule (Drive)', url: 'https://drive.google.com/file/d/1yGI3PjlL-wmj9iz-vbnXCWe6VkmDLPpU/view?usp=drivesdk', kind: 'drive' },
-          { label: 'Booking Screenshot', url: 'https://drive.google.com/file/d/13Svilqxg-vJXvXmqHfbl2UtgmHwdk5rI/view?usp=drivesdk', kind: 'drive' },
-          { label: 'Receipt RCB3RJMD8A (Gmail)', url: 'https://mail.google.com/mail/?authuser=teoyeowseng@gmail.com#all/thread-f:1882361730306142385', kind: 'gmail' }
+          { label: 'Payment Schedule', url: 'https://drive.google.com/file/d/1yGI3PjlL-wmj9iz-vbnXCWe6VkmDLPpU/view?usp=drivesdk', kind: 'drive' },
+          { label: 'Screenshot', url: 'https://drive.google.com/file/d/13Svilqxg-vJXvXmqHfbl2UtgmHwdk5rI/view?usp=drivesdk', kind: 'drive' },
+          { label: 'Gmail Receipt', url: 'https://mail.google.com/mail/?authuser=teoyeowseng@gmail.com#all/thread-f:1882361730306142385', kind: 'gmail' }
         ]
       },
       {
-        id: 'e9', item: 'Takadanobaba / Shinjuku Airbnb (4 Nights)', payer: 'Soon', sgd: 0.00, yenExact: null,
-        note: 'Blank in YS Jap26 (SGD 2,482.02 in SBT copy · Ref #HMJFNDSCMA)',
+        id: 'e9', item: 'Takadanobaba / Shinjuku Airbnb', payer: 'Soon', sgd: 2482.02, yenExact: null,
+        note: '4 nights · #HMJFNDSCMA',
         missingReceipt: 'Receipts With SBT',
         receipts: [
-          { label: 'Booking Screenshot (Drive)', url: 'https://drive.google.com/file/d/1-2dRdUZ-0hKBxpEM7iLx4a1546Ik-YnR/view?usp=drivesdk', kind: 'drive' }
+          { label: 'Screenshot', url: 'https://drive.google.com/file/d/1-2dRdUZ-0hKBxpEM7iLx4a1546Ik-YnR/view?usp=drivesdk', kind: 'drive' }
         ]
       },
       {
-        id: 'e2', item: 'Subaru Forester 4WD Rental (Nippon)', payer: 'Soon', sgd: 546.75, yenExact: null,
-        note: 'Jap26 verified · Pre-paid via Klook by SBT',
+        id: 'e2', item: 'Subaru Forester 4WD (Nippon)', payer: 'Soon', sgd: 546.75, yenExact: null,
+        note: '12–16 Dec · Pre-paid',
         missingReceipt: 'Receipts With SBT',
         receipts: [
-          { label: 'Car Rentals Summary PDF', url: 'https://drive.google.com/file/d/1f465OhRgxU7dhAkkQzeN8Hfhx0vdEx-I/view?usp=drivesdk', kind: 'drive' }
+          { label: 'Car Summary PDF', url: 'https://drive.google.com/file/d/1f465OhRgxU7dhAkkQzeN8Hfhx0vdEx-I/view?usp=drivesdk', kind: 'drive' }
         ]
       },
       {
-        id: 'e3', item: 'Nissan Serena 8-Seater 4WD Rental (ORIX)', payer: 'Teo', sgd: 695.05, yenExact: 84700.00,
-        note: 'Pay at pickup (Ref #K0434081 / Klook #ZRH976580)',
+        id: 'e3', item: 'Nissan Serena 8-Seater (ORIX)', payer: 'Teo', sgd: 695.05, yenExact: 84700.00,
+        note: 'Pay at pickup · #K0434081',
         receipts: [
-          { label: 'ORIX Voucher PDF (Drive)', url: 'https://drive.google.com/file/d/1PM6oEdXpzc8pXoyJCTDL8OXFme8kX7aR/view?usp=drivesdk', kind: 'drive' },
-          { label: 'Klook Email (Gmail)', url: 'https://mail.google.com/mail/?authuser=teoyeowseng@gmail.com#all/thread-f:1875781132421917987', kind: 'gmail' }
+          { label: 'Voucher PDF', url: 'https://drive.google.com/file/d/1PM6oEdXpzc8pXoyJCTDL8OXFme8kX7aR/view?usp=drivesdk', kind: 'drive' },
+          { label: 'Klook Gmail', url: 'https://mail.google.com/mail/?authuser=teoyeowseng@gmail.com#all/thread-f:1875781132421917987', kind: 'gmail' }
         ]
       },
       {
-        id: 'e4', item: 'Shinkansen Hayabusa 16 (Hachinohe → Ueno, 16 Dec)', payer: 'Teo', sgd: 1073.24, yenExact: 132960.00,
-        note: 'Jap26 verified · 2× YEN 66,480.00 (YS #E31638 & CK #E78773)',
+        id: 'e4', item: 'Shinkansen Hachinohe → Ueno (16 Dec)', payer: 'Teo', sgd: 1073.24, yenExact: 132960.00,
+        note: '2× YEN 66,480.00 (#E31638 & #E78773)',
         receipts: [
-          { label: 'YS Ticket PDF (Drive)', url: 'https://drive.google.com/file/d/197qunpSMyP5Ngs-Kwt5exQL4bguhTgGp/view?usp=drivesdk', kind: 'drive' },
-          { label: 'CK Ticket PDF (Drive)', url: 'https://drive.google.com/file/d/1tdSTb4iezwTcUu7zb1U4qXN3H-ViBrv7/view?usp=drivesdk', kind: 'drive' }
+          { label: 'YS PDF', url: 'https://drive.google.com/file/d/197qunpSMyP5Ngs-Kwt5exQL4bguhTgGp/view?usp=drivesdk', kind: 'drive' },
+          { label: 'CK PDF', url: 'https://drive.google.com/file/d/1tdSTb4iezwTcUu7zb1U4qXN3H-ViBrv7/view?usp=drivesdk', kind: 'drive' }
         ]
       },
       {
-        id: 'e5', item: 'Shinkansen Hayabusa 41 (Ueno → Hachinohe, 11 Dec)', payer: 'Teo', sgd: 1112.00, yenExact: 134560.00,
-        note: 'Jap26 verified · 2× YEN 67,280.00 (YS #E17213 & CK #E11468)',
+        id: 'e5', item: 'Shinkansen Ueno → Hachinohe (11 Dec)', payer: 'Teo', sgd: 1112.00, yenExact: 134560.00,
+        note: '2× YEN 67,280.00 (#E17213 & #E11468)',
         receipts: [
-          { label: 'YS Ticket PDF (Drive)', url: 'https://drive.google.com/file/d/12Agf31kuxkCoMoj-0Xmt5xM29Hmwb5mJ/view?usp=drivesdk', kind: 'drive' },
-          { label: 'CK Ticket PDF (Drive)', url: 'https://drive.google.com/file/d/1mw9Jq9Vf1wTJbIj0QqvMq_oJAz3jRn1K/view?usp=drivesdk', kind: 'drive' }
+          { label: 'YS PDF', url: 'https://drive.google.com/file/d/12Agf31kuxkCoMoj-0Xmt5xM29Hmwb5mJ/view?usp=drivesdk', kind: 'drive' },
+          { label: 'CK PDF', url: 'https://drive.google.com/file/d/1mw9Jq9Vf1wTJbIj0QqvMq_oJAz3jRn1K/view?usp=drivesdk', kind: 'drive' }
         ]
       },
       {
-        id: 'e6', item: 'Comfort Hotel Hachinohe (4 Twin Rooms, 11 Dec)', payer: 'Teo', sgd: 397.00, yenExact: 49200.00,
-        note: 'Pay on-site by CK (Conf #5864.248.569 · PIN 4261)',
+        id: 'e6', item: 'Comfort Hotel Hachinohe (11 Dec)', payer: 'Teo', sgd: 397.00, yenExact: 49200.00,
+        note: '4 twin rooms · Pay on-site (PIN 4261)',
         receipts: [
-          { label: 'Booking PDF (Drive)', url: 'https://drive.google.com/file/d/19i5NB56lOBgGyBQ2uc2Wa5JpL1ycS4Em/view?usp=drivesdk', kind: 'drive' }
+          { label: 'Booking PDF', url: 'https://drive.google.com/file/d/19i5NB56lOBgGyBQ2uc2Wa5JpL1ycS4Em/view?usp=drivesdk', kind: 'drive' }
         ]
       },
       {
-        id: 'e8', item: '14-Seater Private Van to Narita (20 Dec)', payer: 'Teo', sgd: 321.61, yenExact: null,
-        note: 'Jap26: SGD 321.61 (Klook receipt SGD 311.40 after SGD 10.00 promo · Ref #ZST091830)',
-        receipts: [
-          { label: 'Klook Receipt PDF (Drive)', url: 'https://drive.google.com/file/d/1AOY98TsjKHl5s-f0mgnjOpJwVp86oCgV/view?usp=drivesdk', kind: 'drive' },
-          { label: 'Van Voucher PDF (Drive)', url: 'https://drive.google.com/file/d/1IWJCNpggnLJiIGe6I_1sPHBAYOx9L2iG/view?usp=drivesdk', kind: 'drive' }
-        ]
-      },
-      {
-        id: 'e7', item: 'Keisei Skyliner (Narita T1 → Ueno, 11 Dec)', payer: 'Soon', sgd: 134.80, yenExact: null,
-        note: 'Jap26 verified · Pre-paid vouchers by SBT',
+        id: 'e7', item: 'Keisei Skyliner (11 Dec)', payer: 'Soon', sgd: 134.80, yenExact: null,
+        note: 'Narita T1 → Ueno · Pre-paid',
         missingReceipt: 'Receipts With SBT',
         receipts: []
+      },
+      {
+        id: 'e8', item: '14-Seater Van to Narita (20 Dec)', payer: 'Teo', sgd: 321.61, yenExact: null,
+        note: 'Klook #ZST091830 (SGD 311.40 after promo)',
+        receipts: [
+          { label: 'Receipt PDF', url: 'https://drive.google.com/file/d/1AOY98TsjKHl5s-f0mgnjOpJwVp86oCgV/view?usp=drivesdk', kind: 'drive' },
+          { label: 'Voucher PDF', url: 'https://drive.google.com/file/d/1IWJCNpggnLJiIGe6I_1sPHBAYOx9L2iG/view?usp=drivesdk', kind: 'drive' }
+        ]
       }
     ];
 
@@ -1474,7 +1491,8 @@
         s18: { day: 5, time: '12:45pm–02:45pm', members: ['SBT', 'YS', 'CK', 'Nat', 'JL', 'Ash', 'Rach', 'KK', 'JN'], remarks: 'Host Taka BBQ pick (grill seafood & Wagyu)' },
         s29: { day: 7, time: '11:30am–04:30pm', members: ['SBT', 'YS', 'CK', 'JL', 'KK'], remarks: 'Non-DisneySea group · Diamond Fuji sunset ~04:12pm' }
       }),
-      expenses: loadState('jp26_expenses_v3', DEFAULT_EXPENSES),
+      expenses: loadState('jp26_expenses_v5', DEFAULT_EXPENSES),
+      settledTransfers: loadState('jp26_settled_v1', { sbtToYs: false, jlToYs: false }),
       exploreCat: 'all',
       exploreSearch: '',
       exploreAnchor: 'villa',
@@ -1849,79 +1867,190 @@
         return yenFirst ? { big: yTxt, sub: sTxt } : { big: sTxt, sub: yTxt };
       };
 
-      const total = state.expenses.reduce((s, e) => s + Number(e.sgd || 0), 0);
-      const totalYen = state.expenses.reduce((s, e) => s + (e.yenExact ? Number(e.yenExact) : toYen(Number(e.sgd || 0))), 0);
+      const sqPerPax = 1697.60;
+      const skiSgd = 75000 * fx;
+      const disneyTotalYen = 30800;
+      const disneyOneShareYen = disneyTotalYen / 3;
+      const disneyTwoSharesYen = disneyOneShareYen * 2;
+      const disneyOneShareSgd = disneyOneShareYen * fx;
+      const disneyTwoSharesSgd = disneyTwoSharesYen * fx;
+      const disneyTotalSgd = disneyTotalYen * fx;
 
-      const shares = [
-        { key: 'Soon', main: 'SBT', tag: 'SBT (Main)', sharesTxt: '4 shares', members: 'SBT, KK, Ash, Nat', count: 4 },
-        { key: 'Teo', main: 'YS', tag: 'YS (Main)', sharesTxt: '3 shares', members: 'YS, CK, Rach', count: 3 },
-        { key: 'Ler', main: 'JL', tag: 'JL', sharesTxt: '1 share', members: 'Solo · JN free', count: 1 }
+      const sharedTotal = state.expenses.reduce((s, e) => s + Number(e.sgd || 0), 0);
+      const sharedTotalYen = state.expenses.reduce((s, e) => s + (e.yenExact ? Number(e.yenExact) : toYen(Number(e.sgd || 0))), 0);
+      const sharedPerPax = sharedTotal / 8;
+
+      const paidShared = { Soon: 0, Teo: 0, Ler: 0 };
+      state.expenses.forEach(e => { paidShared[e.payer] = (paidShared[e.payer] || 0) + Number(e.sgd || 0); });
+
+      const settled = state.settledTransfers || { sbtToYs: false, jlToYs: false };
+
+      // True total trip cost per family (SQ Flights + Shared 8-share + Separate bookings)
+      const soonTotalCost = (sqPerPax * 4) + (sharedPerPax * 4) + disneyTwoSharesSgd;
+      const teoTotalCost = (sqPerPax * 3) + (sharedPerPax * 3) + skiSgd + disneyOneShareSgd;
+      const lerTotalCost = sqPerPax + sharedPerPax;
+
+      // Raw net transfer amounts before marking settled
+      // Soon shared net = paidShared.Soon - soonSharedShare; plus DisneySea credit (+disneyOneShareSgd because SBT paid for Rach)
+      const soonSharedNet = paidShared.Soon - (sharedPerPax * 4);
+      const soonRawNet = soonSharedNet + disneyOneShareSgd; // negative => SBT pays YS
+      const lerRawNet = paidShared.Ler - sharedPerPax;      // negative => JL pays YS
+
+      const sbtTransferAmt = Math.max(0, -soonRawNet);
+      const jlTransferAmt = Math.max(0, -lerRawNet);
+
+      // Amount already paid out (including ticked settlements)
+      const soonPaidOut = (sqPerPax * 4) + paidShared.Soon + disneyTotalSgd + (settled.sbtToYs ? sbtTransferAmt : 0);
+      const teoPaidOut = (sqPerPax * 3) + paidShared.Teo + skiSgd - (settled.sbtToYs ? sbtTransferAmt : 0) - (settled.jlToYs ? jlTransferAmt : 0);
+      const lerPaidOut = sqPerPax + paidShared.Ler + (settled.jlToYs ? jlTransferAmt : 0);
+
+      // Remaining unsettled balances
+      const soonUnsettled = soonPaidOut - soonTotalCost; // negative = still pays
+      const teoUnsettled = teoPaidOut - teoTotalCost;    // positive = still gets back
+      const lerUnsettled = lerPaidOut - lerTotalCost;    // negative = still pays
+
+      const familyCardsData = [
+        {
+          main: 'SBT', tag: 'SBT Family (Main: SBT)', pax: '4 pax', members: 'SBT, KK, Ash, Nat',
+          totalCost: soonTotalCost, paidOut: soonPaidOut, unsettled: soonUnsettled,
+          breakdown: `SQ ${fmtCurrency(sqPerPax * 4, 'SGD')} + Shared ${fmtCurrency(sharedPerPax * 4, 'SGD')} + Disney ${fmtCurrency(disneyTwoSharesSgd, 'SGD')}`
+        },
+        {
+          main: 'YS', tag: 'YS Family (Main: YS)', pax: '3 pax', members: 'YS, CK, Rach',
+          totalCost: teoTotalCost, paidOut: teoPaidOut, unsettled: teoUnsettled,
+          breakdown: `SQ ${fmtCurrency(sqPerPax * 3, 'SGD')} + Shared ${fmtCurrency(sharedPerPax * 3, 'SGD')} + Ski & Disney ${fmtCurrency(skiSgd + disneyOneShareSgd, 'SGD')}`
+        },
+        {
+          main: 'JL', tag: 'JL (Solo)', pax: '1 pax', members: 'Solo · JN free',
+          totalCost: lerTotalCost, paidOut: lerPaidOut, unsettled: lerUnsettled,
+          breakdown: `SQ ${fmtCurrency(sqPerPax, 'SGD')} + Shared ${fmtCurrency(sharedPerPax, 'SGD')}`
+        }
       ];
-      const payerShort = { Soon: 'SBT', Teo: 'YS', Ler: 'JL' };
-      const paidBy = { Soon: 0, Teo: 0, Ler: 0 };
-      state.expenses.forEach(e => { paidBy[e.payer] = (paidBy[e.payer] || 0) + Number(e.sgd || 0); });
 
-      document.getElementById('familySplitCards').innerHTML = shares.map(f => {
-        const fairShare = (total * f.count) / 8;
-        const paid = paidBy[f.key] || 0;
-        const net = paid - fairShare;
-        const sharePair = pairFmt(fairShare, toYen(fairShare));
-        const paidPair = pairFmt(paid, toYen(paid));
-        const netPair = pairFmt(Math.abs(net), toYen(Math.abs(net)));
-        const netColor = net >= 0 ? 'text-emerald-800 bg-emerald-50 border-emerald-200' : 'text-rose-800 bg-rose-50 border-rose-200';
-        const netLabel = net >= 0
-          ? `${f.main} gets back ${netPair.big} (${netPair.sub})`
-          : `${f.main} pays ${netPair.big} (${netPair.sub})`;
+      document.getElementById('familySplitCards').innerHTML = familyCardsData.map(f => {
+        const totPair = pairFmt(f.totalCost, toYen(f.totalCost));
+        const paidPair = pairFmt(f.paidOut, toYen(f.paidOut));
+        const absBal = Math.abs(f.unsettled);
+        const balPair = pairFmt(absBal, toYen(absBal));
+        const isSettled = absBal < 0.05;
+        const pillClass = isSettled
+          ? 'text-emerald-900 bg-emerald-100 border-emerald-300'
+          : (f.unsettled > 0 ? 'text-emerald-800 bg-emerald-50 border-emerald-200' : 'text-rose-800 bg-rose-50 border-rose-200');
+        const pillText = isSettled
+          ? 'All Settled &#10003;'
+          : (f.unsettled > 0
+            ? `Not settled: ${f.main} gets back ${balPair.big} (${balPair.sub})`
+            : `Not settled: ${f.main} pays ${balPair.big} (${balPair.sub})`);
         return `
           <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <span class="text-sm font-bold text-[#0f2942]">${f.tag}</span>
-              <span class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-bold text-slate-600">${f.sharesTxt}</span>
+              <span class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-bold text-slate-600">${f.pax}</span>
             </div>
             <div class="text-xs text-slate-500">${f.members}</div>
             <div class="pt-1">
-              <div class="text-base sm:text-lg font-extrabold text-[#0f2942]">${sharePair.big}</div>
-              <div class="text-xs font-mono text-slate-500">${sharePair.sub}</div>
+              <div class="text-[11px] font-semibold text-slate-500 uppercase">Total Trip Cost</div>
+              <div class="text-base sm:text-lg font-extrabold text-[#0f2942]">${totPair.big}</div>
+              <div class="text-xs font-mono text-slate-500">${totPair.sub}</div>
             </div>
-            <div class="text-xs text-slate-600">Paid so far: <strong>${paidPair.big}</strong></div>
-            <div class="text-xs font-bold px-2.5 py-1.5 rounded-lg border ${netColor}">${netLabel}</div>
+            <div class="text-[11px] text-slate-500">${f.breakdown}</div>
+            <div class="text-xs text-slate-700 pt-0.5">Paid / Settled: <strong>${paidPair.big}</strong></div>
+            <div class="text-xs font-bold px-2.5 py-1.5 rounded-lg border ${pillClass}">${pillText}</div>
           </div>
         `;
       }).join('');
 
+      // Interactive Settlement Checkboxes (netting Shared + DisneySea)
+      const settleEl = document.getElementById('quickSettleStrip');
+      if (settleEl) {
+        const sbtPair = pairFmt(sbtTransferAmt, toYen(sbtTransferAmt));
+        const jlPair = pairFmt(jlTransferAmt, toYen(jlTransferAmt));
+        settleEl.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-teal-950">Pending Settlements (Tap box once paid):</span>
+            <span class="text-[11px] text-teal-800">SQ flights &amp; Rach ski lesson already settled</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-white border ${settled.sbtToYs ? 'border-emerald-300 bg-emerald-50/50' : 'border-teal-200'} cursor-pointer">
+              <input type="checkbox" data-settle-key="sbtToYs" class="settle-chk w-4 h-4 accent-emerald-600" ${settled.sbtToYs ? 'checked' : ''} />
+              <div class="text-xs leading-snug">
+                <div class="font-bold ${settled.sbtToYs ? 'line-through text-slate-500' : 'text-slate-900'}">SBT pays YS ${sbtPair.big} <span class="font-mono font-normal text-slate-600">(${sbtPair.sub})</span></div>
+                <div class="text-[11px] text-slate-500">Shared ${fmtCurrency(Math.abs(soonSharedNet), 'SGD')} &minus; DisneySea ${fmtCurrency(disneyOneShareSgd, 'SGD')}</div>
+              </div>
+            </label>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-white border ${settled.jlToYs ? 'border-emerald-300 bg-emerald-50/50' : 'border-teal-200'} cursor-pointer">
+              <input type="checkbox" data-settle-key="jlToYs" class="settle-chk w-4 h-4 accent-emerald-600" ${settled.jlToYs ? 'checked' : ''} />
+              <div class="text-xs leading-snug">
+                <div class="font-bold ${settled.jlToYs ? 'line-through text-slate-500' : 'text-slate-900'}">JL pays YS ${jlPair.big} <span class="font-mono font-normal text-slate-600">(${jlPair.sub})</span></div>
+                <div class="text-[11px] text-slate-500">Shared 1/8 bookings</div>
+              </div>
+            </label>
+          </div>
+        `;
+      }
+
+      // Per-Person All-In Cost Strip
+      const ppEl = document.getElementById('perPersonStrip');
+      if (ppEl) {
+        const corePax = sqPerPax + sharedPerPax;
+        const disneyPax = corePax + disneyOneShareSgd;
+        const rachPax = disneyPax + skiSgd;
+        const groups = [
+          { who: 'SBT, KK, YS, CK, JL', note: 'SQ + Shared (each)', sgd: corePax },
+          { who: 'Ash, Nat', note: '+ DisneySea (each)', sgd: disneyPax },
+          { who: 'Rach', note: '+ DisneySea & Ski', sgd: rachPax },
+          { who: 'JN', note: 'Not in group split', sgd: 0 }
+        ];
+        ppEl.innerHTML = groups.map(g => {
+          const pr = pairFmt(g.sgd, toYen(g.sgd));
+          return `
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-[#0f2942]">${g.who}</div>
+              <div class="text-[11px] text-slate-500">${g.note}</div>
+              <div class="text-sm font-extrabold text-teal-800 mt-1">${g.sgd > 0 ? pr.big : 'Free'}</div>
+              ${g.sgd > 0 ? `<div class="text-[11px] font-mono text-slate-500">${pr.sub}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
       // Sync Separate Bookings with live FX
+      const sqEl = document.getElementById('sqTotalLine');
+      if (sqEl) {
+        const sqTot = sqPerPax * 8;
+        const sqPr = pairFmt(sqTot, toYen(sqTot));
+        sqEl.innerHTML = `${sqPr.big} &middot; ${sqPr.sub} <span class="text-xs font-sans font-normal text-slate-500">(${fmtCurrency(sqPerPax, 'SGD')} / pax &times; 8)</span>`;
+      }
       const skiEl = document.getElementById('skiLessonSgd');
-      if (skiEl) skiEl.textContent = `~${fmtCurrency(75000 * fx, 'SGD')}`;
-      const disneyTotal = 30800;
-      const disneyOneShare = disneyTotal / 3;
-      const disneyTwoShares = disneyOneShare * 2;
+      if (skiEl) skiEl.textContent = `~${fmtCurrency(skiSgd, 'SGD')}`;
       const dTotEl = document.getElementById('disneyTotalSgd');
-      if (dTotEl) dTotEl.textContent = `~${fmtCurrency(disneyTotal * fx, 'SGD')}`;
+      if (dTotEl) dTotEl.textContent = `~${fmtCurrency(disneyTotalSgd, 'SGD')}`;
       const dBox = document.getElementById('disneySplitBox');
       if (dBox) {
         dBox.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <span class="text-slate-700"><strong>SBT</strong> (Ash &amp; Nat &middot; 2 shares)</span>
-            <span class="font-mono font-bold text-slate-900 text-right">${fmtCurrency(disneyTwoShares, 'YEN')} (~${fmtCurrency(disneyTwoShares * fx, 'SGD')})</span>
+            <span class="font-mono font-bold text-slate-900 text-right">${fmtCurrency(disneyTwoSharesYen, 'YEN')} (~${fmtCurrency(disneyTwoSharesSgd, 'SGD')})</span>
           </div>
           <div class="flex items-center justify-between gap-2">
             <span class="text-slate-700"><strong>YS</strong> (Rach &middot; 1 share)</span>
-            <span class="font-mono font-bold text-slate-900 text-right">${fmtCurrency(disneyOneShare, 'YEN')} (~${fmtCurrency(disneyOneShare * fx, 'SGD')})</span>
+            <span class="font-mono font-bold text-slate-900 text-right">${fmtCurrency(disneyOneShareYen, 'YEN')} (~${fmtCurrency(disneyOneShareSgd, 'SGD')})</span>
           </div>
           <div class="pt-1 border-t border-slate-100 flex items-center justify-between gap-2 text-emerald-900 font-bold">
-            <span>YS pays SBT</span>
-            <span class="font-mono text-right">${fmtCurrency(disneyOneShare, 'YEN')} (~${fmtCurrency(disneyOneShare * fx, 'SGD')})</span>
+            <span>YS pays SBT (netted above)</span>
+            <span class="font-mono text-right">${fmtCurrency(disneyOneShareYen, 'YEN')} (~${fmtCurrency(disneyOneShareSgd, 'SGD')})</span>
           </div>
         `;
       }
 
-      const totPair = pairFmt(total, totalYen);
-      document.getElementById('ledgerTotalBadge').textContent = `Total: ${totPair.big}`;
+      const payerShort = { Soon: 'SBT', Teo: 'YS', Ler: 'JL' };
+      const totPair = pairFmt(sharedTotal, sharedTotalYen);
+      document.getElementById('ledgerTotalBadge').textContent = `Shared Total: ${totPair.big}`;
       const yenBadge = document.getElementById('ledgerTotalYenBadge');
       if (yenBadge) yenBadge.textContent = totPair.sub;
-      document.getElementById('kpiTrackedTotal').textContent = fmtCurrency(total, 'SGD');
+      document.getElementById('kpiTrackedTotal').textContent = fmtCurrency(sharedTotal, 'SGD');
       const kpiYen = document.getElementById('kpiTrackedTotalYen');
-      if (kpiYen) kpiYen.textContent = `~${fmtCurrency(totalYen, 'YEN')}`;
+      if (kpiYen) kpiYen.textContent = `~${fmtCurrency(sharedTotalYen, 'YEN')}`;
 
       document.getElementById('expenseLedgerBody').innerHTML = state.expenses.map(e => {
         const sgdAmt = Number(e.sgd || 0);
@@ -2203,6 +2332,16 @@
       });
       document.getElementById('expViewSgdBtn').addEventListener('click', () => setExpPrimaryCurrency('SGD'));
       document.getElementById('expViewYenBtn').addEventListener('click', () => setExpPrimaryCurrency('YEN'));
+      document.getElementById('quickSettleStrip').addEventListener('change', e => {
+        const chk = e.target.closest('.settle-chk');
+        if (!chk) return;
+        const key = chk.dataset.settleKey;
+        state.settledTransfers = state.settledTransfers || { sbtToYs: false, jlToYs: false };
+        state.settledTransfers[key] = chk.checked;
+        saveState('jp26_settled_v1', state.settledTransfers);
+        renderExpenses();
+        showToast(chk.checked ? 'Marked as settled!' : 'Marked as not settled');
+      });
       document.getElementById('openPocketToolsBtn').addEventListener('click', () => {
         document.getElementById('pocketToolsModal').classList.remove('hidden');
         updateQuickYen();
@@ -2273,7 +2412,7 @@
         const delExp = e.target.closest('.del-exp-btn');
         if (delExp) {
           state.expenses = state.expenses.filter(x => x.id !== delExp.dataset.delExp);
-          saveState('jp26_expenses_v3', state.expenses);
+          saveState('jp26_expenses_v5', state.expenses);
           renderExpenses();
           showToast('Removed expense from calculator');
         }
@@ -2348,7 +2487,7 @@
         const yenExact = curr === 'YEN' ? amt : null;
         const note = remark ? `Added on-trip · ${remark}` : 'Added on-trip (update Jap26 when settled)';
         state.expenses.push({ id: `exp-${Date.now()}`, item, payer, sgd: Number(sgdVal.toFixed(2)), yenExact, note, receipts: [] });
-        saveState('jp26_expenses_v3', state.expenses);
+        saveState('jp26_expenses_v5', state.expenses);
         document.getElementById('expItem').value = '';
         document.getElementById('expAmount').value = '';
         document.getElementById('expRemark').value = '';
@@ -2359,7 +2498,7 @@
 
       document.getElementById('resetExpensesBtn').addEventListener('click', () => {
         state.expenses = JSON.parse(JSON.stringify(DEFAULT_EXPENSES));
-        saveState('jp26_expenses_v3', state.expenses);
+        saveState('jp26_expenses_v5', state.expenses);
         renderExpenses();
         showToast('Reset to Jap26 baseline');
       });
