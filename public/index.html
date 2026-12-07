@@ -138,10 +138,6 @@
           <i data-lucide="languages" class="w-4 h-4 text-amber-700"></i>
           YEN / JP
         </button>
-        <button type="button" id="openChatNavBtn" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-50 text-teal-900 border border-teal-200 hover:bg-teal-100 transition">
-          <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
-          Ask AI
-        </button>
       </div>
     </div>
   </nav>
@@ -347,7 +343,7 @@
               Tohoku Map
             </button>
             <button type="button" id="jumpPlannedOptionalBtn" class="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-900 transition">
-              Planned Optional: <span id="shortlistCount">0</span>
+              ✅ Already Added to Plan: <span id="shortlistCount">0</span>
             </button>
           </div>
         </div>
@@ -387,12 +383,12 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap gap-1.5" id="exploreCategoryBar">
-            <button type="button" data-cat="all" id="expCatAllBtn" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0f2942] text-white">All (31)</button>
-            <button type="button" data-cat="place" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Places</button>
-            <button type="button" data-cat="activity" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Activities</button>
-            <button type="button" data-cat="dining" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Food &amp; Caf&eacute;s</button>
-            <button type="button" data-cat="tokyo" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Tokyo</button>
-            <button type="button" data-cat="planned" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-900 hover:bg-emerald-200">Planned Optional</button>
+            <button type="button" data-cat="all" id="expCatAllBtn" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0f2942] text-white">✨ All (31)</button>
+            <button type="button" data-cat="place" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">📍 Places</button>
+            <button type="button" data-cat="activity" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">🎿 Activities</button>
+            <button type="button" data-cat="dining" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">🍜 Food &amp; Cafes</button>
+            <button type="button" data-cat="tokyo" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">🗼 Tokyo</button>
+            <button type="button" data-cat="planned" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-900 hover:bg-emerald-200">✅ Already Added to Plan</button>
           </div>
           <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-600 cursor-pointer">
             <input id="hideClosedToggle" type="checkbox" class="rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
@@ -405,7 +401,7 @@
       <div id="plannedOptionalSection" class="hidden bg-white rounded-2xl border border-emerald-200 overflow-hidden shadow-sm">
         <div class="px-5 py-3.5 bg-emerald-50 border-b border-emerald-200 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm sm:text-base font-bold text-emerald-950">Group&rsquo;s Planned Optional Stops</h3>
+            <h3 class="text-sm sm:text-base font-bold text-emerald-950">✅ Already Added to Plan</h3>
             <p class="text-xs text-emerald-800">Automatically synced to your 10-Day Plan &amp; WhatsApp Day Copy.</p>
           </div>
           <button type="button" id="copyPlannedOptionalBtn" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">Copy List for WhatsApp</button>
@@ -1011,93 +1007,6 @@
       </button>
     </div>
   </nav>
-
-  <!-- Floating Trip Assistant Button -->
-  <button
-    type="button"
-    id="openChatBtn"
-    class="fixed bottom-20 right-4 md:bottom-5 md:right-5 z-40 inline-flex items-center gap-1.5 px-4 py-3 rounded-full bg-[#0f2942] hover:bg-[#0d7377] text-white text-sm font-bold shadow-xl transition"
-    aria-label="Open Trip Assistant Chat"
-  >
-    <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
-    <span>Ask Trip AI</span>
-  </button>
-
-  <!-- Trip Assistant & Gemini Chat Drawer -->
-  <div id="chatDrawer" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex justify-end" role="dialog" aria-modal="true" aria-label="Trip Assistant Chat">
-    <div class="w-full max-w-md bg-white h-full flex flex-col shadow-2xl">
-      <!-- Drawer Header -->
-      <div class="px-4 py-3.5 bg-[#0f2942] text-white flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
-          <div>
-            <div class="text-sm font-bold leading-tight">Japan Trip Assistant</div>
-            <div id="chatModeLabel" class="text-[11px] text-slate-300">Instant Trip Q&amp;A &middot; Gemini Ready</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" id="toggleGeminiKeyBtn" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white" title="Connect Live Gemini API Key">
-            <i data-lucide="settings" class="w-4 h-4"></i>
-          </button>
-          <button type="button" id="closeChatBtn" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white" title="Close Chat">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Optional Live Gemini API Key Panel -->
-      <div id="geminiKeyPanel" class="hidden px-4 py-3 bg-slate-50 border-b border-slate-200 space-y-2 text-xs">
-        <div class="font-bold text-[#0f2942]">Connect Live Google Gemini (Optional)</div>
-        <p class="text-slate-600">Works offline out-of-the-box for all trip info. To enable live Gemini 2.5 Flash replies inside this app, paste a Google AI Studio key (stored only on this device):</p>
-        <div class="flex gap-2">
-          <input id="geminiApiKeyInput" type="password" placeholder="Paste Gemini API key (AIza...)" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
-          <button type="button" id="saveGeminiKeyBtn" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold">Save</button>
-        </div>
-        <div class="flex items-center justify-between pt-1">
-          <button type="button" id="clearGeminiKeyBtn" class="text-rose-600 hover:underline font-semibold">Use Offline Mode</button>
-          <a href="https://gemini.google.com/notebook/e15593f3-26f6-4b86-8064-822029653fdb" target="_blank" rel="noopener" class="text-teal-700 font-semibold underline">Open Japan 2026 Notebook &rarr;</a>
-        </div>
-      </div>
-
-      <!-- Quick Starter Prompts -->
-      <div class="px-4 py-2.5 bg-slate-50/70 border-b border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="chatQuickChips">
-        <button type="button" data-q="What is the Hirono villa key box and map code?" class="chat-chip shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-teal-500 text-xs font-medium text-slate-700">Villa key &amp; map code</button>
-        <button type="button" data-q="What are our Shinkansen times and pickup codes?" class="chat-chip shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-teal-500 text-xs font-medium text-slate-700">Shinkansen codes</button>
-        <button type="button" data-q="Where can we eat near the Hirono villa?" class="chat-chip shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-teal-500 text-xs font-medium text-slate-700">Food near villa</button>
-        <button type="button" data-q="Who is driving which rental car?" class="chat-chip shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-teal-500 text-xs font-medium text-slate-700">Rental cars &amp; drivers</button>
-        <button type="button" data-q="What are the Appi Kogen ski day details?" class="chat-chip shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-teal-500 text-xs font-medium text-slate-700">Appi ski day</button>
-        <button type="button" data-q="How does Narita tax refund work?" class="chat-chip shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-teal-500 text-xs font-medium text-slate-700">Narita tax refund</button>
-      </div>
-
-      <!-- Messages Feed -->
-      <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm bg-white"></div>
-
-      <!-- Direct Google Gemini & NotebookLM Bar -->
-      <div class="px-4 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-        <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-semibold text-[#0f2942] hover:text-teal-700">
-          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-          Open Google Gemini
-        </a>
-        <a href="https://gemini.google.com/notebook/e15593f3-26f6-4b86-8064-822029653fdb" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-semibold text-teal-700 hover:text-teal-900">
-          Japan 2026 Notebook &rarr;
-        </a>
-      </div>
-
-      <!-- Input Form -->
-      <form id="chatForm" class="p-3 border-t border-slate-200 bg-white flex items-center gap-2">
-        <input
-          id="chatInput"
-          type="text"
-          required
-          placeholder="Ask about flights, stays, food, cars, codes..."
-          class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600"
-        />
-        <button type="button" id="sendChatBtn" class="px-4 py-2.5 rounded-xl bg-[#0f2942] hover:bg-teal-800 text-white text-sm font-semibold transition cursor-pointer">
-          Send
-        </button>
-      </form>
-    </div>
-  </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#0f2942] text-white text-xs sm:text-sm font-semibold shadow-lg flex items-center gap-2">
@@ -1723,6 +1632,7 @@
           return {
             id: `plan-${sid}`,
             spotId: sid,
+            spotCat: sp.cat,
             time: p.time || 'Flexible',
             title: sp.name,
             type: 'planned',
@@ -1756,13 +1666,22 @@
         const isPlanned = it.type === 'planned';
         const isTaka = it.type === 'taka';
         const isOn = isFixed || isPlanned || !!state.activeKivMap[it.id];
+        const catBadgeMap = {
+          place: '📍 Places',
+          activity: '🎿 Activities',
+          dining: '🍜 Food & Cafes',
+          tokyo: '🗼 Tokyo'
+        };
+        const catPill = it.spotCat && catBadgeMap[it.spotCat]
+          ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">${catBadgeMap[it.spotCat]}</span>`
+          : '';
         const badgeHtml = isFixed
           ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800">FIXED</span>`
           : isPlanned
-            ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-teal-100 text-teal-900">OPTIONAL &middot; GROUP PICK</span>`
+            ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-900">✅ Already Added to Plan</span>${catPill}`
             : isTaka
-              ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-900">KIV &middot; HOST TAKA</span>`
-              : `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-sky-100 text-sky-900">KIV / OPTIONAL</span>`;
+              ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-900">🏠 Host's Suggestion</span>`
+              : `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-sky-100 text-sky-900">👥 Group's Suggestion</span>`;
 
         return `
           <div class="bg-white rounded-2xl border ${isPlanned ? 'border-teal-300 bg-teal-50/20' : isOn ? 'border-slate-200' : 'border-dashed border-slate-300 opacity-75'} p-4 sm:p-5 transition">
@@ -1827,7 +1746,7 @@
       const plannedEntries = Object.entries(state.plannedSpots || {}).filter(([sid]) => EXPLORE_SPOTS.some(x => x.id === sid));
       document.getElementById('shortlistCount').textContent = plannedEntries.length;
       const allBtn = document.getElementById('expCatAllBtn');
-      if (allBtn) allBtn.textContent = `All (${EXPLORE_SPOTS.length})`;
+      if (allBtn) allBtn.textContent = `✨ All (${EXPLORE_SPOTS.length})`;
 
       const tableSec = document.getElementById('plannedOptionalSection');
       const tableBody = document.getElementById('plannedOptionalTableBody');
@@ -1901,8 +1820,9 @@
             <div class="space-y-2">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded text-[11px] font-bold ${s.source === 'Host Taka' ? 'bg-amber-100 text-amber-900' : s.closedWinter ? 'bg-rose-100 text-rose-900' : 'bg-sky-100 text-sky-900'}">${s.source}</span>
-                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-600">Optional</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-bold ${s.source === 'Host Taka' ? 'bg-amber-100 text-amber-900' : s.closedWinter ? 'bg-rose-100 text-rose-900' : 'bg-sky-100 text-sky-900'}">${s.source === 'Host Taka' ? "🏠 Host's Suggestion" : s.closedWinter ? '❄️ Winter Closure' : "👥 Group's Suggestion"}</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700">${s.cat === 'place' ? '📍 Places' : s.cat === 'activity' ? '🎿 Activities' : s.cat === 'dining' ? '🍜 Food & Cafes' : '🗼 Tokyo'}</span>
+                  ${plan ? '<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-900">✅ Already Added to Plan</span>' : ''}
                   ${s.closedWinter ? `<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-600 text-white">Closed Winter</span>` : ''}
                 </div>
                 ${!s.closedWinter ? `
@@ -2541,7 +2461,6 @@
         if (e.key === 'Escape') {
           document.getElementById('pocketToolsModal').classList.add('hidden');
           document.getElementById('planSpotModal').classList.add('hidden');
-          document.getElementById('chatDrawer').classList.add('hidden');
         }
         if (e.key === 'Escape') closeMapLightbox();
       });
@@ -2718,171 +2637,6 @@
         document.getElementById(id).addEventListener('input', () => { renderTaxCalc(); renderExpenses(); updateExpPreview(); updateQuickYen(); });
         document.getElementById(id).addEventListener('change', () => { renderTaxCalc(); renderExpenses(); updateExpPreview(); updateQuickYen(); });
       });
-
-      // ==================== TRIP ASSISTANT & GEMINI CHAT ====================
-      let geminiApiKey = loadState('jp26_gemini_key', '');
-      let chatHistory = [
-        { role: 'bot', text: 'Hi! Ask me anything about your 11–20 Dec Japan trip — flights, villa codes, Shinkansen pickup numbers, rental cars, Host Taka\'s food picks, or winter drive times. You can also connect a Gemini API key in Settings (top-right gear) for live Gemini replies.' }
-      ];
-
-      function updateChatModeBadge() {
-        const lbl = document.getElementById('chatModeLabel');
-        lbl.textContent = geminiApiKey ? 'Live Gemini 2.5 Flash Connected' : 'Instant Built-In Trip Q&A · Gemini Ready';
-        const keyInput = document.getElementById('geminiApiKeyInput');
-        if (keyInput) keyInput.value = geminiApiKey ? '••••••••••••' : '';
-      }
-
-      function renderChatMessages() {
-        const box = document.getElementById('chatMessages');
-        box.innerHTML = chatHistory.map(m => {
-          const isUser = m.role === 'user';
-          return `
-            <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
-              <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed whitespace-pre-line ${isUser ? 'bg-[#0f2942] text-white rounded-br-sm' : 'bg-slate-100 text-slate-800 rounded-bl-sm'}">${m.text}</div>
-            </div>
-          `;
-        }).join('');
-        box.scrollTop = box.scrollHeight;
-      }
-
-      function answerOfflineTripQuery(qRaw) {
-        const q = qRaw.toLowerCase();
-        if (q.includes('bbq') || q.includes('barbecue') || q.includes('grill') || q.includes('shichirin')) {
-          return 'Villa BBQ Update (Host Taka, 6 Dec):\n• BBQ at Private Zen Villa, Hirono is SUSPENDED due to odor & sudden weather risks — indoor kitchen cooking only.\n• Host Taka\'s Recommended Alternative: Hasshoku Center Shichirin Mura (Hachinohe) — charcoal tabletop grilling for local seafood & Wagyu beef, English signs available, YEN 500.00 table fee (open Dec 11–15, closed Wed 16 Dec).';
-        }
-        if (q.includes('fruit') || q.includes('pick') || q.includes('apple') || q.includes('strawberry') || q.includes('orchard') || q.includes('kawamorita') || q.includes('agri')) {
-          return 'Mid-December Fruit Picking Status:\n• Kawamorita Tourist Orchard: CLOSED for winter (skip).\n• Tourist Farm Agri Village Oirase: Tree/strawberry picking is CLOSED in Dec, but open daily 08:30am–05:30pm for buying cold-stored Aomori apples, browsing tropical greenhouses & feeding mini farm animals (bunnies, goats, pony).';
-        }
-        if (q.includes('key') || q.includes('map code') || q.includes('villa') || q.includes('hirono') || q.includes('room')) {
-          return 'Private Zen Villa, Hirono (12–16 Dec)\n• Address: 24-84-1 Taneichi, Hirono-cho, Iwate 028-7912\n• Map Code: 296 850 636 | Key Box: 7202\n• Check-in: 04:00pm | Check-out: 10:00am (depart 08:45am on 16 Dec)\n• Airbnb Ref: HM9BKWEFKC | Host Taka: +81 90-2889-6763\n• House Rule (6 Dec): No BBQ at villa (indoor kitchen cooking only); use Hasshoku Shichirin Mura for BBQ.\n• Rooms: R1 SBT & KK, R2 Ash & Rach, R3 YS & CK, R4 Nat & JL, R5 JN.';
-        }
-        if (q.includes('shinkansen') || q.includes('hayabusa') || q.includes('pickup') || q.includes('train') || q.includes('skyliner')) {
-          return 'Trains & Pickup Codes:\n• Skyliner 62 (11 Dec): Narita T1 06:40pm -> Keisei Ueno 07:27pm (backups: 58 at 05:59pm, 160 at 06:15pm, 64 at 07:00pm).\n• Outbound Hayabusa 41 (11 Dec, 08:22pm–11:07pm, Car 3): YS #E17213 (Code: 32392328695521208, Seats 2D–3E) · CK #E11468 (Code: 32392328679521248, Seats 4D–5E).\n• Return Hayabusa 16 (16 Dec, 11:07am–02:02pm, Car 3): YS #E31638 (Code: 32342313790521298, Seats 2D–3E) · CK #E78773 (Code: 32342313759521268, Seats 4D–5E).';
-        }
-        if (q.includes('car') || q.includes('driver') || q.includes('orix') || q.includes('nippon') || q.includes('etc') || q.includes('idp')) {
-          return 'Rental Cars (12 Dec 12:30pm -> 16 Dec return by 10:15am):\n• Nissan Serena 8-Seater 4WD (ORIX West Exit, 20-7 Uchiyazawa): Drivers YS, CK, JL (3rd driver free). YEN 84,700.00 + ETC card YEN 550.00 + tolls at pickup. Ref K0434081 / ZRH976580.\n• Subaru Forester 5-Seater 4WD (Nippon East Exit, 1-8-19 Ichibancho): Drivers SBT, Nat, JL (Paid by SBT, SGD 546.75).\n• Reminder: IDPs all done — pack original physical SG Driving Licence card, Passport & paper IDP.';
-        }
-        if (q.includes('ski') || q.includes('appi') || q.includes('rach') || q.includes('lesson') || q.includes('snow')) {
-          return 'Appi Kogen Ski Day (Mon, 14 Dec):\n• Resort opens Sat, 12 Dec (zero conflict with 14 Dec). Online rental pre-booking closes Sat, 12 Dec at 12:00pm.\n• Depart villa 07:15am (07:00am if heavy snow), 109 km (~1 hr 30–45 mins).\n• Rach 4-hr private beginner lesson: 10:00am–02:00pm (check-in 09:50am sharp, Ref Package003, YEN 75,000.00 paid, Magic Carpet included).\n• Salomon Rental rates: 3-pc set YEN 7,000.00, wear YEN 6,000.00, helmet YEN 1,500.00.';
-        }
-        if (q.includes('eat') || q.includes('food') || q.includes('dinner') || q.includes('lunch') || q.includes('restaurant') || q.includes('seafood') || q.includes('sake')) {
-          return 'Top Dining Picks:\n• 4–5 mins from Private Zen Villa, Hirono: Kamefuku (Host Taka dinner pick), Hamanasutei (uni don, closed Tue), Kiriya, MENTASU ramen (closed Tue), Kakurenbo, Kadofuku.\n• Hachinohe: Hasshoku Center (charcoal BBQ + Aomori no Ippin sake, closed Wed), Miroku Yokocho (26 yatai stalls, 05:00pm–11:00pm), Tatehana Wharf Morning Market (Sun 13 Dec, 06:00am depart).\n• Closed for winter: Kofunato (Dec–Mar).';
-        }
-        if (q.includes('tax') || q.includes('refund') || q.includes('wifi') || q.includes('wi-fi') || q.includes('narita') || q.includes('vjw')) {
-          return 'Narita T1 4F Tax Refund (Post-01 Nov 2026 Rules):\n• Min spend YEN 5,000.00 pre-tax per store/day; show physical passport; keep consumables unopened.\n• Complete BEFORE bag drop at Narita T1 Central 4F (05:30am–11:00pm):\n  1) Visit Japan Web on Wi-Fi Customs_WiFi_For_TaxRefund (Password: jcustoms), OR\n  2) Scan physical passport at a T1 4F Tax Refund Kiosk.';
-        }
-        if (q.includes('drone') || q.includes('dips') || q.includes('ju326') || q.includes('battery') || q.includes('anker')) {
-          return 'Drone DIPS 2.0 (YS):\n• Login: MLO464921 | Reception: DR2600815545 (valid to 01 Dec 2029).\n• JU IDs (3mm labels printed & firmware done): DJI Mini 3 Pro = JU326C962223 · DJI Neo = JU326C28FB3X.\n• Import Remote ID in DJI Fly once in Japan (Sat, 12 Dec) & file Flight Plan. Leave drones at villa on Appi ski day. Pack all LiPo batteries & Anker 90Wh power bank in cabin carry-on only.';
-        }
-        if (q.includes('flight') || q.includes('sq 12') || q.includes('sq 637') || q.includes('van') || q.includes('airport')) {
-          return 'Flights & Airport Van:\n• Outbound Fri, 11 Dec: SQ 12 (SIN T3 09:20am -> Narita T1 05:05pm, Ref FK4YKR). Changi meetup: 06:20am (lounge) or 07:20am.\n• Return Sun, 20 Dec: Klook 14-seater van pickup 06:05am at 3-19-1 Takadanobaba (Ansu Travel, Ref ZST091830, SGD 311.40) -> SQ 637 (Narita T1 10:00am -> SIN 04:30pm).';
-        }
-        if (q.includes('tokyo') || q.includes('takadanobaba') || q.includes('disney') || q.includes('takao') || q.includes('christmas')) {
-          return 'Tokyo Stay (16–20 Dec, 8 Pax):\n• Stay: Takadanobaba Airbnb (3-19-1 Takadanobaba, Shinjuku-ku, Ref HMJFNDSCMA, 7-min walk from JR Waseda Exit).\n• Thu, 17 Dec: Tokyo DisneySea (Nat, Ash, Rach, Ref EUA047889) | KIV Mt. Takao "Diamond Fuji" (5 Pax, sunset 04:12pm, last cable car 05:15pm).\n• KIV Evening: LUMINE Shinjuku 1 Rooftop Christmas Market (2 stops on Yamanote).';
-        }
-        if (q.includes('cost') || q.includes('split') || q.includes('money') || q.includes('budget') || q.includes('jap26')) {
-          const tot = state.expenses.reduce((acc, e) => acc + Number(e.sgd || 0), 0);
-          return `Group Expenses (Jap26 Sheet):\n• Current tracked total: ${fmtCurrency(tot, 'SGD')} across 8 core shares — SBT (Main · Soon, 4 shares: SBT, KK, Ash, Nat), YS (Main · Teo, 3 shares: YS, CK, Rach), JL (Solo, 1 share), JN not counted.\n• DisneySea (YEN 30,800.00 ÷ 3): SBT/Soon 2 shares (Ash & Nat = YEN 20,533.33), YS/Teo 1 share (Rach = YEN 10,266.67) → YS pays SBT YEN 10,266.67.`;
-        }
-        // Fallback: search Explore spots & Itinerary items
-        const spotMatches = EXPLORE_SPOTS.filter(sp => `${sp.name} ${sp.area} ${sp.desc}`.toLowerCase().includes(q)).slice(0, 3);
-        if (spotMatches.length) {
-          return 'Matching spots from your trip guide:\n' + spotMatches.map(sp => `• ${sp.name} (${sp.area}): ${sp.desc} Hours: ${sp.hours}`).join('\n');
-        }
-        return 'I can answer questions about your flights (SQ 12 / SQ 637), stays (Comfort Hotel, Private Zen Villa, Takadanobaba Airbnb), Shinkansen codes, rental cars, Appi Kogen ski day, Host Taka\'s 22 spots, Jap26 split, Narita tax refund, or Drone DIPS 2.0. For open-ended questions, tap "Open Google Gemini" below or add a Gemini API key in Settings.';
-      }
-
-      async function askTripAssistant(question) {
-        chatHistory.push({ role: 'user', text: question });
-        renderChatMessages();
-
-        if (!geminiApiKey) {
-          const reply = answerOfflineTripQuery(question);
-          chatHistory.push({ role: 'bot', text: reply });
-          renderChatMessages();
-          return;
-        }
-
-        chatHistory.push({ role: 'bot', text: 'Asking Gemini...' });
-        renderChatMessages();
-
-        try {
-          const contextSummary = JSON.stringify({
-            stays: VAULT_STAYS,
-            shinkansen: SHINKANSEN_BOOKINGS,
-            days: DAYS_DATA.map(d => ({ day: d.day, date: d.date, stay: d.stay, title: d.title, summary: d.summary })),
-            spots: EXPLORE_SPOTS.map(sp => ({ name: sp.name, area: sp.area, hours: sp.hours, desc: sp.desc, closedWinter: sp.closedWinter })),
-            formattingRule: 'Use plain text SGD 1,000.00 / YEN 1,000.00 (no $ or yen symbols), 12-hour am/pm times, and short names (SBT, YS, CK, Nat, JL, Ash, Rach, KK, JN).'
-          });
-          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ role: 'user', parts: [{ text: `You are a concise, helpful assistant for the 11-20 Dec 2026 Tohoku & Tokyo Winter Holiday. Ground your answer in this verified trip data: ${contextSummary}\n\nUser question: ${question}` }] }]
-            })
-          });
-          const data = await resp.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!text) throw new Error(data?.error?.message || 'No response from Gemini');
-          chatHistory[chatHistory.length - 1] = { role: 'bot', text };
-        } catch (err) {
-          const fallback = answerOfflineTripQuery(question);
-          chatHistory[chatHistory.length - 1] = { role: 'bot', text: `(Live Gemini unavailable — showing built-in trip answer)\n\n${fallback}` };
-        }
-        renderChatMessages();
-      }
-
-      function openTripChat() {
-        document.getElementById('chatDrawer').classList.remove('hidden');
-        renderChatMessages();
-        updateChatModeBadge();
-      }
-      document.getElementById('openChatNavBtn').addEventListener('click', openTripChat);
-      document.getElementById('openChatBtn').addEventListener('click', () => {
-        document.getElementById('chatDrawer').classList.remove('hidden');
-        renderChatMessages();
-        updateChatModeBadge();
-      });
-      document.getElementById('closeChatBtn').addEventListener('click', () => {
-        document.getElementById('chatDrawer').classList.add('hidden');
-      });
-      document.getElementById('chatDrawer').addEventListener('click', e => {
-        if (e.target.id === 'chatDrawer') document.getElementById('chatDrawer').classList.add('hidden');
-      });
-      document.getElementById('toggleGeminiKeyBtn').addEventListener('click', () => {
-        document.getElementById('geminiKeyPanel').classList.toggle('hidden');
-      });
-      document.getElementById('saveGeminiKeyBtn').addEventListener('click', () => {
-        const val = document.getElementById('geminiApiKeyInput').value.trim();
-        if (!val || val.startsWith('••')) { showToast('Enter a valid Gemini API key'); return; }
-        geminiApiKey = val;
-        saveState('jp26_gemini_key', geminiApiKey);
-        updateChatModeBadge();
-        document.getElementById('geminiKeyPanel').classList.add('hidden');
-        showToast('Live Gemini 2.5 Flash connected!');
-      });
-      document.getElementById('clearGeminiKeyBtn').addEventListener('click', () => {
-        geminiApiKey = '';
-        saveState('jp26_gemini_key', '');
-        updateChatModeBadge();
-        document.getElementById('geminiKeyPanel').classList.add('hidden');
-        showToast('Switched to instant offline Q&A');
-      });
-      document.getElementById('chatQuickChips').addEventListener('click', e => {
-        const chip = e.target.closest('.chat-chip');
-        if (chip) askTripAssistant(chip.dataset.q);
-      });
-      function handleChatSend(e) {
-        if (e) e.preventDefault();
-        const inp = document.getElementById('chatInput');
-        const q = inp.value.trim();
-        if (!q) return;
-        inp.value = '';
-        askTripAssistant(q);
-      }
-      document.getElementById('chatForm').addEventListener('submit', handleChatSend);
-      document.getElementById('sendChatBtn').addEventListener('click', handleChatSend);
-      updateChatModeBadge();
 
       updateCountdown();
       setInterval(updateCountdown, 60000);
