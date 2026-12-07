@@ -358,7 +358,7 @@
             <input id="exploreSearch" type="text" placeholder="Search places, seafood, sake, stargazing, Tokyo..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
           </div>
           <div>
-            <select id="anchorSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">
+            <select id="anchorSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-teal-300 text-sm font-bold text-[#0f2942] bg-teal-50/60 focus:outline-none focus:ring-2 focus:ring-teal-600">
               <option value="villa">From: Private Zen Villa, Hirono</option>
               <option value="hachinohe">From: Hachinohe Station</option>
               <option value="appi">From: Appi Kogen Ski Resort</option>
@@ -369,6 +369,19 @@
               <option value="1">Road: Normal Winter</option>
               <option value="1.25">Road: Heavy Snow (+25%)</option>
             </select>
+          </div>
+        </div>
+
+        <!-- Obvious Tap-to-Change Starting Point Switcher -->
+        <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-bold text-teal-950 mr-1">Driving From (Tap to change):</span>
+            <button type="button" data-anchor="villa" class="anchor-pill-btn px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition" style="background:#0f2942;color:#ffffff;">Private Zen Villa</button>
+            <button type="button" data-anchor="hachinohe" class="anchor-pill-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-teal-200 cursor-pointer transition" style="background:#ffffff;color:#0f2942;">Hachinohe Stn</button>
+            <button type="button" data-anchor="appi" class="anchor-pill-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-teal-200 cursor-pointer transition" style="background:#ffffff;color:#0f2942;">Appi Kogen</button>
+          </div>
+          <div id="exploreFromBanner" class="text-[11px] font-semibold text-teal-900">
+            Showing distance: <strong>Private Zen Villa, Hirono &rarr; each spot</strong> (closest first)
           </div>
         </div>
 
@@ -1877,9 +1890,11 @@
         const plan = state.plannedSpots ? state.plannedSpots[s.id] : null;
         const dayObj = plan ? DAYS_DATA.find(d => d.day === Number(plan.day)) : null;
         const whoText = plan ? ((plan.members && plan.members.length === GROUP_MEMBERS.length) ? 'All 9 Pax' : (plan.members && plan.members.length ? plan.members.join(', ') : 'Anyone keen')) : '';
+        const anchorShortMap = { villa: 'Villa', hachinohe: 'Hachinohe Stn', appi: 'Appi Kogen' };
+        const anchorShort = anchorShortMap[state.exploreAnchor] || 'Villa';
         const driveBadge = s.dist
-          ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold ${state.roadFactor > 1 ? 'bg-amber-100 text-amber-900' : 'bg-teal-50 text-teal-800'}">~${s.dist[state.exploreAnchor].km} km &middot; ${formatDriveMins(s.dist[state.exploreAnchor].min)}</span>`
-          : `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-800">${s.transitText}</span>`;
+          ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold ${state.roadFactor > 1 ? 'bg-amber-100 text-amber-900' : 'bg-teal-50 text-teal-800'}">From ${anchorShort} &rarr; ~${s.dist[state.exploreAnchor].km} km &middot; ${formatDriveMins(s.dist[state.exploreAnchor].min)}</span>`
+          : `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-800">From Takadanobaba &rarr; ${s.transitText}</span>`;
 
         return `
           <div class="bg-white rounded-2xl border ${s.closedWinter ? 'border-rose-200 bg-rose-50/30' : plan ? 'border-emerald-300 ring-1 ring-emerald-200' : 'border-slate-200'} p-4 sm:p-5 flex flex-col justify-between gap-3">
@@ -2613,7 +2628,26 @@
       document.getElementById('copyWhatsAppDayBtn').addEventListener('click', copyWhatsAppDay);
 
       document.getElementById('exploreSearch').addEventListener('input', e => { state.exploreSearch = e.target.value; renderExplore(); });
-      document.getElementById('anchorSelect').addEventListener('change', e => { state.exploreAnchor = e.target.value; renderExplore(); });
+      function setExploreAnchor(val) {
+        state.exploreAnchor = val || 'villa';
+        const sel = document.getElementById('anchorSelect');
+        if (sel) sel.value = state.exploreAnchor;
+        const fullNames = { villa: 'Private Zen Villa, Hirono', hachinohe: 'Hachinohe Station', appi: 'Appi Kogen Ski Resort' };
+        const banner = document.getElementById('exploreFromBanner');
+        if (banner) {
+          banner.innerHTML = `Showing distance: <strong>${fullNames[state.exploreAnchor] || 'Private Zen Villa, Hirono'} &rarr; each spot</strong> (closest first)`;
+        }
+        document.querySelectorAll('.anchor-pill-btn').forEach(b => {
+          const active = b.dataset.anchor === state.exploreAnchor;
+          b.style.background = active ? '#0f2942' : '#ffffff';
+          b.style.color = active ? '#ffffff' : '#0f2942';
+        });
+        renderExplore();
+      }
+      document.getElementById('anchorSelect').addEventListener('change', e => setExploreAnchor(e.target.value));
+      document.querySelectorAll('.anchor-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => setExploreAnchor(btn.dataset.anchor));
+      });
       document.getElementById('roadConditionSelect').addEventListener('change', e => { state.roadFactor = Number(e.target.value) || 1; renderExplore(); });
       document.getElementById('hideClosedToggle').addEventListener('change', e => { state.hideClosed = e.target.checked; renderExplore(); });
       document.querySelectorAll('.exp-cat-btn').forEach(btn => {
