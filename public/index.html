@@ -348,16 +348,28 @@
             <p class="text-xs text-slate-500 mt-0.5">Check before driving to Appi Kogen (14 Dec) or Mt. Takao (17 Dec).</p>
           </div>
           <div class="space-y-2 text-xs sm:text-sm">
-            <a href="https://www.timeanddate.com/weather/japan/hachinohe/ext" target="_blank" rel="noopener" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 font-bold text-sky-950 transition">
+            <a href="https://www.timeanddate.com/weather/@2130204/ext" target="_blank" rel="noopener" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 font-bold text-sky-950 transition">
               <span>Hirono / Hachinohe Forecast</span>
               <span>&rarr;</span>
             </a>
-            <a href="https://www.snow-forecast.com/resorts/Appi-Kogen" target="_blank" rel="noopener" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 font-bold text-indigo-950 transition">
-              <span>Appi Kogen Snow Report</span>
+            <a href="https://www.appi.co.jp/en/" target="_blank" rel="noopener" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 font-bold text-indigo-950 transition">
+              <span>Appi Official Opening &amp; Slope Status (12 Dec)</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="https://www.appi.co.jp/snow-mountain-resort/info/" target="_blank" rel="noopener" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-violet-50 hover:bg-violet-100 border border-violet-200 font-bold text-violet-950 transition">
+              <span>Appi Live Webcams &amp; Road Cam</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="https://www.snow-forecast.com/resorts/Appi-Kogen" target="_blank" rel="noopener" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 font-bold text-slate-800 transition">
+              <span>Appi 6-Day Snow Forecast</span>
               <span>&rarr;</span>
             </a>
             <a href="https://www.timeanddate.com/weather/japan/tokyo/ext" target="_blank" rel="noopener" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 font-bold text-teal-950 transition">
               <span>Tokyo / Mt. Takao Forecast</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="https://traininfo.jreast.co.jp/train_info/e/" target="_blank" rel="noopener" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 font-bold text-emerald-950 transition">
+              <span>🚆 JR East Shinkansen Live Status</span>
               <span>&rarr;</span>
             </a>
           </div>
@@ -1772,12 +1784,27 @@
       document.getElementById('dayCountSummary').textContent = `${filtered.length} shown · ${activeCount} in active plan`;
 
       const container = document.getElementById('dayTimelineContainer');
-      const drivingReminderHtml = [2, 3, 4, 5, 6].includes(dayObj.day)
-        ? `<div class="rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-amber-950">
-            <span><strong>❄️ Drive Safely!</strong> Tohoku winter roads (watch for black ice, keep &lt;70 km/h, 0.00% alcohol).</span>
-            <a href="https://drive.google.com/file/d/1TlfBRIwdsHGt90V3VkcERvfl3KtHluz4/view?usp=drivesdk" target="_blank" rel="noopener" class="font-bold underline text-amber-900 shrink-0">Winter Driving PDF &rarr;</a>
-          </div>`
+      const appiQuickLink = (dayObj.day === 2 || dayObj.day === 4)
+        ? `<a href="https://www.appi.co.jp/en/" target="_blank" rel="noopener" class="font-bold underline text-indigo-900 shrink-0">Appi Live Status &rarr;</a>`
         : '';
+      const jrQuickLink = (dayObj.day === 6)
+        ? `<a href="https://traininfo.jreast.co.jp/train_info/e/" target="_blank" rel="noopener" class="font-bold underline text-emerald-900 shrink-0">🚆 JR Shinkansen Status &rarr;</a>`
+        : '';
+      const drivingReminderHtml = dayObj.day === 1
+        ? `<div class="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-emerald-950">
+            <span><strong>🚆 Hayabusa 41 Check:</strong> Check live Tohoku Shinkansen status before heading to Ueno Station.</span>
+            <a href="https://traininfo.jreast.co.jp/train_info/e/" target="_blank" rel="noopener" class="font-bold underline text-emerald-900 shrink-0">JR East Live Status &rarr;</a>
+          </div>`
+        : [2, 3, 4, 5, 6].includes(dayObj.day)
+          ? `<div class="rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-amber-950">
+              <span><strong>❄️ Drive Safely!</strong> Tohoku winter roads (watch for black ice, keep &lt;70 km/h, 0.00% alcohol).</span>
+              <div class="flex flex-wrap items-center gap-3 shrink-0">
+                ${appiQuickLink}
+                ${jrQuickLink}
+                <a href="https://drive.google.com/file/d/1TlfBRIwdsHGt90V3VkcERvfl3KtHluz4/view?usp=drivesdk" target="_blank" rel="noopener" class="font-bold underline text-amber-900">Winter Driving PDF &rarr;</a>
+              </div>
+            </div>`
+          : '';
 
       if (!filtered.length) {
         container.innerHTML = drivingReminderHtml + `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-500">No items match this filter for Day ${dayObj.day}.</div>`;
@@ -1818,8 +1845,8 @@
                 <p class="text-sm text-slate-600 leading-relaxed">${it.note}</p>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                ${it.gps ? `<button type="button" data-copy="${it.gps}" class="copy-btn px-2.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-xs font-bold cursor-pointer">📋 ${it.gps}</button>` : ''}
-                ${it.jpAddr ? `<button type="button" data-copy="${it.jpAddr}" class="copy-btn px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer">📋 Addr</button>` : ''}
+                ${it.gps ? `<button type="button" data-copy="${it.gps}" class="copy-btn px-2.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-xs font-bold cursor-pointer">📋 ${it.gps.includes('-') ? 'Car GPS' : 'Map Code'}: ${it.gps}</button>` : ''}
+                ${it.jpAddr ? `<button type="button" data-copy="${it.jpAddr}" class="copy-btn px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer">📋 Address</button>` : ''}
                 ${it.map ? `<a href="${it.map}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold">Maps</a>` : ''}
                 ${isPlanned ? `
                   <button type="button" data-plan-spot="${it.spotId}" class="open-plan-spot-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-700 text-white hover:bg-teal-800 transition">Edit</button>
@@ -1986,8 +2013,8 @@
                 <a href="${s.map}" target="_blank" rel="noopener" class="text-xs sm:text-sm font-bold text-[#0f2942] hover:text-teal-700 shrink-0">Maps &rarr;</a>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
-                ${s.gps ? `<button type="button" data-copy="${s.gps}" class="copy-btn px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-[11px] font-bold cursor-pointer">📋 GPS: ${s.gps}</button>` : ''}
-                ${s.jpAddr ? `<button type="button" data-copy="${s.jpAddr}" class="copy-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-semibold cursor-pointer">📋 Copy Address</button>` : ''}
+                ${s.gps ? `<button type="button" data-copy="${s.gps}" class="copy-btn px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-[11px] font-bold cursor-pointer">📋 ${s.gps.includes('-') ? 'Car GPS' : 'Map Code'}: ${s.gps}</button>` : ''}
+                ${s.jpAddr ? `<button type="button" data-copy="${s.jpAddr}" class="copy-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-semibold cursor-pointer">📋 Address</button>` : ''}
               </div>
             </div>
           </div>
