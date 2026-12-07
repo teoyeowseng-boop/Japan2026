@@ -81,7 +81,7 @@
           11–20 Dec 2026 &middot; Iwate, Aomori &amp; Tokyo
         </span>
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="syncStatusBtn" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 cursor-pointer transition" title="Tap to refresh shared group updates">
+          <button type="button" id="syncStatusBtn" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 cursor-pointer transition" title="Auto-saves &amp; syncs live for all 9 members — tap to refresh now">
             <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-300"></span>
             <span id="syncStatusText">Checking sync...</span>
           </button>
@@ -89,7 +89,10 @@
             <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-200"></i>
             <span id="countdownText">Counting down to SQ 12...</span>
           </span>
-          <button type="button" id="textSizeToggleBtn" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-white text-[#0f2942] hover:bg-sky-100 shadow transition" title="Toggle Larger Easy-Read Text">
+          <button type="button" id="openPocketToolsBtn" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-amber-300 text-slate-950 hover:bg-amber-200 shadow transition cursor-pointer" title="YEN/SGD Converter &amp; Japanese Cards">
+            <span>YEN / JP</span>
+          </button>
+          <button type="button" id="textSizeToggleBtn" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-white text-[#0f2942] hover:bg-sky-100 shadow transition cursor-pointer" title="Toggle Larger Easy-Read Text">
             <span id="textSizeLabel">A+ Larger Text</span>
           </button>
         </div>
@@ -133,10 +136,6 @@
         <button type="button" role="tab" aria-selected="false" data-tab="guides" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
           <i data-lucide="file-text" class="w-4 h-4"></i>
           Tax &amp; Drone
-        </button>
-        <button type="button" id="openPocketToolsBtn" class="shrink-0 ml-auto inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 transition">
-          <i data-lucide="languages" class="w-4 h-4 text-amber-700"></i>
-          YEN / JP
         </button>
       </div>
     </div>
@@ -267,13 +266,19 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-lg font-bold text-[#0f2942]">Pre-Trip Checklist</h2>
-            <span id="checklistProgress" class="text-xs font-bold text-teal-800 bg-teal-50 px-3 py-1 rounded-full">2 / 8</span>
-          </div>
-          <div id="preTripChecklist" class="space-y-2.5 text-sm"></div>
-        </div>
+        <details class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 group">
+          <summary class="flex items-center justify-between gap-2 cursor-pointer list-none">
+            <div>
+              <h2 class="text-lg font-bold text-[#0f2942]">Pre-Trip Checklist</h2>
+              <div class="text-xs text-slate-500">Tap to open / close</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="checklistProgress" class="text-xs font-bold text-teal-800 bg-teal-50 px-3 py-1 rounded-full">2 / 8</span>
+              <span class="text-slate-400 text-xs font-bold">&#9662;</span>
+            </div>
+          </summary>
+          <div id="preTripChecklist" class="space-y-2.5 text-sm mt-4 pt-3 border-t border-slate-100"></div>
+        </details>
       </div>
 
       <!-- Winter Snow Driving & Driver Safety Reminder -->
@@ -292,15 +297,20 @@
 
       <!-- Car GPS Phone/Map Codes + Live Snow & Weather Quick Links -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3">
-          <div class="space-y-2">
-            <h2 class="text-base font-bold text-[#0f2942]">🚗 Car GPS Phone Numbers &amp; Map Codes (1-Tap Copy)</h2>
+        <details class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 group">
+          <summary class="flex items-center justify-between gap-2 cursor-pointer list-none">
+            <div>
+              <h2 class="text-base font-bold text-[#0f2942]">🚗 Car GPS Phone Numbers &amp; Map Codes (1-Tap Copy)</h2>
+              <div class="text-xs text-slate-500">For built-in Japanese rental car screens &mdash; tap to open / close</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold shrink-0">Tap &#9662;</span>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-slate-100 space-y-3">
             <div class="p-2.5 rounded-xl bg-teal-50/70 border border-teal-200 text-xs text-teal-950 space-y-1">
-              <div><strong>Car Dashboard Screen (No phone needed):</strong> Tap <em>Phone Number</em> (電話番号) or <em>MapCode</em> (マップコード) on the rental car screen and type the <strong>Car GPS / Map Code</strong> digits below (works offline in mountains).</div>
+              <div><strong>Car Dashboard Screen (No phone needed):</strong> Tap <em>Phone Number</em> (電話番号) or <em>MapCode</em> (マップコード) on the rental car screen and type the digits below (works offline in mountains).</div>
               <div><strong>Phone (Google / Apple Maps):</strong> Tap <strong>Maps &rarr;</strong> directly or paste <strong>📋 Address</strong> (do not paste Map Codes into Google Maps).</div>
             </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
               <div>
                 <div class="font-bold text-slate-900">Private Zen Villa, Hirono</div>
@@ -344,7 +354,8 @@
               <button type="button" data-copy="050-1712-2353" class="copy-btn shrink-0 px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 font-bold">Copy</button>
             </div>
           </div>
-        </div>
+          </div>
+        </details>
 
         <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col justify-between gap-3">
           <div>
@@ -422,9 +433,8 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
           <div class="flex flex-wrap items-center gap-2" id="itineraryFilters">
             <button type="button" data-filter="all" class="itin-filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0f2942] text-white">All</button>
-            <button type="button" data-filter="fixed" class="itin-filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">FIXED Only</button>
-            <button type="button" data-filter="kiv" class="itin-filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">KIV / Optional</button>
-            <button type="button" data-filter="active" class="itin-filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Active Plan</button>
+            <button type="button" data-filter="fixed" class="itin-filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Booked (Fixed)</button>
+            <button type="button" data-filter="kiv" class="itin-filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Optional</button>
           </div>
           <div id="dayCountSummary" class="text-xs font-medium text-slate-500"></div>
         </div>
@@ -447,23 +457,13 @@
               <i data-lucide="map" class="w-4 h-4 text-teal-700"></i>
               Tohoku Map
             </button>
-            <button type="button" id="jumpPlannedOptionalBtn" class="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-900 transition">
-              ✅ Already Added to Plan: <span id="shortlistCount">0</span>
-            </button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="md:col-span-2 relative">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
             <input id="exploreSearch" type="text" placeholder="Search places, seafood, sake, stargazing, Tokyo..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
-          </div>
-          <div>
-            <select id="anchorSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-teal-300 text-sm font-bold text-[#0f2942] bg-teal-50/60 focus:outline-none focus:ring-2 focus:ring-teal-600">
-              <option value="villa">From: Private Zen Villa, Hirono</option>
-              <option value="hachinohe">From: Hachinohe Station</option>
-              <option value="appi">From: Appi Kogen Ski Resort</option>
-            </select>
           </div>
           <div>
             <select id="roadConditionSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">
@@ -509,8 +509,8 @@
       <div id="plannedOptionalSection" class="hidden bg-white rounded-2xl border border-emerald-200 overflow-hidden shadow-sm">
         <div class="px-5 py-3.5 bg-emerald-50 border-b border-emerald-200 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm sm:text-base font-bold text-emerald-950">✅ Already Added to Plan</h3>
-            <p class="text-xs text-emerald-800">Automatically synced to your 10-Day Plan &amp; WhatsApp Day Copy.</p>
+            <h3 class="text-sm sm:text-base font-bold text-emerald-950">1. ✅ Already Added to Plan (<span id="shortlistCount">0</span>)</h3>
+            <p class="text-xs text-emerald-800">Scheduled by the group &mdash; synced live to 10-Day Plan for all 9 members. Tap Edit or Remove to update.</p>
           </div>
           <button type="button" id="copyPlannedOptionalBtn" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">Copy List for WhatsApp</button>
         </div>
@@ -527,6 +527,14 @@
             </thead>
             <tbody id="plannedOptionalTableBody" class="divide-y divide-slate-100"></tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- Clear Section 2 Divider: Ideas Still Open to Add -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <div>
+          <h3 class="text-base font-bold text-[#0f2942]">2. ✨ Ideas Still Open to Add</h3>
+          <p class="text-xs text-slate-500">Tap <strong>+ Add to Day</strong> on any spot below to schedule a date, time &amp; who&rsquo;s joining.</p>
         </div>
       </div>
 
@@ -633,10 +641,6 @@
           </div>
         </div>
 
-        <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-950 space-y-1">
-          <div><strong>All 5 Drivers (SBT, YS, JL, CK, Nat) &mdash; IDPs Done:</strong> Pack original physical <strong>Singapore Driving Licence card</strong> + Passport (with Narita ink stamp) + paper 1949 IDP.</div>
-          <div><strong>Winter Road Rules (Black Ice):</strong> Never slam brakes on ice (steer gently into the slide), triple following distance, use engine braking downhill, keep under 70 km/h on ice, strict <strong>0.00% alcohol</strong>. <a href="https://drive.google.com/file/d/1TlfBRIwdsHGt90V3VkcERvfl3KtHluz4/view?usp=drivesdk" target="_blank" rel="noopener" class="underline font-bold">Winter Driving PDF &rarr;</a></div>
-        </div>
       </div>
 
       <!-- Complete Vouchers & Receipts Vault (Google Drive + Gmail) -->
@@ -2450,17 +2454,6 @@
       const jumpExpBtn = document.getElementById('jumpToExpensesBtn');
       if (jumpExpBtn) jumpExpBtn.addEventListener('click', () => switchTab('expenses'));
 
-      const jumpPlanBtn = document.getElementById('jumpPlannedOptionalBtn');
-      if (jumpPlanBtn) {
-        jumpPlanBtn.addEventListener('click', () => {
-          const sec = document.getElementById('plannedOptionalSection');
-          if (sec && !sec.classList.contains('hidden')) {
-            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          } else {
-            showToast('Tap "+ Add to Day" on any optional spot to schedule it');
-          }
-        });
-      }
 
       // Optional Spot Planner Modal logic
       const planDaySelect = document.getElementById('planSpotDay');
@@ -2739,8 +2732,6 @@
       document.getElementById('exploreSearch').addEventListener('input', e => { state.exploreSearch = e.target.value; renderExplore(); });
       function setExploreAnchor(val) {
         state.exploreAnchor = val || 'villa';
-        const sel = document.getElementById('anchorSelect');
-        if (sel) sel.value = state.exploreAnchor;
         const fullNames = { villa: 'Private Zen Villa, Hirono', hachinohe: 'Hachinohe Station', appi: 'Appi Kogen Ski Resort' };
         const banner = document.getElementById('exploreFromBanner');
         if (banner) {
@@ -2753,7 +2744,6 @@
         });
         renderExplore();
       }
-      document.getElementById('anchorSelect').addEventListener('change', e => setExploreAnchor(e.target.value));
       document.querySelectorAll('.anchor-pill-btn').forEach(btn => {
         btn.addEventListener('click', () => setExploreAnchor(btn.dataset.anchor));
       });
