@@ -275,6 +275,20 @@
         </div>
       </div>
 
+      <!-- Winter Snow Driving & Driver Safety Reminder -->
+      <div class="bg-amber-50/90 rounded-2xl border border-amber-300 p-4 sm:p-5 space-y-2.5 text-xs sm:text-sm text-amber-950">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-extrabold text-sm sm:text-base text-amber-950">❄️ Drive Safely! Winter Snow Driving &amp; Driver Checklist</div>
+          <a href="https://drive.google.com/file/d/1TlfBRIwdsHGt90V3VkcERvfl3KtHluz4/view?usp=drivesdk" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-900 hover:bg-amber-950 text-white text-xs font-bold transition">Winter Driving PDF &rarr;</a>
+        </div>
+        <p class="leading-relaxed">
+          <strong>All 5 Drivers (SBT, YS, JL, CK, Nat) &mdash; IDPs Done:</strong> Pack original physical Singapore Driving Licence card + Passport (with Narita ink stamp) + paper 1949 IDP.
+        </p>
+        <p class="leading-relaxed">
+          <strong>Winter Road Rules (Black Ice):</strong> Never slam brakes on ice (steer gently into the slide), triple following distance, use engine braking downhill, keep under 70 km/h on ice, strict 0.00% alcohol.
+        </p>
+      </div>
+
       <!-- 10-Day Quick Snapshot -->
       <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -1656,12 +1670,19 @@
       document.getElementById('dayCountSummary').textContent = `${filtered.length} shown · ${activeCount} in active plan`;
 
       const container = document.getElementById('dayTimelineContainer');
+      const drivingReminderHtml = [2, 3, 4, 5, 6].includes(dayObj.day)
+        ? `<div class="rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-amber-950">
+            <span><strong>❄️ Drive Safely!</strong> Tohoku winter roads (watch for black ice, keep &lt;70 km/h, 0.00% alcohol).</span>
+            <a href="https://drive.google.com/file/d/1TlfBRIwdsHGt90V3VkcERvfl3KtHluz4/view?usp=drivesdk" target="_blank" rel="noopener" class="font-bold underline text-amber-900 shrink-0">Winter Driving PDF &rarr;</a>
+          </div>`
+        : '';
+
       if (!filtered.length) {
-        container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-500">No items match this filter for Day ${dayObj.day}.</div>`;
+        container.innerHTML = drivingReminderHtml + `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-500">No items match this filter for Day ${dayObj.day}.</div>`;
         return;
       }
 
-      container.innerHTML = filtered.map(it => {
+      container.innerHTML = drivingReminderHtml + filtered.map(it => {
         const isFixed = it.type === 'fixed';
         const isPlanned = it.type === 'planned';
         const isTaka = it.type === 'taka';
