@@ -431,12 +431,8 @@
         <div id="daySelectorStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
-          <div class="flex flex-wrap items-center gap-2" id="itineraryFilters">
-            <button type="button" data-filter="all" class="itin-filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0f2942] text-white">All</button>
-            <button type="button" data-filter="fixed" class="itin-filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Booked (Fixed)</button>
-            <button type="button" data-filter="kiv" class="itin-filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Optional</button>
-          </div>
-          <div id="dayCountSummary" class="text-xs font-medium text-slate-500"></div>
+          <div class="text-xs text-slate-500">Shows <strong>Booked</strong> + <strong>Added from Explore</strong> on top; other ideas tucked below.</div>
+          <div id="dayCountSummary" class="text-xs font-semibold text-teal-800"></div>
         </div>
       </div>
 
@@ -1361,7 +1357,6 @@
           { id: 'd2-1', time: '07:00am–10:00am', title: 'Breakfast & Check Out (Comfort Hotel Hachinohe)', type: 'fixed', note: 'Store bags at front desk. Check Appi Kogen opening lift status before 12:00pm online ski rental deadline.' },
           { id: 'd2-2', time: '12:00pm–12:30pm', title: 'Meet JN & Collect Both 4WD Rental Cars', type: 'fixed', note: 'ORIX Nissan Serena (West Exit, YS/CK/JL, YEN 84,700.00 + ETC YEN 550.00) & Nippon Subaru Forester (East Exit, SBT/Nat/JL).', map: 'https://www.google.com/maps/search/?api=1&query=Hachinohe+Station+Aomori' },
           { id: 'd2-3', time: '01:00pm–02:15pm', title: 'Hasshoku Center & Shichirin Mura: Seafood BBQ & Sake', type: 'kiv', defaultOn: true, note: '3.5 km (~8 mins). Host Taka\'s recommended BBQ spot (villa BBQ is suspended): grill fresh local seafood & Wagyu (English signs, YEN 500.00 table fee) + Aomori no Ippin sake shop (non-drivers only). Open 09:00am–06:00pm.', map: 'https://maps.app.goo.gl/4aZpBKKPV2JP8y7M9?g_st=ic' },
-          { id: 'd2-3b', time: '01:15pm–02:15pm', title: 'Agri Village Oirase (Apple Shop, Greenhouses & Mini Farm — No Picking)', type: 'kiv', defaultOn: false, note: '16 km (~22 mins north of Hachinohe). Tree/fruit picking & Kawamorita Orchard are CLOSED in winter, but Agri Village is open daily 08:30am–05:30pm for cold-stored Aomori apples, tropical greenhouses & feeding rabbits/goats/pony.', map: 'https://www.google.com/maps/search/?api=1&query=Tourist+Farm+Agri+Village+Oirase+Aomori' },
           { id: 'd2-4', time: '02:15pm–02:55pm', title: 'Yamaya Niida: Villa Drinks & Beer Run', type: 'kiv', defaultOn: true, note: '8.0 km (~14 mins drive + 25 mins shop). Stock beer, whisky & wine. Keep load compact with 9 pax suitcases onboard.', map: 'https://www.google.com/maps/search/?api=1&query=Yamaya+Niida+Hachinohe+Aomori' },
           { id: 'd2-5', time: '02:55pm–03:30pm', title: 'Kabushima Shrine & STOKED Doughnuts', type: 'taka', defaultOn: true, note: '6.6 km (~12 mins). Vermilion coastal shrine (08:30am–04:50pm) + rice-flour doughnuts at STOKED (11:00am–05:00pm).', map: 'https://www.google.com/maps/search/?api=1&query=Kabushima+Shrine' },
           { id: 'd2-6', time: '03:30pm–03:55pm', title: 'Ashigezaki Observatory (Pre-Sunset Cliffs)', type: 'kiv', defaultOn: true, note: '2.4 km (~4 mins south along Umineko Line). 360-degree Pacific cliff views before 04:10pm sunset.', map: 'https://www.google.com/maps/search/?api=1&query=Ashigezaki+Observatory+Hachinohe' },
@@ -1755,6 +1750,113 @@
       if (kpiY) kpiY.textContent = `~${fmtCurrency(totalYen, 'YEN')}`;
     }
 
+    const EXPLORE_DUP_KIV = {
+      s18: ['d2-3'],
+      s19: ['d2-4'],
+      s15: ['d2-5'],
+      s16: ['d2-5'],
+      s17: ['d2-6'],
+      s13: ['d3-3'],
+      s14: ['d3-3'],
+      s10: ['d3-4'],
+      s25: ['d4-4'],
+      s23: ['d4-5'],
+      s20: ['d4-6'],
+      s3:  ['d4-7'],
+      s2:  ['d5-1'],
+      s26: ['d5-2'],
+      s11: ['d5-2'],
+      s21: ['d5-3'],
+      s22: ['d5-3'],
+      s27: ['d5-5'],
+      s6:  ['d5-6'],
+      s28: ['d6-6', 'd8-2']
+    };
+
+    function getDayBuckets(dayObj) {
+      const hiddenKivIds = new Set();
+      const plannedForDay = Object.entries(state.plannedSpots || {})
+        .filter(([sid, p]) => Number(p.day) === dayObj.day)
+        .map(([sid, p]) => {
+          const sp = EXPLORE_SPOTS.find(x => x.id === sid);
+          if (!sp) return null;
+          (EXPLORE_DUP_KIV[sid] || []).forEach(kid => hiddenKivIds.add(kid));
+          const whoText = (p.members && p.members.length === GROUP_MEMBERS.length) ? 'All 9 Pax' : (p.members && p.members.length ? p.members.join(', ') : 'Anyone keen');
+          return {
+            id: `plan-${sid}`,
+            spotId: sid,
+            spotCat: sp.cat,
+            gps: sp.gps || '',
+            jpAddr: sp.jpAddr || '',
+            time: p.time || 'Flexible',
+            title: sp.name,
+            type: 'planned',
+            note: `<strong>Joining:</strong> ${whoText} <span class="text-slate-400">(${sp.area})</span>${p.remarks ? `<div class="mt-1.5 pt-1.5 border-t border-slate-100 text-slate-700 leading-relaxed">${formatRemarksHtml(p.remarks)}</div>` : ''}`,
+            waTitle: `${sp.name} (${whoText})`,
+            map: sp.map
+          };
+        }).filter(Boolean);
+
+      const fixedItems = dayObj.items.filter(it => it.type === 'fixed');
+      const remainingKivs = dayObj.items.filter(it => it.type !== 'fixed' && !hiddenKivIds.has(it.id));
+      const activeKivs = remainingKivs.filter(it => !!state.activeKivMap[it.id]);
+      const standbyKivs = remainingKivs.filter(it => !state.activeKivMap[it.id]);
+
+      const mainPlan = [...fixedItems, ...plannedForDay, ...activeKivs];
+      return { mainPlan, standbyKivs };
+    }
+
+    function renderItinCard(it, isStandby = false) {
+      const isFixed = it.type === 'fixed';
+      const isPlanned = it.type === 'planned';
+      const isTaka = it.type === 'taka';
+      const isOn = isFixed || isPlanned || !!state.activeKivMap[it.id];
+      const catBadgeMap = {
+        place: '📍 Places',
+        activity: '🎿 Activities',
+        dining: '🍜 Food & Cafes',
+        tokyo: '🗼 Tokyo'
+      };
+      const catPill = it.spotCat && catBadgeMap[it.spotCat]
+        ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">${catBadgeMap[it.spotCat]}</span>`
+        : '';
+      const badgeHtml = isFixed
+        ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800">BOOKED</span>`
+        : isPlanned
+          ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-900">✅ Added from Explore</span>${catPill}`
+          : isTaka
+            ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-900">🏠 Host's Suggestion</span>`
+            : `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-sky-100 text-sky-900">👥 Group's Suggestion</span>`;
+
+      return `
+        <div class="bg-white rounded-2xl border ${isPlanned ? 'border-teal-300 bg-teal-50/20' : !isStandby ? 'border-slate-200' : 'border-dashed border-slate-300 opacity-85'} p-4 sm:p-5 transition overflow-hidden">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1.5 flex-1 min-w-0 break-words">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs sm:text-sm font-bold text-[#0d7377] bg-teal-50 px-2.5 py-0.5 rounded-lg">${it.time}</span>
+                ${badgeHtml}
+              </div>
+              <h4 class="text-base font-bold text-slate-900 break-words">${it.title}</h4>
+              <p class="text-sm text-slate-600 leading-relaxed break-words">${it.note}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              ${it.gps ? `<button type="button" data-copy="${it.gps}" class="copy-btn px-2.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-xs font-bold cursor-pointer">📋 ${it.gps.includes('-') ? 'Car GPS' : 'Map Code'}: ${it.gps}</button>` : ''}
+              ${it.jpAddr ? `<button type="button" data-copy="${it.jpAddr}" class="copy-btn px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer">📋 Address</button>` : ''}
+              ${it.map ? `<a href="${it.map}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold">Maps</a>` : ''}
+              ${isPlanned ? `
+                <button type="button" data-plan-spot="${it.spotId}" class="open-plan-spot-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-700 text-white hover:bg-teal-800 transition">Edit</button>
+                <button type="button" data-unplan-spot="${it.spotId}" class="unplan-spot-btn px-2.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 transition">Remove</button>
+              ` : !isFixed ? `
+                <button type="button" data-toggle-kiv="${it.id}" class="kiv-toggle-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${isOn ? 'bg-teal-700 text-white hover:bg-teal-800' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-50'}">
+                  ${isOn ? 'In Plan' : '+ Keep'}
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderItinerary() {
       document.getElementById('daySelectorStrip').innerHTML = DAYS_DATA.map(d => {
         const pCount = Object.entries(state.plannedSpots || {}).filter(([sid, p]) => Number(p.day) === d.day && EXPLORE_SPOTS.some(x => x.id === sid)).length;
@@ -1775,39 +1877,8 @@
         <h3 class="text-xl font-extrabold mt-1">Day ${dayObj.day} &mdash; ${dayObj.date}: ${dayObj.title}</h3>
       `;
 
-      const customPlannedItems = Object.entries(state.plannedSpots || {})
-        .filter(([sid, p]) => Number(p.day) === dayObj.day)
-        .map(([sid, p]) => {
-          const sp = EXPLORE_SPOTS.find(x => x.id === sid);
-          if (!sp) return null;
-          const whoText = (p.members && p.members.length === GROUP_MEMBERS.length) ? 'All 9 Pax' : (p.members && p.members.length ? p.members.join(', ') : 'Anyone keen');
-          return {
-            id: `plan-${sid}`,
-            spotId: sid,
-            spotCat: sp.cat,
-            gps: sp.gps || '',
-            jpAddr: sp.jpAddr || '',
-            time: p.time || 'Flexible',
-            title: sp.name,
-            type: 'planned',
-            note: `<strong>Joining:</strong> ${whoText} <span class="text-slate-400">(${sp.area})</span>${p.remarks ? `<div class="mt-1.5 pt-1.5 border-t border-slate-100 text-slate-700 leading-relaxed">${formatRemarksHtml(p.remarks)}</div>` : ''}`,
-            map: sp.map
-          };
-        }).filter(Boolean);
-
-      const fixedItems = dayObj.items.filter(it => it.type === 'fixed');
-      const otherItems = dayObj.items.filter(it => it.type !== 'fixed');
-      const allDayItems = [...fixedItems, ...customPlannedItems, ...otherItems];
-
-      const filtered = allDayItems.filter(it => {
-        if (state.itineraryFilter === 'fixed') return it.type === 'fixed';
-        if (state.itineraryFilter === 'kiv') return it.type !== 'fixed';
-        if (state.itineraryFilter === 'active') return it.type === 'fixed' || it.type === 'planned' || !!state.activeKivMap[it.id];
-        return true;
-      });
-
-      const activeCount = allDayItems.filter(it => it.type === 'fixed' || it.type === 'planned' || !!state.activeKivMap[it.id]).length;
-      document.getElementById('dayCountSummary').textContent = `${filtered.length} shown · ${activeCount} in active plan`;
+      const { mainPlan, standbyKivs } = getDayBuckets(dayObj);
+      document.getElementById('dayCountSummary').textContent = `${mainPlan.length} in Day ${dayObj.day} plan` + (standbyKivs.length ? ` · ${standbyKivs.length} standby ideas` : '');
 
       const container = document.getElementById('dayTimelineContainer');
       const appiQuickLink = (dayObj.day === 2 || dayObj.day === 4)
@@ -1832,93 +1903,27 @@
             </div>`
           : '';
 
-      if (!filtered.length) {
-        container.innerHTML = drivingReminderHtml + `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-500">No items match this filter for Day ${dayObj.day}.</div>`;
-        return;
-      }
+      const standbyHtml = standbyKivs.length
+        ? `<details class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 mt-2">
+            <summary class="cursor-pointer font-bold text-sm text-[#0f2942] flex items-center justify-between">
+              <span>💡 Other Standby Ideas for Day ${dayObj.day} (${standbyKivs.length})</span>
+              <span class="text-xs text-slate-500">Tap to view &#9662;</span>
+            </summary>
+            <div class="space-y-3 mt-3">${standbyKivs.map(it => renderItinCard(it, true)).join('')}</div>
+          </details>`
+        : '';
 
-      container.innerHTML = drivingReminderHtml + filtered.map(it => {
-        const isFixed = it.type === 'fixed';
-        const isPlanned = it.type === 'planned';
-        const isTaka = it.type === 'taka';
-        const isOn = isFixed || isPlanned || !!state.activeKivMap[it.id];
-        const catBadgeMap = {
-          place: '📍 Places',
-          activity: '🎿 Activities',
-          dining: '🍜 Food & Cafes',
-          tokyo: '🗼 Tokyo'
-        };
-        const catPill = it.spotCat && catBadgeMap[it.spotCat]
-          ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">${catBadgeMap[it.spotCat]}</span>`
-          : '';
-        const badgeHtml = isFixed
-          ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800">FIXED</span>`
-          : isPlanned
-            ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-900">✅ Already Added to Plan</span>${catPill}`
-            : isTaka
-              ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-900">🏠 Host's Suggestion</span>`
-              : `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-sky-100 text-sky-900">👥 Group's Suggestion</span>`;
-
-        return `
-          <div class="bg-white rounded-2xl border ${isPlanned ? 'border-teal-300 bg-teal-50/20' : isOn ? 'border-slate-200' : 'border-dashed border-slate-300 opacity-75'} p-4 sm:p-5 transition overflow-hidden">
-            <div class="flex flex-wrap items-start justify-between gap-3">
-              <div class="space-y-1.5 flex-1 min-w-0 break-words">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs sm:text-sm font-bold text-[#0d7377] bg-teal-50 px-2.5 py-0.5 rounded-lg">${it.time}</span>
-                  ${badgeHtml}
-                </div>
-                <h4 class="text-base font-bold text-slate-900 break-words">${it.title}</h4>
-                <p class="text-sm text-slate-600 leading-relaxed break-words">${it.note}</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-                ${it.gps ? `<button type="button" data-copy="${it.gps}" class="copy-btn px-2.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-xs font-bold cursor-pointer">📋 ${it.gps.includes('-') ? 'Car GPS' : 'Map Code'}: ${it.gps}</button>` : ''}
-                ${it.jpAddr ? `<button type="button" data-copy="${it.jpAddr}" class="copy-btn px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer">📋 Address</button>` : ''}
-                ${it.map ? `<a href="${it.map}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold">Maps</a>` : ''}
-                ${isPlanned ? `
-                  <button type="button" data-plan-spot="${it.spotId}" class="open-plan-spot-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-700 text-white hover:bg-teal-800 transition">Edit</button>
-                  <button type="button" data-unplan-spot="${it.spotId}" class="unplan-spot-btn px-2.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 transition">Remove</button>
-                ` : !isFixed ? `
-                  <button type="button" data-toggle-kiv="${it.id}" class="kiv-toggle-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${isOn ? 'bg-teal-700 text-white hover:bg-teal-800' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-50'}">
-                    ${isOn ? 'In Plan' : '+ Add'}
-                  </button>
-                ` : ''}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
+      container.innerHTML = drivingReminderHtml + mainPlan.map(it => renderItinCard(it, false)).join('') + standbyHtml;
     }
 
     function copyWhatsAppDay() {
       const dayObj = DAYS_DATA.find(d => d.day === state.selectedDay) || DAYS_DATA[0];
-      const plannedForDay = Object.entries(state.plannedSpots || {})
-        .filter(([sid, p]) => Number(p.day) === dayObj.day)
-        .map(([sid, p]) => {
-          const sp = EXPLORE_SPOTS.find(x => x.id === sid);
-          if (!sp) return null;
-          const who = (p.members && p.members.length === GROUP_MEMBERS.length) ? 'All 9' : (p.members && p.members.length ? p.members.join(', ') : 'Optional');
-          return { id: `plan-${sid}`, time: p.time || 'Flexible', type: 'planned', title: `${sp.name} (${who})` };
-        }).filter(Boolean);
-      const fixedItems = dayObj.items.filter(it => it.type === 'fixed');
-      const otherItems = dayObj.items.filter(it => it.type !== 'fixed');
-      const allDayItems = [...fixedItems, ...plannedForDay, ...otherItems];
-
-      const filtered = allDayItems.filter(it => {
-        if (state.itineraryFilter === 'fixed') return it.type === 'fixed';
-        if (state.itineraryFilter === 'kiv') return it.type !== 'fixed';
-        if (state.itineraryFilter === 'active') return it.type === 'fixed' || it.type === 'planned' || !!state.activeKivMap[it.id];
-        return true;
-      });
-
+      const { mainPlan } = getDayBuckets(dayObj);
       const lines = [`*Day ${dayObj.day} — ${dayObj.date} (${dayObj.stay})*`];
-      if (!filtered.length) {
-        lines.push('No items under current filter.');
-      } else {
-        filtered.forEach(it => {
-          lines.push(`• ${it.time} · ${it.title}`);
-        });
-      }
-      copyText(lines.join('\n'), `Copied Day ${dayObj.day} (${filtered.length} items) for WhatsApp!`);
+      mainPlan.forEach(it => {
+        lines.push(`• ${it.time} · ${it.waTitle || it.title}`);
+      });
+      copyText(lines.join('\n'), `Copied Day ${dayObj.day} (${mainPlan.length} items) for WhatsApp!`);
     }
 
     function formatDriveMins(mins) {
@@ -2511,14 +2516,6 @@
           remarks: document.getElementById('planSpotRemarks').value.trim()
         };
         state.selectedDay = chosenDay;
-        if (state.itineraryFilter === 'fixed') {
-          state.itineraryFilter = 'all';
-          document.querySelectorAll('.itin-filter-btn').forEach(b => {
-            b.className = b.dataset.filter === 'all'
-              ? 'itin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0f2942] text-white'
-              : 'itin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
-          });
-        }
         saveState('jp26_planned_spots_v1', state.plannedSpots);
         pushSharedState({ plannedSpots: state.plannedSpots });
         document.getElementById('planSpotModal').classList.add('hidden');
@@ -2715,17 +2712,6 @@
         }
       });
 
-      document.querySelectorAll('.itin-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.itineraryFilter = btn.dataset.filter;
-          document.querySelectorAll('.itin-filter-btn').forEach(b => {
-            b.className = b.dataset.filter === state.itineraryFilter
-              ? 'itin-filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0f2942] text-white'
-              : 'itin-filter-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
-          });
-          renderItinerary();
-        });
-      });
 
       document.getElementById('copyWhatsAppDayBtn').addEventListener('click', copyWhatsAppDay);
 
