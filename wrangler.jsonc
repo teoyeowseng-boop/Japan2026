@@ -5,5 +5,11 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "TRIP_KV",
+      "id": "b1ee32251e994bc09c689255db6ec8ff"
+    }
+  ]
 }
