@@ -491,7 +491,7 @@
             <button type="button" data-cat="planned" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-900 hover:bg-emerald-200">✅ Already Added to Plan</button>
           </div>
           <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-600 cursor-pointer">
-            <input id="hideClosedToggle" type="checkbox" class="rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
+            <input id="hideClosedToggle" type="checkbox" checked class="rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
             Hide winter closures
           </label>
         </div>
@@ -967,6 +967,7 @@
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1" for="planSpotDay">Choose Day &amp; Date</label>
           <select id="planSpotDay" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-medium text-sm"></select>
+          <div id="planSpotDayWarning" class="hidden mt-2 rounded-xl border px-3 py-2 text-xs font-semibold leading-relaxed"></div>
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1" for="planSpotTime">Preferred Time</label>
@@ -1352,9 +1353,9 @@
         items: [
           { id: 'd2-1', time: '07:00am–10:00am', title: 'Breakfast & Check Out (Comfort Hotel Hachinohe)', type: 'fixed', note: 'Store bags at front desk. Check Appi Kogen opening lift status before 12:00pm online ski rental deadline.' },
           { id: 'd2-2', time: '12:00pm–12:30pm', title: 'Meet JN & Collect Both 4WD Rental Cars', type: 'fixed', note: 'ORIX Nissan Serena (West Exit, YS/CK/JL, YEN 84,700.00 + ETC YEN 550.00) & Nippon Subaru Forester (East Exit, SBT/Nat/JL).', map: 'https://www.google.com/maps/search/?api=1&query=Hachinohe+Station+Aomori' },
-          { id: 'd2-3', time: '01:00pm–02:15pm', title: 'Hasshoku Center & Shichirin Mura: Seafood BBQ & Sake', type: 'kiv', defaultOn: true, note: '3.5 km (~8 mins). Host Taka\'s recommended BBQ spot (villa BBQ is suspended): grill fresh local seafood & Wagyu (English signs, YEN 500.00 table fee) + Aomori no Ippin sake shop (non-drivers only). Open 09:00am–06:00pm.', map: 'https://maps.app.goo.gl/4aZpBKKPV2JP8y7M9?g_st=ic' },
+          { id: 'd2-3', time: '01:00pm–02:15pm', title: 'Hasshoku Center & Shichirin Mura: Seafood BBQ & Sake', type: 'kiv', defaultOn: true, limitedBadge: '⏰ Closed Wed 16 Dec', note: '3.5 km (~8 mins). Host Taka\'s recommended BBQ spot (villa BBQ is suspended): grill fresh local seafood & Wagyu (English signs, YEN 500.00 table fee) + Aomori no Ippin sake shop (non-drivers only). Open 09:00am–06:00pm.', map: 'https://maps.app.goo.gl/4aZpBKKPV2JP8y7M9?g_st=ic' },
           { id: 'd2-4', time: '02:15pm–02:55pm', title: 'Yamaya Niida: Villa Drinks & Beer Run', type: 'kiv', defaultOn: true, note: '8.0 km (~14 mins drive + 25 mins shop). Stock beer, whisky & wine. Keep load compact with 9 pax suitcases onboard.', map: 'https://www.google.com/maps/search/?api=1&query=Yamaya+Niida+Hachinohe+Aomori' },
-          { id: 'd2-5', time: '02:55pm–03:30pm', title: 'Kabushima Shrine & STOKED Doughnuts', type: 'taka', defaultOn: true, note: '6.6 km (~12 mins). Vermilion coastal shrine (08:30am–04:50pm) + rice-flour doughnuts at STOKED (11:00am–05:00pm).', map: 'https://www.google.com/maps/search/?api=1&query=Kabushima+Shrine' },
+          { id: 'd2-5', time: '02:55pm–03:30pm', title: 'Kabushima Shrine & STOKED Doughnuts', type: 'taka', defaultOn: true, limitedBadge: '⏰ STOKED Open 11–13 & 16 Dec (Closed Mon–Tue)', note: '6.6 km (~12 mins). Vermilion coastal shrine (08:30am–04:50pm) + rice-flour doughnuts at STOKED (11:00am–05:00pm).', map: 'https://www.google.com/maps/search/?api=1&query=Kabushima+Shrine' },
           { id: 'd2-6', time: '03:30pm–03:55pm', title: 'Ashigezaki Observatory (Pre-Sunset Cliffs)', type: 'kiv', defaultOn: true, note: '2.4 km (~4 mins south along Umineko Line). 360-degree Pacific cliff views before 04:10pm sunset.', map: 'https://www.google.com/maps/search/?api=1&query=Ashigezaki+Observatory+Hachinohe' },
           { id: 'd2-7', time: '04:00pm', title: 'Check in: Private Zen Villa, Hirono', type: 'fixed', note: '24-84-1 Taneichi, Hirono, Iwate 028-7912. Map Code: 296 850 636 | Key Box: 7202 | Airbnb #HM9BKWEFKC. Settle into Rooms 1–5 & enjoy sauna. House Rule (Host Taka, 6 Dec): No BBQ at villa (suspended for odor/weather) — indoor kitchen cooking only.', map: 'https://www.google.com/maps/search/?api=1&query=24-84-1+Taneichi+Hirono+Kunohe+Iwate+028-7912+Japan' }
         ]
@@ -1364,10 +1365,10 @@
         title: 'Tatehana Wharf Morning Market & Stargazing',
         summary: 'Tatehana Wharf Morning Market (06:00am) -> Villa rest -> Optional: Hirono Makiba Observatory (Saturn & Geminids)',
         items: [
-          { id: 'd3-1', time: '06:00am–09:00am', title: 'Tatehana Wharf Morning Market (Hachinohe)', type: 'fixed', note: 'Depart Private Zen Villa, Hirono at 06:00am (~25 km / 35 mins north). Sunday street food & ocean sunrise (market runs 04:30am–09:00am).', map: 'https://www.google.com/maps/search/?api=1&query=Tatehana+Wharf+Morning+Market+Hachinohe' },
+          { id: 'd3-1', time: '06:00am–09:00am', title: 'Tatehana Wharf Morning Market (Hachinohe)', type: 'fixed', limitedBadge: '⏰ Sun 13 Dec Only (04:30am–09:00am)', note: 'Depart Private Zen Villa, Hirono at 06:00am (~25 km / 35 mins north). Sunday street food & ocean sunrise (market runs 04:30am–09:00am).', map: 'https://www.google.com/maps/search/?api=1&query=Tatehana+Wharf+Morning+Market+Hachinohe' },
           { id: 'd3-2', time: '09:30am–04:30pm', title: 'Villa Rest, Sauna & Local Taneichi Lunch', type: 'kiv', defaultOn: true, note: 'Relax at the villa or eat 4–5 mins away: Hamanasutei (uni don), Kiriya, Kamefuku, or MENTASU ramen.' },
           { id: 'd3-3', time: '01:30pm–03:30pm', title: 'Tanesashi Coast & Umi Cafe Tanesashi', type: 'taka', defaultOn: false, note: '18 km (~22 mins). Winter coastal lawn & Info Center (09:00am–04:00pm) + specialty coffee & saba sandwiches.', map: 'https://www.google.com/maps/search/?api=1&query=Tanesashi+Coast+Information+Center' },
-          { id: 'd3-4', time: '04:30pm–08:25pm', title: 'Hirono Makiba Observatory: Saturn & Geminid Meteor Event', type: 'taka', defaultOn: true, note: '14.5 km (~20 mins). Special Sun 13 Dec event (05:00pm–09:00pm): Saturn via 51cm telescope + meteor watch. Cash YEN 300.00 adult / YEN 150.00 child. Pair with Green Hill Ohno hot bath next door.', map: 'https://www.google.com/maps/search/?api=1&query=Hironomakiba+Observatory+Ono+Hirono+Iwate' }
+          { id: 'd3-4', time: '04:30pm–08:25pm', title: 'Hirono Makiba Observatory: Saturn & Geminid Meteor Event', type: 'taka', defaultOn: true, limitedBadge: '⏰ Fri–Sun Only (Special Sun Event)', note: '14.5 km (~20 mins). Special Sun 13 Dec event (05:00pm–09:00pm): Saturn via 51cm telescope + meteor watch. Cash YEN 300.00 adult / YEN 150.00 child. Pair with Green Hill Ohno hot bath next door.', map: 'https://www.google.com/maps/search/?api=1&query=Hironomakiba+Observatory+Ono+Hirono+Iwate' }
         ]
       },
       {
@@ -1378,10 +1379,10 @@
           { id: 'd4-1', time: '07:15am–09:00am', title: 'Drive to Appi Kogen Ski Resort (All 9 Pax)', type: 'fixed', note: '109 km (~1 hr 30–45 mins winter drive; leave 07:00am if heavy snow). Watch black ice on Route 282.', map: 'https://www.google.com/maps/search/?api=1&query=Appi+Kogen+Ski+Resort+Resort+Center+Iwate' },
           { id: 'd4-2', time: '08:45am–09:30am', title: 'SALOMON Rental Station Fitting & Lift Passes', type: 'fixed', note: '5–6 adult skiers settle gear (3-pc set YEN 7,000.00, wear YEN 6,000.00, helmet YEN 1,500.00; lifts 08:30am–04:00pm).' },
           { id: 'd4-3', time: '09:50am–02:00pm', title: 'Rach 4-Hr Private Beginner Ski Lesson (Package003)', type: 'fixed', note: 'Check in 09:50am sharp at Appi Ski & Snowboard School desk (Paid by YS, YEN 75,000.00, Square #eWip). Magic Carpet included. Return rental gear before 04:00pm.' },
-          { id: 'd4-4', time: '09:30am–03:45pm', title: 'Non-Skier Option A: Morioka Shopping Trio (Forester)', type: 'kiv', defaultOn: true, note: 'Depart Appi 09:30am (44.2 km, ~40 mins, toll ~YEN 970.00) -> AEON MALL Morioka -> FES\'AN & Menkoi Yokocho (Morioka Reimen lunch) -> Parc Avenue Kawatoku.', map: 'https://www.google.com/maps/search/?api=1&query=AEON+MALL+Morioka+Iwate' },
-          { id: 'd4-5', time: '09:30am–03:45pm', title: 'Non-Skier Option B: Ryusendo Cave & Kuji Amber Museum', type: 'taka', defaultOn: false, note: 'Cobalt-blue limestone cave (08:30am–04:00pm, YEN 1,100.00) + Kuji Amber Museum (open Mon, closed Tue; YEN 500.00).', map: 'https://www.google.com/maps/search/?api=1&query=Ryusendo+Cave+Iwaizumi+Iwate' },
+          { id: 'd4-4', time: '09:30am–03:45pm', title: 'Non-Skier Option A: Morioka Shopping Trio (Nissan Serena)', type: 'kiv', defaultOn: true, note: 'Depart Appi 09:30am (44.2 km, ~40 mins, toll ~YEN 970.00) -> AEON MALL Morioka -> FES\'AN & Menkoi Yokocho (Morioka Reimen lunch) -> Parc Avenue Kawatoku.', map: 'https://www.google.com/maps/search/?api=1&query=AEON+MALL+Morioka+Iwate' },
+          { id: 'd4-5', time: '09:30am–03:45pm', title: 'Non-Skier Option B: Ryusendo Cave & Kuji Amber Museum', type: 'taka', defaultOn: false, limitedBadge: '⏰ Open Mon 14 Dec (Museum Closed Tue)', note: 'Cobalt-blue limestone cave (08:30am–04:00pm, YEN 1,100.00) + Kuji Amber Museum (open Mon, closed Tue; YEN 500.00).', map: 'https://www.google.com/maps/search/?api=1&query=Ryusendo+Cave+Iwaizumi+Iwate' },
           { id: 'd4-6', time: '05:45pm–07:45pm', title: 'Reunion Dinner at Miroku Yokocho (Hachinohe)', type: 'kiv', defaultOn: true, note: 'Both cars meet directly in Hachinohe (Appi -> Miroku 89 km / ~1 hr 20 mins). 26 lantern-lit yatai stalls; strict 0.00% alcohol for both drivers.', map: 'https://www.google.com/maps/search/?api=1&query=Miroku+Yokocho+Hachinohe+Aomori' },
-          { id: 'd4-7', time: '08:15pm–11:30pm', title: 'Peak Geminid Meteor Shower & Orion Stargazing', type: 'taka', defaultOn: true, note: 'Peak night (~60 meteors/hr at 11:00pm). Watch at Taneichi Seaside Park (5 mins) or villa garden with Host Taka\'s smartphone tripod.' }
+          { id: 'd4-7', time: '08:15pm–11:30pm', title: 'Peak Geminid Meteor Shower & Orion Stargazing', type: 'taka', defaultOn: true, limitedBadge: '⏰ Peak Night: Mon 14 Dec (~11:00pm)', note: 'Peak night (~60 meteors/hr at 11:00pm). Watch at Taneichi Seaside Park (5 mins) or villa garden with Host Taka\'s smartphone tripod.' }
         ]
       },
       {
@@ -1663,7 +1664,7 @@
 
     let state = {
       activeTab: 'overview',
-      selectedDay: 1,
+      selectedDay: getTodayTripDay() || 1,
       itineraryFilter: 'all',
       activeKivMap: loadState('jp26_kiv_map', null),
       checklistDone: loadState('jp26_checklist_v2', { pt1: true, pt2: true }),
@@ -1677,7 +1678,7 @@
       exploreSearch: '',
       exploreAnchor: 'villa',
       roadFactor: 1,
-      hideClosed: false,
+      hideClosed: true,
       activeSubTool: 'taxfree',
       voucherCat: 'all'
     };
@@ -1769,6 +1770,45 @@
       s28: ['d6-6', 'd8-2']
     };
 
+    const SPOT_SCHEDULE_RULES = {
+      s1:  { closedDays: [6], limitedBadge: '⏰ Closed Wed 16 Dec' },
+      s3:  { closedDays: [],  limitedBadge: '⏰ Peak Night: Mon 14 Dec (~11:00pm)' },
+      s4:  { closedDays: [5], limitedBadge: '⏰ Closed Tue 15 Dec' },
+      s5:  { closedDays: [7], limitedBadge: '⏰ Open 11–16 Dec (Closed Thu)' },
+      s7:  { closedDays: [5], limitedBadge: '⏰ Closed Tue 15 Dec' },
+      s10: { closedDays: [4, 5], limitedBadge: '⏰ Fri–Sun Only (Closed Mon–Tue)' },
+      s12: { closedDays: [4], limitedBadge: '⏰ Closed Mon 14 Dec' },
+      s16: { closedDays: [4, 5], limitedBadge: '⏰ Open 11–13 & 16 Dec (Closed Mon–Tue)' },
+      s18: { closedDays: [6], limitedBadge: '⏰ Closed Wed 16 Dec' },
+      s24: { closedDays: [1,2,3,4,5,6,7,8,9,10], limitedBadge: '❄️ Closed Dec–Mar' },
+      s29: { closedDays: [],  limitedBadge: '⏰ Narrow Window: Thu 17 Dec ~04:12pm' },
+      s31: { closedDays: [1,2,3,4,5,6,7,8,9,10], limitedBadge: '❄️ Closed for Winter' }
+    };
+
+    function getTodayTripDay() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const map = {
+        '2026-12-11': 1, '2026-12-12': 2, '2026-12-13': 3, '2026-12-14': 4, '2026-12-15': 5,
+        '2026-12-16': 6, '2026-12-17': 7, '2026-12-18': 8, '2026-12-19': 9, '2026-12-20': 10
+      };
+      return map[`${y}-${m}-${d}`] || null;
+    }
+
+    function getOpenDaySuggestion(spotId, areaCat) {
+      const rule = SPOT_SCHEDULE_RULES[spotId];
+      if (!rule || !rule.closedDays || !rule.closedDays.length) return '';
+      const candidateDays = areaCat === 'tokyo' ? [6, 7, 8, 9, 10] : [2, 3, 4, 5, 6];
+      const openDays = candidateDays.filter(d => !rule.closedDays.includes(d));
+      if (!openDays.length) return '';
+      return openDays.map(d => {
+        const dayObj = DAYS_DATA.find(x => x.day === d);
+        return dayObj ? `Day ${d} (${dayObj.date.split(',')[0]})` : `Day ${d}`;
+      }).join(', ');
+    }
+
     function getDayBuckets(dayObj) {
       const hiddenKivIds = new Set();
       const plannedForDay = Object.entries(state.plannedSpots || {})
@@ -1778,10 +1818,14 @@
           if (!sp) return null;
           (EXPLORE_DUP_KIV[sid] || []).forEach(kid => hiddenKivIds.add(kid));
           const whoText = (p.members && p.members.length === GROUP_MEMBERS.length) ? 'All 9 Pax' : (p.members && p.members.length ? p.members.join(', ') : 'Anyone keen');
+          const rule = SPOT_SCHEDULE_RULES[sid] || {};
+          const closedConflict = (rule.closedDays || []).includes(dayObj.day);
           return {
             id: `plan-${sid}`,
             spotId: sid,
             spotCat: sp.cat,
+            limitedBadge: rule.limitedBadge || '',
+            closedConflict,
             gps: sp.gps || '',
             jpAddr: sp.jpAddr || '',
             time: p.time || 'Flexible',
@@ -1831,6 +1875,8 @@
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs sm:text-sm font-bold text-[#0d7377] bg-teal-50 px-2.5 py-0.5 rounded-lg">${it.time}</span>
                 ${badgeHtml}
+                ${it.limitedBadge ? `<span class="px-2 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200">${it.limitedBadge}</span>` : ''}
+                ${it.closedConflict ? `<span class="px-2 py-0.5 rounded-md text-xs font-bold bg-rose-600 text-white">⚠️ Closed this day</span>` : ''}
               </div>
               <h4 class="text-base font-bold text-slate-900 break-words">${it.title}</h4>
               <p class="text-sm text-slate-600 leading-relaxed break-words">${it.note}</p>
@@ -1860,6 +1906,7 @@
           <button type="button" data-day="${d.day}" aria-pressed="${state.selectedDay === d.day}" class="day-pill shrink-0 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-left transition hover:border-teal-500">
             <div class="flex items-center justify-between gap-1.5">
               <span class="text-[11px] font-bold uppercase opacity-75">Day ${d.day}</span>
+              ${getTodayTripDay() === d.day ? `<span class="px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">TODAY</span>` : ''}
               ${pCount ? `<span class="px-1.5 py-0.2 rounded-full bg-teal-600 text-white text-[10px] font-extrabold">+${pCount}</span>` : ''}
             </div>
             <div class="text-sm font-bold whitespace-nowrap">${d.shortDate}</div>
@@ -1887,6 +1934,9 @@
       const container = document.getElementById('dayTimelineContainer');
       const appiQuickLink = (dayObj.day === 2 || dayObj.day === 4)
         ? `<a href="https://www.appi.co.jp/en/" target="_blank" rel="noopener" class="font-bold underline text-indigo-900 shrink-0">Appi Live Status &rarr;</a>`
+        : '';
+      const day4CarSplitHtml = dayObj.day === 4
+        ? `<div class="rounded-xl border border-sky-300 bg-sky-50 px-4 py-2.5 text-xs sm:text-sm text-sky-950"><strong>🚗 Day 4 Car Split:</strong> <strong>Subaru Forester</strong> stays at Appi Kogen (Skiers) &middot; <strong>Nissan Serena</strong> drives to Morioka / Day Trip (Non-Skiers).</div>`
         : '';
       const jrQuickLink = (dayObj.day === 6)
         ? `<a href="https://traininfo.jreast.co.jp/train_info/e/" target="_blank" rel="noopener" class="font-bold underline text-emerald-900 shrink-0">🚆 JR Shinkansen Status &rarr;</a>`
@@ -1917,7 +1967,7 @@
           </details>`
         : '';
 
-      container.innerHTML = drivingReminderHtml + mainPlan.map(it => renderItinCard(it, false)).join('') + standbyHtml;
+      container.innerHTML = drivingReminderHtml + day4CarSplitHtml + mainPlan.map(it => renderItinCard(it, false)).join('') + standbyHtml;
     }
 
     function copyWhatsAppDay() {
@@ -1958,7 +2008,7 @@
           return `
             <tr class="hover:bg-slate-50">
               <td class="px-4 py-3">
-                <div class="font-bold text-[#0f2942]">${sp.name}</div>
+                <div class="font-bold text-[#0f2942]">${sp.name} ${((SPOT_SCHEDULE_RULES[sid] && SPOT_SCHEDULE_RULES[sid].closedDays) || []).includes(Number(p.day)) ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">⚠️ Closed</span>' : ''}</div>
                 <div class="text-xs text-slate-500">${sp.area}</div>
               </td>
               <td class="px-4 py-3 whitespace-nowrap">
@@ -2020,6 +2070,7 @@
                   <span class="px-2 py-0.5 rounded text-[11px] font-bold ${s.source === 'Host Taka' ? 'bg-amber-100 text-amber-900' : s.closedWinter ? 'bg-rose-100 text-rose-900' : 'bg-sky-100 text-sky-900'}">${s.source === 'Host Taka' ? "🏠 Host's Suggestion" : s.closedWinter ? '❄️ Winter Closure' : "👥 Group's Suggestion"}</span>
                   <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700">${s.cat === 'place' ? '📍 Places' : s.cat === 'activity' ? '🎿 Activities' : s.cat === 'dining' ? '🍜 Food & Cafes' : '🗼 Tokyo'}</span>
                   ${plan ? '<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-900">✅ Already Added to Plan</span>' : ''}
+                  ${(SPOT_SCHEDULE_RULES[s.id] && SPOT_SCHEDULE_RULES[s.id].limitedBadge && !s.closedWinter) ? `<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-200">${SPOT_SCHEDULE_RULES[s.id].limitedBadge}</span>` : ''}
                   ${s.closedWinter ? `<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-600 text-white">Closed Winter</span>` : ''}
                 </div>
                 ${!s.closedWinter ? `
@@ -2047,10 +2098,18 @@
                 ${driveBadge}
                 <a href="${s.map}" target="_blank" rel="noopener" class="text-xs sm:text-sm font-bold text-[#0f2942] hover:text-teal-700 shrink-0">Maps &rarr;</a>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                ${s.gps ? `<button type="button" data-copy="${s.gps}" class="copy-btn px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-[11px] font-bold cursor-pointer">📋 ${s.gps.includes('-') ? 'Car GPS' : 'Map Code'}: ${s.gps}</button>` : ''}
-                ${s.jpAddr ? `<button type="button" data-copy="${s.jpAddr}" class="copy-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-semibold cursor-pointer">📋 Address</button>` : ''}
-              </div>
+              ${(s.gps || s.jpAddr) ? `
+                <details class="group">
+                  <summary class="cursor-pointer list-none inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 hover:text-[#0f2942]">
+                    <span>📍 Car GPS &amp; Address</span>
+                    <span class="group-open:rotate-180 transition-transform">&#9662;</span>
+                  </summary>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                    ${s.gps ? `<button type="button" data-copy="${s.gps}" class="copy-btn px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-[11px] font-bold cursor-pointer">📋 ${s.gps.includes('-') ? 'Car GPS' : 'Map Code'}: ${s.gps}</button>` : ''}
+                    ${s.jpAddr ? `<button type="button" data-copy="${s.jpAddr}" class="copy-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-semibold cursor-pointer">📋 Address</button>` : ''}
+                  </div>
+                </details>
+              ` : ''}
             </div>
           </div>
         `;
@@ -2478,6 +2537,35 @@
         document.getElementById('toggleAllMembersBtn').textContent = selectedPlanMembers.length === GROUP_MEMBERS.length ? 'Clear All' : 'Select All 9';
       }
 
+      function updatePlanSpotDayWarning(spotId, dayNum) {
+        const box = document.getElementById('planSpotDayWarning');
+        if (!box) return;
+        const sp = EXPLORE_SPOTS.find(x => x.id === spotId);
+        const rule = SPOT_SCHEDULE_RULES[spotId];
+        if (!sp || !rule) {
+          box.className = 'hidden';
+          box.textContent = '';
+          return;
+        }
+        const dayObj = DAYS_DATA.find(d => d.day === Number(dayNum));
+        const dayLabel = dayObj ? `Day ${dayObj.day} (${dayObj.date})` : `Day ${dayNum}`;
+        if ((rule.closedDays || []).includes(Number(dayNum))) {
+          const best = getOpenDaySuggestion(spotId, sp.cat);
+          box.className = 'mt-2 rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800 leading-relaxed';
+          box.textContent = `⚠️ Closed on ${dayLabel}${best ? ` — best on ${best}.` : '.'}`;
+        } else if (rule.limitedBadge) {
+          box.className = 'mt-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900 leading-relaxed';
+          box.textContent = `${rule.limitedBadge} — open on ${dayLabel}, but check hours above.`;
+        } else {
+          box.className = 'hidden';
+          box.textContent = '';
+        }
+      }
+
+      planDaySelect.addEventListener('change', () => {
+        updatePlanSpotDayWarning(document.getElementById('planSpotId').value, Number(planDaySelect.value));
+      });
+
       function openPlanSpotModal(spotId) {
         const sp = EXPLORE_SPOTS.find(x => x.id === spotId);
         if (!sp) return;
@@ -2485,7 +2573,9 @@
         document.getElementById('planSpotId').value = spotId;
         document.getElementById('planSpotTitle').textContent = sp.name;
         document.getElementById('planSpotArea').textContent = `${sp.area} · ${sp.hours}`;
-        planDaySelect.value = existing ? String(existing.day) : (sp.cat === 'tokyo' ? '8' : '5');
+        const defaultDay = sp.cat === 'tokyo' ? '8' : '5';
+        planDaySelect.value = existing ? String(existing.day) : defaultDay;
+        updatePlanSpotDayWarning(spotId, Number(planDaySelect.value));
         document.getElementById('planSpotTime').value = existing ? (existing.time || '') : '02:00pm–03:30pm';
         document.getElementById('planSpotRemarks').value = existing ? (existing.remarks || '') : '';
         selectedPlanMembers = existing && Array.isArray(existing.members) ? [...existing.members] : [...GROUP_MEMBERS];
