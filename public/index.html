@@ -237,49 +237,7 @@
       </div>
 
       <!-- Travelers, Villa Rooms & Pre-Trip Checklist -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
-          <h2 class="text-lg font-bold text-[#0f2942]">Group &amp; Villa Room Sharing</h2>
-          <div class="space-y-2.5 text-sm">
-            <div class="p-3.5 rounded-xl bg-slate-50">
-              <div class="font-semibold text-slate-900">Tohoku Snow Trip (11–16 Dec &middot; 9 Pax)</div>
-              <div class="text-slate-600 mt-0.5">SBT, YS, CK, Nat, JL, Ash, Rach, KK + JN (joins at Hachinohe Station on 12 Dec)</div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-slate-50">
-              <div class="font-semibold text-slate-900">Tokyo Stay (16–20 Dec &middot; 8 Pax)</div>
-              <div class="text-slate-600 mt-0.5">SBT, YS, CK, Nat, JL, Ash, Rach, KK</div>
-            </div>
-            <div class="text-xs text-slate-600 px-1">
-              <strong>Coordinators:</strong> Hachinohe: <strong>CK</strong> &middot; Hirono Villa: <strong>YS</strong> &middot; Tokyo: <strong>SBT</strong> &middot; Expenses: <a href="https://docs.google.com/spreadsheets/d/1-AtjDDEm1Lng3kNFDA6r0vy3yuWAGFGaUxxgOnUvECE/edit?usp=drivesdk&ouid=112311525514924134511" target="_blank" rel="noopener" class="font-semibold text-teal-700 underline">Jap26 Sheet</a>
-            </div>
-          </div>
 
-          <div class="pt-3 border-t border-slate-100">
-            <div class="text-sm font-bold text-[#0f2942] mb-2.5">Private Zen Villa, Hirono (12–16 Dec)</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
-              <div class="flex justify-between p-2.5 rounded-xl bg-slate-50"><span class="text-slate-600">Room 1 (King)</span><span class="font-bold">SBT &amp; KK</span></div>
-              <div class="flex justify-between p-2.5 rounded-xl bg-slate-50"><span class="text-slate-600">Room 2 (2 Semi-Dbl)</span><span class="font-bold">Ash &amp; Rach</span></div>
-              <div class="flex justify-between p-2.5 rounded-xl bg-slate-50"><span class="text-slate-600">Room 3 (Semi-Dbl)</span><span class="font-bold">YS &amp; CK</span></div>
-              <div class="flex justify-between p-2.5 rounded-xl bg-slate-50"><span class="text-slate-600">Room 4 (2 Semi-Dbl)</span><span class="font-bold">Nat &amp; JL</span></div>
-              <div class="flex justify-between p-2.5 rounded-xl bg-slate-50 sm:col-span-2"><span class="text-slate-600">Room 5 (Tatami + Heater)</span><span class="font-bold">JN</span></div>
-            </div>
-          </div>
-        </div>
-
-        <details class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 group">
-          <summary class="flex items-center justify-between gap-2 cursor-pointer list-none">
-            <div>
-              <h2 class="text-lg font-bold text-[#0f2942]">Pre-Trip Checklist</h2>
-              <div class="text-xs text-slate-500">Tap to open / close</div>
-            </div>
-            <div class="flex items-center gap-2">
-              <span id="checklistProgress" class="text-xs font-bold text-teal-800 bg-teal-50 px-3 py-1 rounded-full">2 / 8</span>
-              <span class="text-slate-400 text-xs font-bold">&#9662;</span>
-            </div>
-          </summary>
-          <div id="preTripChecklist" class="space-y-2.5 text-sm mt-4 pt-3 border-t border-slate-100"></div>
-        </details>
-      </div>
 
       <!-- Winter Snow Driving & Driver Safety Reminder -->
       <div class="bg-amber-50/90 rounded-2xl border border-amber-300 p-4 sm:p-5 space-y-2.5 text-xs sm:text-sm text-amber-950">
@@ -488,7 +446,6 @@
             <button type="button" data-cat="activity" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">🎿 Activities</button>
             <button type="button" data-cat="dining" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">🍜 Food &amp; Cafes</button>
             <button type="button" data-cat="tokyo" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">🗼 Tokyo</button>
-            <button type="button" data-cat="planned" class="exp-cat-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-900 hover:bg-emerald-200">✅ Already Added to Plan</button>
           </div>
           <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-600 cursor-pointer">
             <input id="hideClosedToggle" type="checkbox" checked class="rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
@@ -497,16 +454,17 @@
         </div>
       </div>
 
-      <!-- Planned Optional Schedule Table (Day, Time, Who's Joining & Remarks) -->
+      <!-- Planned Optional Schedule (Mobile Cards + Desktop Table) -->
       <div id="plannedOptionalSection" class="hidden bg-white rounded-2xl border border-emerald-200 overflow-hidden shadow-sm">
-        <div class="px-5 py-3.5 bg-emerald-50 border-b border-emerald-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="px-4 sm:px-5 py-3.5 bg-emerald-50 border-b border-emerald-200 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-sm sm:text-base font-bold text-emerald-950">1. ✅ Already Added to Plan (<span id="shortlistCount">0</span>)</h3>
-            <p class="text-xs text-emerald-800">Scheduled by the group &mdash; synced live to 10-Day Plan for all 9 members. Tap Edit or Remove to update.</p>
+            <p class="text-xs text-emerald-800">Scheduled by the group &mdash; synced live to <strong>10 Days</strong> for all 9 members. Tap Edit or Remove to update.</p>
           </div>
           <button type="button" id="copyPlannedOptionalBtn" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">Copy List for WhatsApp</button>
         </div>
-        <div class="overflow-x-auto">
+        <div id="plannedOptionalMobileCards" class="md:hidden divide-y divide-slate-100"></div>
+        <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-xs sm:text-sm text-left">
             <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
               <tr>
@@ -1702,19 +1660,6 @@
     }
 
     function renderOverview() {
-      const listEl = document.getElementById('preTripChecklist');
-      let doneCount = 0;
-      listEl.innerHTML = PRE_TRIP_TASKS.map(t => {
-        const checked = !!state.checklistDone[t.id];
-        if (checked) doneCount++;
-        return `
-          <label class="flex items-start gap-3 p-3 rounded-xl border ${checked ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-100'} cursor-pointer hover:border-teal-300 transition">
-            <input type="checkbox" data-task-id="${t.id}" ${checked ? 'checked' : ''} class="pt-check mt-1 w-4 h-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
-            <span class="${checked ? 'line-through text-slate-400' : 'text-slate-700'} leading-snug">${t.text}</span>
-          </label>
-        `;
-      }).join('');
-      document.getElementById('checklistProgress').textContent = `${doneCount} / ${PRE_TRIP_TASKS.length}`;
 
       document.getElementById('snapshotTableBody').innerHTML = DAYS_DATA.map(d => {
         const dayPlanned = Object.entries(state.plannedSpots || {})
@@ -1992,11 +1937,13 @@
     function renderExplore() {
       const plannedEntries = Object.entries(state.plannedSpots || {}).filter(([sid]) => EXPLORE_SPOTS.some(x => x.id === sid));
       document.getElementById('shortlistCount').textContent = plannedEntries.length;
+      const openPoolCount = EXPLORE_SPOTS.filter(s => !(state.hideClosed && s.closedWinter) && !(state.plannedSpots && state.plannedSpots[s.id])).length;
       const allBtn = document.getElementById('expCatAllBtn');
-      if (allBtn) allBtn.textContent = `✨ All (${EXPLORE_SPOTS.length})`;
+      if (allBtn) allBtn.textContent = `✨ All (${openPoolCount})`;
 
       const tableSec = document.getElementById('plannedOptionalSection');
       const tableBody = document.getElementById('plannedOptionalTableBody');
+      const mobileCards = document.getElementById('plannedOptionalMobileCards');
       if (plannedEntries.length) {
         tableSec.classList.remove('hidden');
         plannedEntries.sort((a, b) => Number(a[1].day) - Number(b[1].day));
@@ -2024,15 +1971,45 @@
             </tr>
           `;
         }).join('');
+        if (mobileCards) {
+          mobileCards.innerHTML = plannedEntries.map(([sid, p]) => {
+            const sp = EXPLORE_SPOTS.find(x => x.id === sid);
+            const dayObj = DAYS_DATA.find(d => d.day === Number(p.day));
+            const dayLabel = dayObj ? `Day ${dayObj.day} (${dayObj.date})` : `Day ${p.day}`;
+            const who = (p.members && p.members.length === GROUP_MEMBERS.length) ? 'All 9 Pax' : (p.members && p.members.length ? p.members.join(', ') : 'Anyone keen');
+            const isClosedDay = ((SPOT_SCHEDULE_RULES[sid] && SPOT_SCHEDULE_RULES[sid].closedDays) || []).includes(Number(p.day));
+            return `
+              <div class="p-4 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-sm text-[#0f2942]">${sp.name} ${isClosedDay ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">⚠️ Closed</span>' : ''}</div>
+                    <div class="text-xs text-slate-500">${sp.area}</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" data-plan-spot="${sid}" class="open-plan-spot-btn px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 text-xs font-bold">Edit</button>
+                    <button type="button" data-unplan-spot="${sid}" class="unplan-spot-btn px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">Remove</button>
+                  </div>
+                </div>
+                <div class="text-xs text-slate-700 flex flex-wrap items-center gap-2">
+                  <button type="button" data-jump-day="${p.day}" class="jump-day-btn font-bold text-teal-800 underline">${dayLabel} &rarr;</button>
+                  <span>&middot; ${p.time || 'Flexible'}</span>
+                  <span>&middot; <strong>${who}</strong></span>
+                </div>
+                ${p.remarks ? `<div class="text-xs text-slate-600 leading-relaxed pt-1 border-t border-slate-100">${formatRemarksHtml(p.remarks)}</div>` : ''}
+              </div>
+            `;
+          }).join('');
+        }
       } else {
         tableSec.classList.add('hidden');
+        if (mobileCards) mobileCards.innerHTML = '';
       }
 
       const q = state.exploreSearch.trim().toLowerCase();
       const filtered = EXPLORE_SPOTS.filter(s => {
         if (state.hideClosed && s.closedWinter) return false;
-        if (state.exploreCat === 'planned' && !(state.plannedSpots && state.plannedSpots[s.id])) return false;
-        if (state.exploreCat !== 'all' && state.exploreCat !== 'planned' && s.cat !== state.exploreCat) return false;
+        if (state.plannedSpots && state.plannedSpots[s.id]) return false;
+        if (state.exploreCat !== 'all' && s.cat !== state.exploreCat) return false;
         if (q) {
           const hay = `${s.name} ${s.area} ${s.desc} ${s.hours} ${s.source}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -2048,7 +2025,7 @@
 
       const grid = document.getElementById('exploreCardsGrid');
       if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No matching optional spots found.</div>`;
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">All matching spots are already in Section 1 above (or hidden by your filter).</div>`;
         return;
       }
 
@@ -2797,14 +2774,7 @@
         }
       });
 
-      document.getElementById('preTripChecklist').addEventListener('change', e => {
-        if (e.target.classList.contains('pt-check')) {
-          state.checklistDone[e.target.dataset.taskId] = e.target.checked;
-          saveState('jp26_checklist_v2', state.checklistDone);
-          pushSharedState({ checklistDone: state.checklistDone });
-          renderOverview();
-        }
-      });
+
 
 
       document.getElementById('copyWhatsAppDayBtn').addEventListener('click', copyWhatsAppDay);
